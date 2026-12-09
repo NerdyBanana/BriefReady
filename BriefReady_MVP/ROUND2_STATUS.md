@@ -47,4 +47,8 @@ Current validation and assessment are in UPGRADE_REPORT.md, TEST_REPORT.md and T
 
 ## Current editorial revision
 
-The newer visual direction supersedes purple glass: black/gold by default, with petrol/copper and oxblood/parchment alternatives and light themes. Three-module header; contextual brief steps; local Newsreader/Instrument Sans; less repeated copy; disclosure-based details; curved, animated, selectable dependency map with source inspector. No backend extraction/pricing feature was removed or changed in this UI revision. See DESIGN_REVISION.md and the refreshed test report/ledger for final verification. Deployment remains on hold.
+The newer visual direction supersedes purple glass: black/gold by default, with petrol/copper and oxblood/parchment alternatives and light themes. Three-module header; contextual brief steps; local Newsreader/Instrument Sans; less repeated copy; disclosure-based details; curved, animated, selectable dependency map with source inspector. No backend extraction/pricing feature was removed or changed in this UI revision. See DESIGN_REVISION.md and the refreshed test report/ledger for final verification.
+
+## Public deployment - 10 December 2026
+
+The user authorized deployment. Guest app: https://briefready-mvp.onrender.com. Public repository: https://github.com/NerdyBanana/BriefReady. The free Singapore service passed the hosted sample through quote, approval and reload, all 32 curated API scenarios, pricing guards, assets, mobile graph and guest-context isolation. All 130 tests also passed on GitHub's Python 3.11 Linux runner; Docker build/run/health passed after a startup-probe retry correction. Prior deployment-hold and Docker-unverified notes above are historical. Hosted AI activation still requires the Render server secret and a real inference probe; rules mode works. See DEPLOYMENT.md for evidence and free-host cold-start limits.

@@ -4,7 +4,7 @@ BriefReady helps freelance web developers turn client messages into reviewed bri
 
 The app uses HTML/CSS/JavaScript, FastAPI, Pydantic, NetworkX and optional server-side Gemini. No registration or database is needed for the guest demo.
 
-Public source: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Render deployment is in progress; the live URL will be recorded after verification.
+Live guest demo: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Public source: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Hosted guest, API, mobile and pricing checks passed on 10 December 2026. AI activation is pending the Render server secret; rules mode is available. The free instance can take about a minute to wake after inactivity.
 
 ## Start on this computer
 
@@ -56,7 +56,7 @@ See [status](BriefReady_MVP/ROUND2_STATUS.md), [test report](BriefReady_MVP/TEST
 
 See [the complete 24-area feature audit](BriefReady_MVP/FEATURE_AUDIT.md) and [every collected test's expected/actual result](BriefReady_MVP/TEST_CASE_RESULTS.md). The core MVP is working locally, but the entire original proposal is not implemented.
 
-Browser-local prototype: no accounts, cross-device sync, authenticated sign-off, JSON import, payments or tamper-resistant audit. Matching uses canonical keys and curated aliases; no embeddings/NLI or accuracy benchmark. Source substring checks establish traceability, not complete entailment. Domain coverage is limited and classifications require human review. Readiness and priorities are heuristics. Advanced clarification, temporal integrity and cumulative drift remain Round 3 work. Public Render deployment has not been verified. Significant AI assistance was used and is disclosed in CONTRIBUTIONS.md.
+Browser-local prototype: no accounts, cross-device sync, authenticated sign-off, JSON import, payments or tamper-resistant audit. Matching uses canonical keys and curated aliases; no embeddings/NLI or accuracy benchmark. Source substring checks establish traceability, not complete entailment. Domain coverage is limited and classifications require human review. Readiness and priorities are heuristics. Advanced clarification, temporal integrity and cumulative drift remain Round 3 work. Significant AI assistance was used and is disclosed in CONTRIBUTIONS.md.
 
 ## Interface preferences and reviewed graph updates
 
@@ -64,7 +64,7 @@ The root opens Overview; workspace links have shareable hash routes and native h
 
 After applying an answer, review it in Brief. Mark it Confirmed and explicitly excluded if the client said no. Immediate generated dependencies and questions update; dependent features remain unconfirmed. Older saved analyses without a rule pack show a re-analysis notice. Export before replacing analysis.
 
-See [the upgrade plan](BriefReady_MVP/PREDEPLOYMENT_PLAN.md) and [the upgrade evidence/assessment](BriefReady_MVP/UPGRADE_REPORT.md). The known neutral-negation failure was fixed, but general semantic accuracy remains unproven. Public deployment is in progress.
+See [the upgrade plan](BriefReady_MVP/PREDEPLOYMENT_PLAN.md) and [the upgrade evidence/assessment](BriefReady_MVP/UPGRADE_REPORT.md). The known neutral-negation failure was fixed, but general semantic accuracy remains unproven. Current hosting evidence is in [DEPLOYMENT.md](BriefReady_MVP/DEPLOYMENT.md).
 
 ## Current design
 

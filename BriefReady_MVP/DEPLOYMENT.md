@@ -1,6 +1,14 @@
 # GitHub and Render deployment
 
-Deployment started 10 December 2026. Public source repository: https://github.com/NerdyBanana/BriefReady. Render service creation and live verification are in progress. The latest local suite passed 130 tests, including 29 Chromium tests.
+Deployed 10 December 2026. Live guest app: https://briefready-mvp.onrender.com. Public source: https://github.com/NerdyBanana/BriefReady. Free Python web service in Singapore, service ID `srv-dcctp6om7kps738dp2fg`, initial runtime source `3a82e359b13c067a99d6f28e41f115a0fa019eed`. No paid instance, disk or database was created.
+
+Anonymous hosted checks passed: health; all 32 curated intent scenarios; expansion/defect comparison; INR 46,000 fixed quote and INR 44,400 discounted quote; duplicate-charge and empty-input rejection; frontend/font assets; full Chromium sample through approval/reload; mobile graph at 390px without page overflow; and separate guest-context isolation. The public repository was also read without authentication. These checks do not establish general language accuracy or exhaustive accessibility.
+
+GitHub's Python 3.11 Linux runner passed all 130 tests. The Docker image built successfully; its first health probe hit a startup connection reset, so CI now retries transient connection errors and reports container logs on failure. The corrected Docker build/run/health job passed. Workflow: https://github.com/NerdyBanana/BriefReady/actions.
+
+AI activation remains pending: the public health check currently reports `ai_configured: false`. Add `GEMINI_API_KEY` privately in the Render environment, redeploy, then verify a real successful AI analysis. The key must never enter Git or frontend code. `GEMINI_MODEL=gemini-3.1-flash-lite` is already set.
+
+The public-repository source method avoids a GitHub OAuth installation. Render's creation screen stated that PR previews and automatic deploys require a Blueprint for this source method; use Manual Deploy for later releases. Free hosting sleeps after inactivity, so allow about a minute for a cold start: https://render.com/docs/free.
 
 ## Source layout
 
@@ -33,4 +41,4 @@ docker build -t briefready-mvp .
 docker run --rm -p 8010:8000 -e GEMINI_API_KEY -e GEMINI_MODEL briefready-mvp
 ```
 
-The image runs as UID 10001 and uses `$PORT`, default 8000. Pass an existing environment variable or hosting secret; never put a secret value on a command line. Container execution was not tested because Docker Desktop's Linux engine was stopped.
+The image runs as UID 10001 and uses `$PORT`, default 8000. Pass an existing environment variable or hosting secret; never put a secret value on a command line. Local Docker Desktop was stopped; the image build, container startup and health check have since passed on GitHub's Linux runner.

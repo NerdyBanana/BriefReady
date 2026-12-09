@@ -1,4 +1,8 @@
-# Current test report: editorial revision
+# Current test report: editorial revision and deployment
+
+Hosted verification, 10 December 2026: https://briefready-mvp.onrender.com. All 32 curated scenarios passed against the deployed API, alongside pricing/discount/defect/duplicate guards, validation, assets, anonymous repository access, the full Chromium sample through approval/reload, the 390px mobile graph, and separate guest-context isolation. No page errors were observed. Hosted AI inference remains pending the Render environment secret. These are synthetic checks, not an independent accuracy benchmark.
+
+The public GitHub Python 3.11 Linux job also passed all 130 tests (71.07 seconds on its first run). The corrected Docker build/run/health job passed; the first attempt exposed a startup connection-reset race in the probe, fixed by retrying transient errors. See DEPLOYMENT.md for runtime source and hosting limitations.
 
 **130 passed, 0 failures, 0 errors, 0 skipped.** 101 backend/configuration/scenario and 29 Chromium browser cases. Latest run: 2026-12-10T04:06:00.148422+05:30; wall time 118.79s, JUnit time 118.622s. Same Windows/Python 3.13.1 and pinned QA/application environment as the preceding run. Backend pricing/extraction logic was not changed for this design revision.
 
@@ -8,7 +12,7 @@ Base text contrast was measured in all three palettes, dark and light. Primary t
 
 During verification the palette event selector was corrected to avoid matching the HTML root. Scroll-aware graph tests now hover the visible canvas and retain movement assertions. Acceptance/evidence disclosures are targeted separately, and navigation helpers follow the new contextual steps. No assertion was weakened to hide a functional failure.
 
-Public deployment remains on hold. Earlier Docker-engine, hosted verification, independent usability and general semantic-accuracy limits remain. The previous 128-case report below is historical.
+The public guest deployment and hosted checks supersede the earlier deployment hold and local Docker limitation. Independent usability, exhaustive accessibility and general semantic accuracy remain unverified. The previous 128-case report below is historical.
 
 ---
 
