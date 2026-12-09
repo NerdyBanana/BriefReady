@@ -2,7 +2,7 @@
 
 Audit date: 10 December 2026. Scope: the user's pasted QA checklist and the supplied Round 2 development brief. The Round 1 PRD is a proposal, not a feature-completion claim.
 
-**Verdict: the core local MVP works, but not every feature in the original proposal/development brief is fully implemented.** The current regression suite passes **128/128 cases (101 backend/configuration, 27 Chromium browser)**. Passing those cases does not establish complete model accuracy, mobile usability or public deployment.
+**Verdict: the core hosted MVP works, but not every feature in the original proposal/development brief is fully implemented.** The current regression suite passes **130/130 cases (101 backend/configuration, 29 Chromium browser)** locally and on GitHub's Linux runner. Public guest, Gemini, mobile, quote/approval and Docker checks also passed. Passing those cases does not establish general model accuracy or comprehensive real-user usability.
 
 ## All 24 checklist areas
 
@@ -30,10 +30,10 @@ Statuses describe the scope in the actual-result column. Source names and exact 
 | 18 | Duplicate-line rejection, stale quote invalidation, no repeat approval | Implemented and verified within the guest workflow | `app.py`, `static/app.js`; duplicate-charge, stale-quote and repeated-approval assertions pass. Not a trusted multi-user server ledger. |
 | 19 | Explicit approval appends version; rejection preserves agreed state | Implemented and verified | `static/app.js`; complete-workflow/removal/rejection tests. `test_clarification_preserves_acceptance_criteria` verifies criteria are not erased by a clarification. |
 | 20 | Reload, isolated contexts, stale tabs and corrupt/denied storage | Implemented and verified for tested cases | `static/app.js`; original storage tests plus `test_structurally_corrupt_storage_shows_recovery` (graph/evidence/quote). Damaged data is not silently overwritten. |
-| 21 | Actual Gemini response; visible fallback; local-only mode | Implemented and verified locally | `app.py`; fresh synthetic live probe succeeded with three validated provider rows, valid source quotes and preserved exclusion. HTTP/schema/timeout/rate-limit mocks and malformed-parts cases pass. Local-only provider-call prevention passes. |
+| 21 | Actual Gemini response; visible fallback; local-only mode | Implemented and verified locally and on Render | `app.py`; synthetic public API and browser-consent probes succeeded with Gemini + rules, three accepted provider rows, valid source quotes and preserved exclusion. HTTP/schema/timeout/rate-limit mocks and malformed-parts cases pass. Local-only provider-call prevention passes. |
 | 22 | Text-safe rendering, prompt-like inputs, limits and private-file protection | Implemented and verified for listed regression cases | `app.py`, `static/app.js`; XSS/input/header/file-isolation/provider-secret tests and `test_prompt_like_input_cannot_create_approval_or_billing`. Not a full penetration test or production security certification. |
 | 23 | Responsive workspace layouts and usable controls | Partially verified | `static/style.css`; every workspace checked for horizontal overflow at 375px; desktop interactions and screenshots checked. Prior live capture checked 390px. Full touch-device/screen-reader/accessibility coverage is not established. |
-| 24 | Hosting compatibility / anonymous public deployment / Docker | Configuration implemented; deployment not verified | Root/app `render.yaml`, Dockerfile and Actions workflow exist; `test_deployment_config` passes; current `pip check` passes. Docker engine is stopped. No public URL/repository or remote CI execution was provided/verified. |
+| 24 | Hosting compatibility / anonymous public deployment / Docker | Implemented and verified for the hosted MVP | Public app https://briefready-mvp.onrender.com and repository https://github.com/NerdyBanana/BriefReady were verified anonymously. All 130 Linux CI tests and Docker build/run/health passed. Hosted API, mobile, Gemini and complete quote/approval/reload probes passed. Free-host cold starts and long-term operation remain limitations. |
 
 ## Exact fixes made in this audit
 
@@ -52,7 +52,7 @@ Statuses describe the scope in the actual-result column. Source names and exact 
 1. **Semantic matching:** broader paraphrases need a lightweight validated matcher or a clearly reviewed candidate-matching workflow. Current canonical/alias handling must not be marketed as general semantic understanding.
 2. **Answer understanding:** basic reviewed graph updates are now implemented. Automatic semantic interpretation of arbitrary answers and advanced probabilistic branching remain future work.
 3. **Extraction depth:** improve custom-domain coverage, responsibilities, precise dates and semantic support; evaluate against labelled held-out examples before claiming accuracy.
-4. **Deployment:** publish/verify the public repository and Render app, run the anonymous judge walkthrough, and test the container when Docker is available. Local success does not satisfy the form's public-link requirement.
+4. **Operations:** public deployment, anonymous walkthrough and container verification are complete. Measured cold-start recovery, sustained load, usage controls and long-term production monitoring remain future validation.
 5. **Additional verification:** mobile touch interactions, accessibility, real-user usability and measured production performance remain unverified. No unsupported metrics are claimed.
 
 Authenticated accounts, shared storage, JSON import, credits/taxes/invoicing and independently authenticated approvals are not built; they are outside the current guest MVP adaptation. The original React/database architecture was deliberately simplified, as documented in ARCHITECTURE.md and ROUND2_STATUS.md.

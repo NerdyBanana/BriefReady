@@ -4,7 +4,7 @@ BriefReady helps freelance web developers turn client messages into reviewed bri
 
 The app uses HTML/CSS/JavaScript, FastAPI, Pydantic, NetworkX and optional server-side Gemini. No registration or database is needed for the guest demo.
 
-Live guest demo: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Public source: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Hosted guest, API, mobile and pricing checks passed on 10 December 2026. AI activation is pending the Render server secret; rules mode is available. The free instance can take about a minute to wake after inactivity.
+Live guest demo: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Public source: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Hosted guest, API, mobile, pricing and actual Gemini inference checks passed on 10 December 2026. Gemini is configured server-side; the consent switch enables it, and rules mode remains available. The free instance can take about a minute to wake after inactivity.
 
 ## Start on this computer
 

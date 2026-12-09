@@ -1,6 +1,22 @@
-# Predeployment upgrade: implementation and assessment
+# Current MVP assessment and upgrade history
 
-Version 0.4.0, 10 December 2026. The user asked for the supplied glass UI and at least an 8/10 local project before deployment. Deployment remains on hold.
+Version 0.4.0, 10 December 2026. The current editorial interface and public deployment supersede the historical glass-interface and deployment-hold notes below.
+
+## Current hosted MVP self-assessment
+
+**80/100, or 8/10 for a Round 2 MVP.** This is a subjective internal assessment, not independent validation or a prediction of judge scores. Production readiness is materially lower, approximately 6/10.
+
+| Area | Available | Awarded | Evidence and limits |
+| --- | --- | --- | --- |
+| Core workflow and pricing | 30 | 27 | Reviewed brief, source evidence, baseline, comparison, exact fixed/hourly/revision quotes, approval/rejection and reload work. Sign-off remains a local record. |
+| Requirement intelligence | 25 | 16 | Real hosted Gemini works and grounded/negation regressions pass. General semantic matching is still shallow; 32 curated scenarios are not an independent accuracy benchmark. |
+| Interface and usability | 25 | 22 | Distinctive editorial palettes, local fonts, interactive graph, disclosure-based copy and responsive guest flow. Full accessibility and independent usability are unverified. |
+| Reliability and operation | 20 | 15 | All 130 tests, Docker checks and live guest/Gemini probes pass. Free-host cold starts, browser-only persistence and basic rate limiting constrain real-world operation. |
+| **Total** | **100** | **80** | **A working Round 2 demo; insufficient evidence for 9/10.** |
+
+The biggest improvement would be independently testing diverse briefs and change requests, then fixing measured extraction/matching errors. Trusted shared persistence and approval, broader accessibility/touch testing, and measured operational behaviour are further work. Advanced Round 3 clarification, evidence integrity and cumulative drift remain unimplemented. The existing first-load note is live in the app and README.
+
+## Historical predeployment upgrade
 
 ## Implemented plan
 

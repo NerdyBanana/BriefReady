@@ -6,7 +6,9 @@ Anonymous hosted checks passed: health; all 32 curated intent scenarios; expansi
 
 GitHub's Python 3.11 Linux runner passed all 130 tests. The Docker image built successfully; its first health probe hit a startup connection reset, so CI now retries transient connection errors and reports container logs on failure. The corrected Docker build/run/health job passed. Workflow: https://github.com/NerdyBanana/BriefReady/actions.
 
-AI activation remains pending: the public health check currently reports `ai_configured: false`. Add `GEMINI_API_KEY` privately in the Render environment, redeploy, then verify a real successful AI analysis. The key must never enter Git or frontend code. `GEMINI_MODEL=gemini-3.1-flash-lite` is already set.
+Hosted AI is now activated and verified. After the user's explicit authorization, the existing key was imported into Render's private environment and its temporary local import file was removed. Release `5e30c0b3506c0081142d934716f207a9b7d1db12` deployed successfully with `GEMINI_MODEL=gemini-3.1-flash-lite`. A synthetic public API request returned `Gemini + rules`, `status: success`, and three accepted requirements with valid source quotations and a preserved payment exclusion. The public browser consent flow independently returned successful Gemini analysis without page errors. `/health` reports `ai_configured: true`; its `inference_verified: false` deliberately means that the health endpoint itself does not run inference. The first-load note is live in the app and README. The full rules-based quote/approval/reload smoke test passed again after activation.
+
+The deployment uses the existing Gemini project; no billing tier or Google key permissions were changed. Basic per-IP AI throttling is present; no global daily usage cap is claimed.
 
 The public-repository source method avoids a GitHub OAuth installation. Render's creation screen stated that PR previews and automatic deploys require a Blueprint for this source method; use Manual Deploy for later releases. Free hosting sleeps after inactivity, so allow about a minute for a cold start: https://render.com/docs/free.
 
@@ -14,7 +16,7 @@ The public-repository source method avoids a GitHub OAuth installation. Render's
 
 Publish the full workspace source, including `BriefReady_MVP/`, root `render.yaml`, root README/start script and `.github/workflows/ci.yml`. Root Render config sets `rootDir: BriefReady_MVP`. If publishing only the app directory as repository root, use its own `render.yaml` instead.
 
-Exclude `.venv*`, `.qa-venv`, `.env`, real client data, keys, `tmp/`, generated test exports and browser caches. `.env.example` is a template, not automatically loaded. Create a PUBLIC GitHub repository and upload/commit source. Verify anonymous browsing. The included Actions workflow installs dependencies, runs backend/Chromium tests and probes a built Docker image; those remote CI jobs have not run in this session.
+Exclude `.venv*`, `.qa-venv`, `.env`, real client data, keys, `tmp/`, generated test exports and browser caches. `.env.example` is a template, not automatically loaded. The repository is public and was verified anonymously. The included Actions workflow installs dependencies, runs backend/Chromium tests and probes a built Docker image; all jobs passed for the deployed release: https://github.com/NerdyBanana/BriefReady/actions/runs/48427454719.
 
 ## Render settings
 
