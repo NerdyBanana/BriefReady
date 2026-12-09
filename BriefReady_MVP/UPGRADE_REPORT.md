@@ -1,5 +1,7 @@
 # Current MVP assessment and upgrade history
 
+Local 0.4.1 follow-up: 12 selected exploratory failures are corrected, explicit custom matching still requires review, page-count changes retain agreed totals across versions, clarification is more focused, and 154 checks pass. This strengthens the MVP's functional evidence; it does not establish a winning probability or general AI accuracy. The hosted release and its assessment below are unchanged until publication is approved. See EVALUATION_UPGRADE.md for the concrete scope and limits.
+
 Version 0.4.0, 10 December 2026. The current editorial interface and public deployment supersede the historical glass-interface and deployment-hold notes below.
 
 ## Current hosted MVP self-assessment

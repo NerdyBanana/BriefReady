@@ -1,4 +1,16 @@
-# Current test report: editorial revision and deployment
+# Local 0.4.1 candidate verification - not yet published
+
+**154 passed, 0 failures, 0 errors, 0 skipped.** 121 backend/configuration/scenario and 33 Chromium cases. Run: 2026-12-10T05:11:54.787255+05:30; JUnit duration 141.308s. This local branch has not been pushed or deployed. The public 0.4.0 verification below remains separate.
+
+New regressions cover explicit negative requests, preserved features, grounded member/card/page phrasings, additive/total/reduced/uncertain page counts, custom wording suggestions requiring explicit review, and actionable clarification. New browser checks verify multi-version page totals, candidate linking and reload, all expandable answers, and immediately readable source comparison. The latter test caught the existing higher-specificity fade rule before it was corrected; no assertion was weakened.
+
+A developer-selected 14-case before/after regression comparison passed 2 cases on deployed source and 14 on the candidate. These cases were selected around observed failures and controls, not a blind evaluation; no general accuracy percentage is claimed. A fresh local Gemini probe returned success with three accepted rows, exact source quotes and preserved payment exclusion. Desktop/mobile screenshots were inspected, with no observed horizontal overflow or JavaScript errors.
+
+See EVALUATION_UPGRADE.md, JUDGE_DEMO.md and the complete refreshed case ledger. The updated PDF is a review copy separating published and local features, not a submission or publication claim. No runtime dependency, hosting plan, environment variable or public release was changed by this local upgrade.
+
+---
+
+# Published 0.4.0 verification
 
 Hosted verification, 10 December 2026: https://briefready-mvp.onrender.com. All 32 curated scenarios passed against the deployed API, alongside pricing/discount/defect/duplicate guards, validation, assets, anonymous repository access, the full Chromium sample through approval/reload, the 390px mobile graph, and separate guest-context isolation. No page errors were observed. After private server-key configuration, an actual hosted Gemini request succeeded with three accepted requirements, exact source quotations and the payment exclusion preserved; browser consent/AI analysis and the complete rules-based quote/approval/reload workflow passed independently. The first-load note is live and was checked at 390px and 1440px locally. These are synthetic checks, not an independent accuracy benchmark.
 

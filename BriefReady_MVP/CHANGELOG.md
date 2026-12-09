@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 - Local evaluation candidate, not yet published
+
+- Fixed explicit negative add/build/offer/support wording and preserved non-add operations for rejected features.
+- Added grounded card/member phrasing and hyphenated/expanded page counts. Explicit page totals/additions produce reviewable deltas; approved totals carry forward correctly across versions. Pricing remains manually reviewed and deterministic.
+- Added custom wording candidates with shared-term evidence and explicit user linking; classification stays Unclear and no work is automatically approved or billed.
+- Improved fault wording, actionable questions, five-priority-question disclosure and immediate comparison readability. Preserved existing themes, graph, local state and commercial workflows.
+- Added 20 backend and four browser regression cases, a before/after selected-case comparison, judge walkthrough and clearly labelled build-review PDF. See TEST_REPORT.md for final verification. No public deployment or runtime dependency was changed.
+
 ## 0.4.0 - Glass interface and predeployment upgrade
 
 - Implemented the user's supplied violet-glass UI direction locally: overview sculpture, floating route navigation, deliberate dark/light palettes, persistent pre-paint preferences, native help dialog and accessible motion controls.

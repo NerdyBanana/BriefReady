@@ -1,5 +1,7 @@
 # BriefReady - Round 2 MVP
 
+Local branch `improve/evaluation` contains the unpublished 0.4.1 candidate. Preview at http://127.0.0.1:8011. See [the concrete improvements](BriefReady_MVP/EVALUATION_UPGRADE.md) and [the judge walkthrough](BriefReady_MVP/JUDGE_DEMO.md). The Render app and public `main` remain on the verified 0.4.0 release until this candidate is approved for publication.
+
 BriefReady helps freelance web developers turn client messages into reviewed briefs, compare later requests with agreed scope, and propose itemised prices for additional work.
 
 The app uses HTML/CSS/JavaScript, FastAPI, Pydantic, NetworkX and optional server-side Gemini. No registration or database is needed for the guest demo.

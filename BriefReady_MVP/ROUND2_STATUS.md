@@ -1,6 +1,6 @@
 # Round 2 status
 
-10 December 2026: functional local MVP, prepared for Render deployment. Public hosting/repository verification remains external work; no deployment is claimed.
+10 December 2026: published 0.4.0 guest MVP is verified at https://briefready-mvp.onrender.com, with public source and hosted Gemini. Local 0.4.1 on `improve/evaluation` has 154 passing tests and further scope/clarification fixes; it is not yet published. Preview: http://127.0.0.1:8011. See EVALUATION_UPGRADE.md. Earlier audit states below are retained as history.
 
 ## Implemented
 

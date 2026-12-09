@@ -100,6 +100,87 @@ def fill_acceptance(page, label, text):
     field.fill(text)
 
 
+def test_page_growth_preserves_the_reviewed_total_across_versions(page):
+    baseline(page)
+    page.locator('#change').fill('Add three more pages.')
+    page.locator('#compare').click()
+    row = page.locator('#changes [data-key=pages]')
+    expect(row.locator('.quantity-delta')).to_contain_text('8 proposed')
+    assert state(page)['versions'][0]['price'] == 30000
+    assert not state(page)['changes'][0]['selected']
+    nav(page, 'price')
+    price_row = page.locator('#prices [data-key=pages]')
+    price_row.get_by_label('Pages amount', exact=True).fill('4500')
+    price_row.get_by_label('Pages amount', exact=True).press('Tab')
+    price_row.locator('input[type=checkbox]').check()
+    page.locator('#calculate').click()
+    expect(page.locator('#quote')).to_contain_text('34,500')
+    page.on('dialog', lambda dialog: dialog.accept())
+    page.locator('#approveChange').click()
+    expect(page.locator('#versions .req')).to_have_count(2)
+    approved = next(r for r in state(page)['versions'][-1]['requirements'] if r['key'] == 'pages')
+    assert approved['detail'] == '8 pages (reviewed total)'
+    assert approved['quote'] == 'Add three more pages'
+    nav(page, 'scope')
+    page.locator('#change').fill('Add two more pages.')
+    page.locator('#compare').click()
+    expect(page.locator('#changes .quantity-delta')).to_contain_text('10 proposed')
+    assert state(page)['versions'][-1]['price'] == 34500
+
+
+def test_comparison_evidence_is_readable_as_soon_as_results_arrive(page):
+    baseline(page)
+    page.locator('#compare').click()
+    evidence = page.locator('#changes .comparison').first
+    expect(evidence).to_be_visible()
+    opacity = evidence.evaluate('(node) => Number(getComputedStyle(node).opacity)')
+    assert opacity == 1, 'Source evidence must not fade in from unreadable opacity'
+    expect(evidence).to_contain_text('APPROVED SCOPE')
+    expect(evidence).to_contain_text('NEW CLIENT REQUEST')
+
+
+def test_custom_match_requires_explicit_link_and_classification_review(page):
+    analyse(page, 'Export monthly sales reports as CSV.')
+    nav(page, 'brief')
+    page.locator('#editor .edit-row').first.get_by_role('combobox').select_option('Confirmed')
+    page.locator('#reviewed').check()
+    page.locator('#baseline').click()
+    original_key = state(page)['versions'][0]['requirements'][0]['key']
+    page.locator('#change').fill('Download monthly sales reports as CSV.')
+    page.locator('#compare').click()
+    candidate = page.locator('#changes .match-candidate')
+    expect(candidate).to_contain_text('Possible existing deliverable')
+    assert state(page)['changes'][0]['key'] != original_key
+    candidate.get_by_role('button', name='Use this baseline match', exact=True).click()
+    change = state(page)['changes'][0]
+    assert change['key'] == original_key
+    assert change['classification'] == 'Unclear' and not change['selected']
+    assert change['match_method'] == 'Reviewed wording match'
+    assert state(page)['quote'] is None and len(state(page)['versions']) == 1
+    page.reload()
+    expect(page.locator('#changes .operation')).to_contain_text('Reviewed wording match')
+    assert state(page)['changes'][0]['classification'] == 'Unclear'
+
+
+def test_priority_questions_keep_every_remaining_answer_accessible(page):
+    analyse(page)
+    nav(page, 'clarify')
+    assert page.locator('#questions > .edit-row').count() == 5
+    more = page.locator('#moreQuestions')
+    assert more.locator('.edit-row').count() > 0
+    expect(more.locator('.edit-row').first).not_to_be_visible()
+    more.locator('summary').first.click()
+    answer = more.locator('.edit-row input').first
+    expect(answer).to_be_visible()
+    key = more.locator('.edit-row').first.get_attribute('data-key')
+    answer.fill('Client will confirm this detail in the review meeting.')
+    answer.press('Tab')
+    page.locator('#apply').click()
+    reviewed = next(r for r in state(page)['requirements'] if r['key'] == key)
+    assert reviewed['status'] == 'Unclear'
+    assert reviewed['answer_evidence'][-1]['text'] == 'Client will confirm this detail in the review meeting.'
+
+
 def baseline(page):
     analyse(page)
     nav(page, 'brief')

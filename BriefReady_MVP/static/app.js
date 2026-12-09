@@ -213,7 +213,8 @@ function rebuildReviewedGraph() {
     if (!present.has(child)) questions.set(child, question);
   }
   for (const row of rows) if (row.status === 'Unclear') questions.set(row.key,
-    (s.analysis.questions || []).find(q => q.key === row.key)?.question || 'Please clarify ' + row.title + ': what exactly is included or excluded?');
+    nodes.get(row.key)?.conflict ? 'Is ' + row.title + ' included or excluded? Which conflicting statement is the agreed decision?' :
+    (s.analysis.questions || []).find(q => q.key === row.key)?.question || pack.clarifications?.[row.key] || 'Please clarify ' + row.title + ': what exactly is included or excluded?');
   for (const [key] of questions) if (!present.has(key)) rows.push({id: 'REQ-' + key, key,
     title: pack.labels[key] || key, status: 'Missing', detail: 'To be confirmed', quote: '', evidence: [], excluded: false});
   const descendants = key => {
@@ -325,17 +326,27 @@ function render() {
   }));
   if (!graph?.edges?.length) $('dependencyList').append(el('p', 'No dependency connections to display yet.', 'hint'));
   renderInterpretations();
-  put('questions', ...(s.analysis?.questions || []).map(q => {
+  const questionCards = (s.analysis?.questions || []).map(q => {
     const d = el('div', undefined, 'edit-row');
+    d.dataset.key = q.key;
     const row = rows.find(r => r.key === q.key), resolved = row?.status === 'Confirmed';
     const heading = el('div', undefined, 'question-heading');
     const shortQuestion = {budget: 'What’s the budget?', deadline: 'When should it launch?', content: 'Who supplies the content?', acceptance: 'What counts as done?', hosting: 'Who owns hosting?', product_data: 'Who supplies product data?', contact_destination: 'Where do enquiries go?', orders: 'Browse only, or buy online?', payment_provider: 'Which payment provider?', fulfilment: 'Delivery, pickup, or both?', design: 'What should it look like?'};
     heading.append(el('span', resolved ? '✓' : String((s.analysis.questions || []).indexOf(q) + 1).padStart(2, '0'), 'question-number'), el('strong', shortQuestion[q.key] || q.question));
     const context = el('details', undefined, 'question-context');
-    context.append(el('summary', resolved ? 'Reviewed' : q.priority >= 80 ? 'High priority' : 'Review next'), el('p', 'Priority ' + q.priority + '/100 · ' + (q.reason || 'heuristic'), 'hint'));
-    d.append(heading, context, textInput(s.answers[q.key], v => {s.answers[q.key] = v; resetReview(); save();}, 'text', 'Answer: ' + q.question));
+    context.append(el('summary', resolved ? 'Reviewed' : q.priority >= 80 ? 'High priority' : 'Review next'), el('p', q.question), el('p', 'Priority ' + q.priority + '/100 · ' + (q.reason || 'heuristic'), 'hint'));
+    const answer = textInput(s.answers[q.key], v => {s.answers[q.key] = v; resetReview(); save();}, 'text', 'Answer: ' + q.question);
+    answer.placeholder = {design: 'Reference, colours, layout and approval check', deadline: 'Launch date and review dates', budget: 'Agreed total and payment milestones'}[q.key] || 'Record the client’s answer; review before confirming';
+    d.append(heading, context, answer);
     return d;
-  }));
+  });
+  put('questions', ...questionCards.slice(0, 5));
+  if (questionCards.length > 5) {
+    const more = el('details', undefined, 'more-questions'); more.id = 'moreQuestions';
+    more.append(el('summary', (questionCards.length - 5) + ' more decisions'), ...questionCards.slice(5));
+    $('questions').append(more);
+  }
+  if (!questionCards.length) $('questions').append(el('p', rows.length ? 'No open clarification questions. Review the brief before saving agreement.' : 'Analyse a request to find the decisions worth asking about.', 'hint empty-state'));
   put('editor', ...rows.map(row => {
     const d = el('div', undefined, 'edit-row'); d.dataset.key = row.key;
     d.append(el('strong', row.id + ' · ' + row.title), evidence(row));
@@ -362,7 +373,30 @@ function render() {
       el('p', row.baseline_evidence?.length ? row.baseline_evidence.join(' | ') : 'No confirmed matching feature. Absence does not prove exclusion.', 'evidence'));
     const incoming = el('div'); incoming.append(el('small', 'NEW CLIENT REQUEST'), el('p', row.quote || row.detail, 'evidence'));
     comparison.append(original, incoming);
-    d.append(comparison, el('p', row.reason || 'Review against the agreement.', 'hint'),
+    d.append(comparison);
+    if (row.quantity_delta) {
+      const delta = row.quantity_delta, strip = el('div', undefined, 'quantity-delta');
+      strip.append(el('span', delta.before + ' agreed'), el('span', '→', 'delta-arrow'),
+        el('strong', delta.after + ' proposed'), el('span', (delta.change > 0 ? '+' : '') + delta.change + ' ' + delta.unit, 'delta-change'));
+      d.append(strip);
+    }
+    for (const candidate of row.match_candidates || []) {
+      const box = el('div', undefined, 'match-candidate');
+      box.append(el('strong', 'Possible existing deliverable'), el('p', candidate.detail, 'evidence'),
+        el('p', 'Shared wording: ' + candidate.shared_terms.join(', ') + '. Verify meaning before using this match.', 'hint'));
+      const useMatch = el('button', 'Use this baseline match', 'ghost');
+      useMatch.onclick = () => {
+        if (!editable()) return;
+        row.original_key ||= row.key; row.key = candidate.key; row.title = candidate.title;
+        row.baseline_evidence = clone(candidate.evidence); row.match_method = 'Reviewed wording match';
+        row.classification = 'Unclear'; row.selected = false;
+        row.operation = candidate.excluded ? 'add' : row.excluded ? 'remove' : 'modify';
+        row.reason = 'You linked this request to an existing deliverable. Review the requested difference, classification and commercial terms.';
+        row.match_candidates = []; invalidateQuote(); save(); render();
+      };
+      box.append(useMatch); d.append(box);
+    }
+    d.append(el('p', row.reason || 'Review against the agreement.', 'hint'),
       select(classes, row.classification, v => {row.classification = v; row.selected = false; invalidateQuote(); save(); render();}, row.title + ' classification'),
       textInput(row.reviewReason || '', v => {row.reviewReason = v; invalidateQuote(); save();}, 'text', row.title + ' review reason'));
     d.lastChild.placeholder = 'Record why you accepted or changed this classification';
@@ -549,7 +583,7 @@ $('approveChange').onclick = () => {
       const existing = requirements.find(x => x.key === row.key && !x.excluded);
       requirements = requirements.filter(x => x.key !== row.key);
       requirements.push({id: 'CHG-' + (s.versions.length + 1) + '-' + row.id, key: row.key,
-        title: row.title, detail: row.detail, quote: row.quote, evidence: row.evidence,
+        title: row.title, detail: row.quantity_delta ? row.quantity_delta.after + ' pages (reviewed total)' : row.detail, quote: row.quote, evidence: row.evidence,
         status: 'Confirmed', excluded: row.operation === 'remove' || !!row.excluded,
         acceptance: row.operation === 'remove' ? '' : row.acceptance ?? existing?.acceptance ?? ''});
     }

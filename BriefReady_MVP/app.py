@@ -18,18 +18,27 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict, field_validator
 
-app = FastAPI(title='BriefReady', version='0.4.0')
+app = FastAPI(title='BriefReady', version='0.4.1')
 ROOT = Path(__file__).parent
+
+NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
+                'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12,
+                'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16,
+                'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'twenty': 20,
+                'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70,
+                'eighty': 80, 'ninety': 90}
+PAGE_NUMBER = r'(?:\d+|' + '|'.join(NUMBER_WORDS) + r')(?:[ -](?:one|two|three|four|five|six|seven|eight|nine))?'
+PAGE_PATTERN = r'\b(?P<count>' + PAGE_NUMBER + r')[ -]+(?:(?:more|extra|additional)[ -]+)?(?:web[ -]*)?pages?\b'
 
 FEATURES = {
     'website': ('Website', r'\b(?:web\s?site|web app|web application|landing page)\b'),
-    'pages': ('Pages', r'\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:web\s*)?pages?\b'),
+    'pages': ('Pages', PAGE_PATTERN),
     'catalogue': ('Product catalogue', r'\b(?:catalogue|catalog|product showcase|product listings?|browse products|digital menu)\b'),
     'contact': ('Contact form', r'\b(?:contact|enquiry|inquiry) form\b'),
     'responsive': ('Responsive design', r'\b(?:responsive|mobile[ -]friendly)\b'),
-    'auth': ('Customer authentication', r'\b(?:customer login|user login|log[ -]?in(?: system)?|sign[ -]?in|authentication|user accounts?|customer accounts?|member accounts?|sign[ -]?up|registration|members? (?:can |to )?(?:log|sign) in)\b'),
+    'auth': ('Customer authentication', r'\b(?:customer login|user login|log[ -]?in(?:to)?(?: system)?|sign[ -]?in(?:to)?|authentication|user accounts?|customer accounts?|member accounts?|sign[ -]?up|registration|members? (?:can |to )?(?:log|sign) in)\b'),
     'cart': ('Shopping cart', r'\b(?:shopping cart|cart|basket)\b'),
-    'payment': ('Online payments', r'\b(?:online payments?|payments? gateway|payments? integration|UPI|Stripe|Razorpay|accept payments?|pay (?:online|by card|with (?:a |their )?(?:credit |debit )?card)|card payments?)\b'),
+    'payment': ('Online payments', r'\b(?:online payments?|payments? gateway|payments? integration|UPI|Stripe|Razorpay|accept payments?|pay (?:online|by (?:a |their )?(?:credit |debit )?card|with (?:a |their )?(?:credit |debit )?card)|card payments?)\b'),
     'orders': ('Online ordering', r'\b(?:online order(?:s|ing)?|online purchas(?:e|es|ing)|buy products online|purchase products online|buy online|order food|checkout)\b'),
     'tracking': ('Order tracking', r'\b(?:order tracking|track (?:their )?orders?)\b'),
     'admin': ('Admin dashboard', r'\b(?:admin(?:istrative)? dashboard|admin panel|management dashboard)\b'),
@@ -81,11 +90,95 @@ def exclusion(clause, start, end):
     # Negating a problem/change/removal does not exclude the feature itself.
     left = re.sub(r"\bno (?:problems?|issues?|bugs?|changes?) (?:with|to|in)\b", '', left, flags=re.I)
     left = re.sub(r"\b(?:do not|don't|never) (?:remove|drop|exclude)\b", '', left, flags=re.I)
-    prefix = re.search(r"\b(?:without|remove|drop|exclude|excluding|no(?: need for)?|(?:do not|don't|not|never) (?:need|include|want|require|implement|enable))\b", left, re.I)
+    prefix = re.search(r"\b(?:without|remove|drop|exclude|excluding|no(?: need for)?|(?:do not|don't|not|never) (?:need|include|want|require|implement|enable|add|build|accept|offer|support|provide)|must not (?:be able to )?)\b", left, re.I)
+    bare_not = re.match(r'\s*not\s+(?!(?:only|sure|certain|broken|working)\b)', left, re.I)
     suffix = re.search(r'\b(?:not included|not required|not needed|excluded|out of scope)\b', right, re.I)
     # Do not extend suffix negation backwards across a new positive request.
     suffix_ok = suffix and not re.search(r'\b(?:with|add|include|build|need)\b', right[:suffix.start()], re.I)
-    return bool(prefix or suffix_ok)
+    return bool(prefix or bare_not or suffix_ok)
+
+
+def page_quantity(statement):
+    """An explicit, single page count; ranges and alternatives stay for review."""
+    matches = list(re.finditer(PAGE_PATTERN, statement, re.I))
+    if not matches:
+        return None
+    prefix = statement[:matches[-1].start()]
+    if (re.search(r'\b(?:or|up to|at least|about|around|approximately)\s*$', prefix, re.I) or
+            re.search(r'\bbetween\b[^.!;]*$', prefix, re.I)):
+        return None
+    if len(matches) > 1 and not re.search(r'\bto\s*$', statement[:matches[-1].start()], re.I):
+        return None
+    match = matches[-1]
+    parts = re.split(r'[ -]+', match['count'].lower())
+    value = int(parts[0]) if parts[0].isdigit() else sum(NUMBER_WORDS[p] for p in parts)
+    return dict(value=value, quote=match.group(), start=match.start())
+
+
+def page_delta(row, matches):
+    if row['key'] != 'pages' or row['excluded'] or row['status'] != 'Confirmed':
+        return None
+    approved = [x for x in matches if not x.get('excluded')]
+    # An edited approved detail is authoritative over its historical source.
+    old = [page_quantity(x.get('detail') or x.get('quote') or '') for x in approved]
+    old = [x for x in old if x]
+    clauses = row.get('evidence') or [row['quote']]
+    if len(clauses) != 1 or len({x['value'] for x in old}) != 1:
+        return None
+    clause = clauses[0]
+    new = page_quantity(clause)
+    if not new:
+        return None
+    additive = bool(re.search(r'\b(?:add|another|extra|additional)\s*$', clause[:new['start']], re.I) or
+                    re.search(r'\b(?:more|extra|additional)\b', new['quote']))
+    before = old[0]['value']
+    after = before + new['value'] if additive else new['value']
+    return dict(unit='pages', before=before, after=after, change=after - before,
+                basis='additional pages' if additive else 'explicit total')
+
+
+def clarification_question(key, title, conflict=False):
+    if conflict:
+        return f'Is {title} included or excluded? Which conflicting statement is the agreed decision?'
+    return {
+        'design': 'Which reference, colours and layout should define the design, and how will you approve it?',
+        'deadline': 'What exact launch date and review milestones should we agree?',
+        'budget': 'What total budget and payment milestones should we agree?',
+        'pages': 'How many pages are included, and what is the final page list?',
+    }.get(key, f'Please clarify {title}: what exactly is included or excluded?')
+
+
+MATCH_STOPWORDS = set('a an the this that these those to of for from with and or in on by as is are be it '
+                      'we our you your client clients please need want should must can could would will '
+                      'add build make allow able feature request additional include provide support'.split())
+MATCH_ALIASES = {'download': 'export', 'downloads': 'export', 'exporting': 'export',
+                 'exports': 'export', 'reports': 'report', 'reporting': 'report',
+                 'notifications': 'notification', 'notify': 'notification',
+                 'emails': 'email', 'searching': 'search', 'searches': 'search'}
+
+
+def wording_candidates(row, baseline):
+    """Transparent lexical suggestions, never an automatic semantic match."""
+    if not row['key'].startswith(('custom_', 'manual-')):
+        return []
+    def tokens(text):
+        return {MATCH_ALIASES.get(t, t) for t in re.findall(r'[a-z0-9]+', text.lower())
+                if t not in MATCH_STOPWORDS}
+    incoming = tokens(row['detail'])
+    candidates = []
+    for existing in baseline:
+        if existing.status != 'Confirmed' or not existing.key.startswith(('custom_', 'manual-')):
+            continue
+        original = tokens(existing.detail)
+        shared = incoming & original
+        similarity = len(shared) / max(1, len(incoming | original))
+        if len(shared) < 2 or similarity < .5:
+            continue
+        candidates.append((similarity, dict(key=existing.key, title=existing.title,
+            detail=existing.detail, excluded=existing.excluded,
+            evidence=existing.evidence or [existing.quote or existing.detail],
+            shared_terms=sorted(shared), reason='Similar wording; verify that both statements describe the same deliverable.')))
+    return [candidate for _, candidate in sorted(candidates, key=lambda x: (-x[0], x[1]['key']))[:3]]
 
 
 def rule_extract(text):
@@ -98,6 +191,8 @@ def rule_extract(text):
         for start, end, key, label, phrase in sorted(hits):
             excluded = exclusion(clause, start, end)
             vague = (key in ('design', 'deadline') and bool(VAGUE.search(phrase))) or bool(CONDITIONAL.search(clause))
+            if key == 'pages' and page_quantity(clause) is None:
+                vague = True
             # A concise item-specific summary; exact full evidence is separate.
             detail = phrase
             if key == 'design':
@@ -353,7 +448,7 @@ def build_analysis(text, use_ai=False):
                 questions[child] = question
     for row in rows:
         if row['status'] == 'Unclear':
-            questions.setdefault(row['key'], f"Please clarify {row['title']}: what exactly is included or excluded?")
+            questions.setdefault(row['key'], clarification_question(row['key'], row['title'], len(polarity[row['key']]) > 1))
     for key in questions:
         if key not in present:
             rows.append(dict(key=key, title=LABELS[key], detail='To be confirmed', quote='',
@@ -393,7 +488,8 @@ def build_analysis(text, use_ai=False):
                 graph=dict(nodes=[dict(id=k, **v) for k, v in graph.nodes(data=True)],
                            edges=[dict(source=a, target=b) for a, b in graph.edges()]),
                 interpretations=interpretations,
-                knowledge=dict(dependencies=DEPENDENCIES, labels=LABELS, impact=IMPACT))
+                knowledge=dict(dependencies=DEPENDENCIES, labels=LABELS, impact=IMPACT,
+                               clarifications={key: clarification_question(key, title) for key, title in LABELS.items()}))
 
 
 @app.post('/api/analyze')
@@ -423,11 +519,13 @@ def compare(data: ChangeInput, request: Request):
         evidence = list(dict.fromkeys(q for x in matches for q in
                         (x.get('evidence') or [x.get('quote') or x.get('detail')]) if q))
         clause = row['evidence'][0] if row['evidence'] else row['quote']
-        defect_flags = [bool(re.search(r"\b(?:fix|broken|does not work|doesn't work|bug|not working|incorrect)\b", q, re.I))
+        defect_flags = [bool(re.search(r"\b(?:fix|repair|broken|does not work|doesn't work|bug|not (?:working|sending|loading|saving)|incorrect)\b", q, re.I))
                         for q in row['evidence']]
         defect = bool(defect_flags) and all(defect_flags)
         active_match = any(not x.get('excluded') for x in matches)
         removing = row['excluded'] and active_match
+        delta = page_delta(row, matches)
+        candidates = wording_candidates(row, data.baseline) if not matches else []
         if defect and active_match:
             kind = 'Defect correction'
             reason = 'The request reports a fault in a feature present in the approved scope; no automatic extra charge.'
@@ -436,13 +534,22 @@ def compare(data: ChangeInput, request: Request):
             reason = 'An approved feature is being removed. Review delivery implications and any agreed credit; removal is not automatically billable.'
         elif row['status'] == 'Unclear' or row['excluded'] or any(defect_flags) and not defect:
             kind = 'Unclear'
-            reason = 'Ambiguous, negative, or mixed repair/new-work evidence needs a manual decision.'
+            reason = ('Similar wording exists in the approved brief. Review the suggested match before deciding scope or price.' if candidates else
+                      'Ambiguous, negative, or mixed repair/new-work evidence needs a manual decision.')
         elif matches and all(x.get('excluded') for x in matches):
             kind = 'Scope expansion'
             reason = 'This feature was explicitly excluded in the approved scope and is now requested.'
         elif not matches:
             kind = 'Unclear' if row['key'].startswith('custom_') else 'Potential scope expansion'
             reason = 'No confirmed canonical/alias match. Absence is not an explicit exclusion; review the original agreement.'
+            if candidates:
+                reason = 'Similar wording exists in the approved brief. Review the suggested match before deciding scope or price.'
+        elif delta and delta['change'] > 0:
+            kind = 'Scope expansion'
+            reason = f"The agreed page count increases from {delta['before']} to {delta['after']} (+{delta['change']}). Review the added work and price; no charge is applied automatically."
+        elif delta and delta['change'] < 0:
+            kind = 'Potential revision'
+            reason = f"The agreed page count decreases from {delta['before']} to {delta['after']}. Review the reduced scope and any agreed credit; no automatic charge."
         elif row['key'] == 'design' and re.search(r'\b(?:redesign|entire|complete overhaul)\b', clause, re.I):
             kind = 'Major modification'
             reason = 'A broad redesign of an approved design is requested; commercial terms still require review.'
@@ -452,11 +559,12 @@ def compare(data: ChangeInput, request: Request):
         else:
             kind = 'Potential revision'
             reason = 'A canonical/alias match exists, but the new wording differs. Review against revision allowance and acceptance criteria.'
-        operation = 'remove' if removing else ('none' if kind == 'Clarification' else 'modify' if active_match else 'add')
+        operation = 'remove' if removing else ('none' if kind == 'Clarification' or row['excluded'] else 'modify' if active_match else 'add')
         changes.append(dict(id=row['id'], key=row['key'], title=row['title'], detail=row['detail'],
                             quote=clause, evidence=row['evidence'], excluded=row['excluded'],
                             baseline_evidence=evidence, classification=kind, suggested_classification=kind,
-                            reason=reason, operation=operation, match_method='canonical / alias' if matches else 'unmatched'))
+                            reason=reason, operation=operation, match_method='canonical / alias' if matches else 'unmatched',
+                            quantity_delta=delta, match_candidates=candidates))
     return dict(mode=analysis['mode'], ai=analysis['ai'], changes=changes)
 
 

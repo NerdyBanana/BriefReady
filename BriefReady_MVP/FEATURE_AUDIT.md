@@ -1,5 +1,7 @@
 # Checklist audit: what is actually built
 
+Local candidate update: 0.4.1 adds reviewed custom-wording suggestions, explicit page-count deltas, polarity/fault fixes, progressive questions and immediate source readability. All 154 local checks pass. These changes have not been published; the audit's hosted 0.4.0 evidence below remains separate. See EVALUATION_UPGRADE.md and TEST_REPORT.md.
+
 Audit date: 10 December 2026. Scope: the user's pasted QA checklist and the supplied Round 2 development brief. The Round 1 PRD is a proposal, not a feature-completion claim.
 
 **Verdict: the core hosted MVP works, but not every feature in the original proposal/development brief is fully implemented.** The current regression suite passes **130/130 cases (101 backend/configuration, 29 Chromium browser)** locally and on GitHub's Linux runner. Public guest, Gemini, mobile, quote/approval and Docker checks also passed. Passing those cases does not establish general model accuracy or comprehensive real-user usability.
