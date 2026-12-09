@@ -30,6 +30,8 @@ For AI, configure `GEMINI_API_KEY` in the server environment using your local se
 
 ## Judge walkthrough
 
+**Free hosting: first load may take about 60 seconds.** Let the app finish waking before starting the walkthrough.
+
 1. Load the synthetic sample and analyse it. Review the original request and Confirmed, Unclear and Missing items.
 2. Inspect the graph; drag, zoom and filter. Simulate catalogue/checkout interpretations where offered. Simulations never approve features.
 3. Record answers, apply them, and manually review statuses. Edit requirements and acceptance criteria. Copy the brief or checklist.
