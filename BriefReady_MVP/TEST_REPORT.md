@@ -1,0 +1,92 @@
+# Current test report: editorial revision
+
+**130 passed, 0 failures, 0 errors, 0 skipped.** 101 backend/configuration/scenario and 29 Chromium browser cases. Latest run: 2026-12-10T04:06:00.148422+05:30; wall time 118.79s, JUnit time 118.622s. Same Windows/Python 3.13.1 and pinned QA/application environment as the preceding run. Backend pricing/extraction logic was not changed for this design revision.
+
+New coverage checks palette persistence/local font loading, three-module navigation, removed header motion button, curved-path selection/clear, keyboard camera movement and the source inspector. Existing full quotation, hourly/revision/discount, approval/rejection, source preservation, storage, responsive and security cases remain passing. The standalone synthetic sample reaches INR 46000, records approval and retains two versions after reload.
+
+Base text contrast was measured in all three palettes, dark and light. Primary text ratios: 10.78-16.85; secondary: 5.14-9.63. This is a token check, not comprehensive accessibility certification. Six inspected captures cover all palette directions plus dark/light/mobile graph views; capture run reported no page errors or mobile overflow. The selected graph animation and reduced-motion behaviour have a separate runtime check. See DESIGN_REVISION.md and TEST_CASE_RESULTS.md.
+
+During verification the palette event selector was corrected to avoid matching the HTML root. Scroll-aware graph tests now hover the visible canvas and retain movement assertions. Acceptance/evidence disclosures are targeted separately, and navigation helpers follow the new contextual steps. No assertion was weakened to hide a functional failure.
+
+Public deployment remains on hold. Earlier Docker-engine, hosted verification, independent usability and general semantic-accuracy limits remain. The previous 128-case report below is historical.
+
+---
+
+# Actual test report
+
+Version 0.4.0, 10 December 2026. **Final result: 128 passed, 0 failures, 0 errors, 0 skipped.** 101 backend/configuration/scenario cases and 27 real Chromium browser tests. Latest run: 2026-12-10T03:35:12.276040+05:30. Pytest wall time 228.84s; JUnit time 228.645s. This is test-suite duration, not an app latency measurement.
+
+Environment: Windows, Python 3.13.1, pinned application dependencies, pytest 9.2.0, Playwright 1.65.3 and Chromium build 1255. A fresh pip check reported no broken requirements.
+
+From the application directory:
+
+```powershell
+$env:PLAYWRIGHT_BROWSERS_PATH = 'C:\Users\lenovo\AppData\Local\ms-playwright'
+$env:BRIEFREADY_E2E = '1'
+..\.venv2\Scripts\python.exe -m pytest -q --tb=short --junitxml=test-results/junit.xml
+```
+
+## Latest upgrade evidence
+
+- Existing 90 cases retained. Added 32 developer-curated intent scenarios and six browser cases for routes/native new tabs, theme/motion persistence, reduced motion/dialog/skip-link keyboard behaviour, reviewed graph activation/pruning, mobile navigation/filter/targets and base text contrast tokens.
+- Existing graph tests now assert non-overlapping node boxes and existing approval tests assert that the current graph contains approved new features.
+- The 32 cases pass their specified source/status/exclusion and Missing-decision checks. This is not an independent model-accuracy benchmark; broader language, entailment and general semantic matching remain limited.
+- Final mobile checks passed after correcting transient overflow in the fold animation. No assertion was weakened to hide overflow.
+- Fresh live Gemini probe succeeded with 3 validated provider rows, exact source evidence and retained payment exclusion. No secret was printed or committed.
+- Repaired standalone judge smoke passed against the final preview. Seven final captures verify both themes, graph, intake, quote and mobile overview; capture workflow reported no page errors or mobile overflow and quote INR 46000.
+- Theme/token contrast checks are limited to primary/secondary text on base backgrounds, not a complete WCAG certification. Touch hardware, screen readers, independent usability, production performance and public hosting remain unverified.
+
+Read [TEST_CASE_RESULTS.md](TEST_CASE_RESULTS.md) for every expected/actual case, [UPGRADE_REPORT.md](UPGRADE_REPORT.md) for the rubric and [PREDEPLOYMENT_PLAN.md](PREDEPLOYMENT_PLAN.md) for the plan. Source JUnit/screenshots are in test-results; seven UI captures and intent-evaluation.json are in workspace outputs.
+
+One non-failing Starlette/HTTPX TestClient deprecation warning remains. Docker engine was stopped; no container run is claimed. Public deployment remains on hold. Python 3.11/container compatibility is configured but the local run used 3.13.1.
+
+## Earlier build and audit evidence (historical)
+
+The sections below describe prior checks and known limits. The run above supersedes their 77/90 test counts. Earlier statements about missing conditional graph updates are superseded by the basic reviewed updates in version 0.4.
+
+## Coverage and observed results
+
+| Area | Actual checks and outcome |
+| --- | --- |
+| Extraction | Clear/vague/incomplete input, repeated evidence, newlines, coordinated negation and exclusions, contradictions and unknown keys passed. |
+| Grounding | Fabricated/unrelated source quotes rejected; exact Unicode source offsets verified; exclusions preserved; concise contact quote retained with clause context. |
+| Graph | Unique nodes/valid edges, missing decisions, conflict appearance, drag, zoom/reset, filtering and keyboard selection passed. |
+| Interpretations | Catalogue/booking alternatives appear where relevant; selection stays hypothetical and never mutates approved requirements. |
+| Brief/answers | Recorded answers require status review; original source survives edits; edits reset review; acceptance criteria and copied deliverables verified. |
+| ScopeGuard | Existing-feature defect, redesign, explicit exclusion versus unmentioned feature, mixed repair/new work, add/remove operations and evidence/reasons passed. |
+| Pricing | INR 30,000 + 5,000 + 4,000 + 7,000 = INR 46,000. Discount/paise rounding, non-billable classes, duplicate IDs/keys, invalid/non-finite inputs and calculated overflow checks passed. |
+| Hourly | 2.5 hours at INR 1,500 plus INR 4,000 fixed, less 10% incremental discount: INR 36,975. Browser sample replacing auth fixed price with 2.5 hours: INR 44,750. |
+| Revisions | Included allowance blocks extra fees; two features in one extra revision event produce one INR 1,000 fee and one used revision event. |
+| Approval/rejection | Stale quote/unselected charge/tentative class/replay protections; original snapshot retention; removal approval; rejected request leaves versions and price unchanged; rejection survives reload. |
+| Storage | Refresh persistence, separate browser contexts, same-origin stale-tab protection, corrupt/denied storage and export passed. |
+| Security/errors | XSS text rendering, secret/static-file isolation, request caps/JSON validation, headers, synthetic prompt-like input, provider-error sanitisation, API failure and clipboard fallback passed. No general penetration-test claim. |
+| Responsive | All six workspaces checked at 375px without horizontal overflow. Additional 390px live-workflow capture checked. Desktop screenshots inspected. |
+| Deployment config | Render free-plan/root configuration, health route, secret environment declaration and PORT wiring passed static/configuration tests. |
+
+## Live Gemini and separate integrated walkthrough
+
+Live inference was explicitly tested using only synthetic requests and the existing server environment key. No key was printed or put into source files.
+
+- The updated flat structured response schema succeeded with `gemini-3.1-flash-lite`. The standalone probe returned `status=success`, three accepted provider requirements, valid source evidence and preserved payment exclusion.
+- A separate Chromium walkthrough used the actual running local server on port 8010 with **Use Gemini** enabled. Initial analysis returned `status=success` and five validated provider rows. ScopeGuard displayed a successful live response with four validated provider rows.
+- That walkthrough reviewed the synthetic sample, saved a demonstration baseline, classified the change, calculated **INR 46,000**, recorded a demonstration approval and reloaded two saved versions. It reported **zero JavaScript page errors** and no mobile horizontal overflow.
+- Sanitised metadata is in workspace `outputs/live-walkthrough.json`; six representative desktop/mobile captures are alongside it. Provider row counts are not an extraction-quality score and may include rows anchored by rules.
+
+Provider failure behaviour is also covered with mocks for HTTP 400/401/403/404/429/503, invalid schema/JSON, timeout and local rate limiting. These tests do not require live quota exhaustion. Local-only consent mode was verified to avoid provider calls even with a configured key.
+
+## Verification limits
+
+- One dependency deprecation warning remains: Starlette's TestClient warns that the HTTPX integration is deprecated. It did not affect the passing suite; runtime does not depend on TestClient.
+- Docker CLI was present, but Docker Desktop's Linux engine was stopped. Container build/run was not verified.
+- No public Render deployment, anonymous hosted walkthrough, remote GitHub Actions run or public repository verification occurred.
+- The Render/Docker settings target Python 3.11.14; dependency metadata supports 3.11, but local tests ran on 3.13.1. No separate 3.11/container execution is claimed.
+- No labelled held-out extraction/classification benchmark, F1, question-reduction percentage, calibrated probabilities, independent user study, p95 latency target or exhaustive accessibility certification is claimed.
+- The test suite cannot establish complete semantic accuracy, authenticated approvals, production multi-tenant security or immutable history; those are outside this guest prototype's design.
+
+## Checklist audit refresh
+
+The original 77 cases were rerun successfully before new checks were added. Newly added backend regressions reproduced three malformed-provider crashes and an unsupported quotation total before fixes. The final 90-case run passed with no skips. The new browser checks cover answer evidence after reload, contradictory baseline approval, acceptance retention and three damaged nested-storage shapes. Graph pan and Other/undecided also have direct assertions.
+
+The standalone smoke script was repaired and independently passed against the restarted project-owned preview at http://127.0.0.1:8010. A fresh live Gemini probe returned success, three accepted provider rows, valid source evidence and preserved payment exclusion. Docker's engine is still stopped, so container verification remains blocked. Public deployment/repository/remote CI remain unverified.
+
+Read [FEATURE_AUDIT.md](FEATURE_AUDIT.md) for all 24 areas and outstanding capability gaps. Read [TEST_CASE_RESULTS.md](TEST_CASE_RESULTS.md) for each collected case's expected output/state, actual result, runtime and source evidence. The earlier integrated screenshot walkthrough above is historical build evidence; the latest audit checks are identified separately here.

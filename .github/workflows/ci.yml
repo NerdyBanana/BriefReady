@@ -1,0 +1,35 @@
+name: BriefReady QA
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: BriefReady_MVP
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: BriefReady_MVP/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q --junitxml=test-results/junit.xml
+        env:
+          BRIEFREADY_E2E: '1'
+          GEMINI_API_KEY: ''
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-results
+          path: BriefReady_MVP/test-results/
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t briefready-test BriefReady_MVP
+      - run: docker run -d --name briefready-test -e PORT=8000 -p 8000:8000 briefready-test
+      - run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/health

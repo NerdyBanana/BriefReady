@@ -1,0 +1,402 @@
+[
+  {
+    "id": "neutral-problems",
+    "text": "There are no problems with customer login. Keep customer login working.",
+    "expected": [
+      {
+        "key": "auth",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "neutral-issues",
+    "text": "There are no issues with the shopping cart.",
+    "expected": [
+      {
+        "key": "cart",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "neutral-bugs",
+    "text": "There are no bugs in the payment gateway.",
+    "expected": [
+      {
+        "key": "payment",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "neutral-changes",
+    "text": "No changes to the contact form.",
+    "expected": [
+      {
+        "key": "contact",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "preserve-feature",
+    "text": "Do not remove customer login.",
+    "expected": [
+      {
+        "key": "auth",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "keep-cart",
+    "text": "Never drop the shopping cart.",
+    "expected": [
+      {
+        "key": "cart",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "direct-no",
+    "text": "No customer login.",
+    "expected": [
+      {
+        "key": "auth",
+        "status": "Confirmed",
+        "excluded": true
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "coordinated-no",
+    "text": "No login or shopping cart.",
+    "expected": [
+      {
+        "key": "cart",
+        "status": "Confirmed",
+        "excluded": true
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "suffix-no",
+    "text": "Online payments are not included.",
+    "expected": [
+      {
+        "key": "payment",
+        "status": "Confirmed",
+        "excluded": true
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "without",
+    "text": "A website without customer login.",
+    "expected": [
+      {
+        "key": "auth",
+        "status": "Confirmed",
+        "excluded": true
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "dont-want",
+    "text": "We don't want a shopping cart.",
+    "expected": [
+      {
+        "key": "cart",
+        "status": "Confirmed",
+        "excluded": true
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "remove",
+    "text": "Remove customer login.",
+    "expected": [
+      {
+        "key": "auth",
+        "status": "Confirmed",
+        "excluded": true
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "conditional-maybe",
+    "text": "Maybe add a shopping cart.",
+    "expected": [
+      {
+        "key": "cart",
+        "status": "Unclear",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "conditional-budget",
+    "text": "Add payment gateway if the budget allows it.",
+    "expected": [
+      {
+        "key": "payment",
+        "status": "Unclear",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "conditional-consider",
+    "text": "We are considering customer login.",
+    "expected": [
+      {
+        "key": "auth",
+        "status": "Unclear",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "conditional-could",
+    "text": "We could add a booking system.",
+    "expected": [
+      {
+        "key": "booking",
+        "status": "Unclear",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "conditional-undecided",
+    "text": "We are undecided about online payments.",
+    "expected": [
+      {
+        "key": "payment",
+        "status": "Unclear",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "vague-style",
+    "text": "Build a modern website.",
+    "expected": [
+      {
+        "key": "design",
+        "status": "Unclear",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "vague-speed",
+    "text": "Complete the website quickly.",
+    "expected": [
+      {
+        "key": "deadline",
+        "status": "Unclear",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "vague-premium",
+    "text": "Make the design premium.",
+    "expected": [
+      {
+        "key": "design",
+        "status": "Unclear",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "signin-paraphrase",
+    "text": "Members can sign in.",
+    "expected": [
+      {
+        "key": "auth",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "accounts-paraphrase",
+    "text": "Create member accounts.",
+    "expected": [
+      {
+        "key": "auth",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "basket-paraphrase",
+    "text": "Add a basket.",
+    "expected": [
+      {
+        "key": "cart",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "card-paraphrase",
+    "text": "Customers can pay by card.",
+    "expected": [
+      {
+        "key": "payment",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": [
+      "payment_provider"
+    ]
+  },
+  {
+    "id": "credit-card-paraphrase",
+    "text": "Customers can pay with a credit card.",
+    "expected": [
+      {
+        "key": "payment",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "products-paraphrase",
+    "text": "Visitors can browse products.",
+    "expected": [
+      {
+        "key": "catalogue",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": [
+      "orders"
+    ]
+  },
+  {
+    "id": "slot-paraphrase",
+    "text": "Customers can reserve a time slot.",
+    "expected": [
+      {
+        "key": "booking",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": [
+      "availability"
+    ]
+  },
+  {
+    "id": "schedule-paraphrase",
+    "text": "Customers can schedule appointments.",
+    "expected": [
+      {
+        "key": "booking",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": []
+  },
+  {
+    "id": "business-domain",
+    "text": "Build a website with a contact form.",
+    "expected": [
+      {
+        "key": "contact",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": [
+      "contact_destination"
+    ]
+  },
+  {
+    "id": "booking-domain",
+    "text": "Build a booking system.",
+    "expected": [
+      {
+        "key": "booking",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": [
+      "booking_type"
+    ]
+  },
+  {
+    "id": "ecommerce-domain",
+    "text": "Enable online ordering.",
+    "expected": [
+      {
+        "key": "orders",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": [
+      "cart",
+      "payment",
+      "fulfilment"
+    ]
+  },
+  {
+    "id": "custom-app-domain",
+    "text": "Build a web app with an admin dashboard.",
+    "expected": [
+      {
+        "key": "admin",
+        "status": "Confirmed",
+        "excluded": false
+      }
+    ],
+    "missing": [
+      "admin_roles"
+    ]
+  }
+]

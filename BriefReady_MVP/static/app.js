@@ -1,0 +1,590 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+};
+const put = (id, ...nodes) => $(id).replaceChildren(...nodes);
+const clone = x => JSON.parse(JSON.stringify(x));
+const money = n => Number(n).toLocaleString('en-IN', {style: 'currency', currency: 'INR'});
+const storageKey = 'briefready-mvp-v1';
+const billable = new Set(['Scope expansion', 'Major modification', 'Extra revision']);
+const tentative = new Set(['Unclear', 'Potential revision', 'Potential scope expansion']);
+const init = () => ({
+  project: '', request: '', analysis: null, analysisSource: '', answers: {}, requirements: [],
+  versions: [], change: '', comparedSource: '', changes: [], base: 30000, allowance: 2,
+  revisionRate: 1000, revisionUsed: 0, discount: 0, quote: null, quoteSource: '',
+  rates: {auth: 5000, cart: 4000, payment: 7000, pages: 1500, admin: 8000, design: 3000, booking: 6000, tracking: 4000},
+  mode: '', ai: null, interpretation: null, hourlyRate: 1500, useAI: false, decisions: [],
+  approvalNote: '', rejectionReason: ''
+});
+let s = init(), storageSnapshot = null, storageConflict = false, storageAvailable = true, startupWarning = '';
+function restore(raw) {
+  const data = JSON.parse(raw);
+  const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const number = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+  const strings = v => Array.isArray(v) && v.every(x => typeof x === 'string');
+  const optional = (v, check) => v === undefined || check(v);
+  const validRow = r => record(r) && typeof r.key === 'string' && typeof r.title === 'string' &&
+    typeof r.detail === 'string' && ['Confirmed', 'Unclear', 'Missing'].includes(r.status) &&
+    optional(r.quote, v => typeof v === 'string') && optional(r.excluded, v => typeof v === 'boolean') &&
+    optional(r.acceptance, v => typeof v === 'string') && optional(r.evidence, strings) &&
+    optional(r.answer_evidence, v => Array.isArray(v) && v.every(a => record(a) && typeof a.text === 'string' && typeof a.time === 'string'));
+  const amount = v => ['number', 'string'].includes(typeof v) && String(v).trim() !== '' && number(Number(v));
+  const validQuote = q => record(q) && ['base', 'additional', 'discount', 'proposed'].every(k => amount(q[k])) &&
+    Array.isArray(q.charges) && q.charges.every(c => record(c) && typeof c.id === 'string' && amount(c.amount) && optional(c.covers, strings));
+  const validAnalysis = a => record(a) && Array.isArray(a.requirements) && a.requirements.every(validRow) &&
+    Array.isArray(a.questions) && a.questions.every(q => record(q) && typeof q.key === 'string' && typeof q.question === 'string') &&
+    record(a.graph) && Array.isArray(a.graph.nodes) && a.graph.nodes.every(n => record(n) && typeof n.id === 'string' && typeof n.label === 'string') &&
+    Array.isArray(a.graph.edges) && a.graph.edges.every(e => record(e) && typeof e.source === 'string' && typeof e.target === 'string') &&
+    Array.isArray(a.interpretations) && a.interpretations.every(i => record(i) && typeof i.name === 'string' && typeof i.detail === 'string' && strings(i.features) && strings(i.decisions));
+  const validChange = r => record(r) && typeof r.id === 'string' && typeof r.key === 'string' &&
+    typeof r.title === 'string' && typeof r.detail === 'string' && typeof r.classification === 'string' &&
+    optional(r.evidence, strings) && optional(r.baseline_evidence, strings);
+  if (!record(data) ||
+      !['requirements', 'versions', 'changes'].every(k => Array.isArray(data[k])) ||
+      !['project', 'request', 'change'].every(k => typeof data[k] === 'string') ||
+      !record(data.answers) || !Object.values(data.answers).every(v => typeof v === 'string') ||
+      !record(data.rates) || !Object.values(data.rates).every(number) ||
+      !['base', 'allowance', 'revisionRate', 'revisionUsed', 'discount'].every(k => number(data[k])) ||
+      !data.requirements.every(validRow) ||
+      !data.versions.every(v => record(v) && typeof v.version === 'string' && typeof v.time === 'string' && number(v.price) && Array.isArray(v.requirements) && v.requirements.every(validRow)) ||
+      !data.changes.every(validChange) ||
+      (data.analysis != null && !validAnalysis(data.analysis)) ||
+      (data.quote != null && !validQuote(data.quote)) ||
+      !optional(data.hourlyRate, number) ||
+      !optional(data.decisions, v => Array.isArray(v) && v.every(d => record(d) && typeof d.version === 'string' && typeof d.text === 'string' && typeof d.reason === 'string'))) throw Error('Invalid saved workspace');
+  // Never revive a pre-update quotation: its input snapshot was not recorded.
+  return {...init(), ...data, quote: data.quoteSource ? data.quote : null};
+}
+try {
+  storageSnapshot = localStorage.getItem(storageKey);
+  if (storageSnapshot) s = restore(storageSnapshot);
+} catch (e) {
+  if (e.name === 'SecurityError' || e.name === 'NotSupportedError') {
+    storageAvailable = false;
+    startupWarning = 'Browser storage is unavailable. Work is temporary; export before closing.';
+  } else {
+    startupWarning = 'Saved browser data could not be read. Clear the workspace before saving new work.';
+    storageConflict = true;
+  }
+}
+function error(message = '') {
+  $('error').hidden = !message;
+  $('error').textContent = message;
+}
+function save() {
+  try {
+    if (!storageAvailable) {error('Browser storage is unavailable. Export before closing.'); return false;}
+    if (storageConflict || localStorage.getItem(storageKey) !== storageSnapshot) {
+      storageConflict = true;
+      error('This workspace changed in another tab. Reload this tab before editing to avoid overwriting newer work.');
+      return false;
+    }
+    const serialized = JSON.stringify(s);
+    localStorage.setItem(storageKey, serialized);
+    storageSnapshot = serialized;
+    return true;
+  } catch {
+    error('Browser storage unavailable or full. Export your workspace before closing.');
+    return false;
+  }
+}
+window.addEventListener('storage', event => {
+  if (event.key === storageKey) {
+    storageConflict = true;
+    error('This workspace changed in another tab. Reload this tab before editing to avoid overwriting newer work.');
+  }
+});
+function editable() {
+  if (storageConflict) {
+    error('Reload this tab before continuing; browser data is corrupt or changed in another tab.');
+    return false;
+  }
+  return true;
+}
+const value = (id, v) => {$(id).value = v ?? '';};
+const current = () => s.versions.at(-1);
+function invalidateQuote() {s.quote = null; s.quoteSource = ''; put('quote');}
+function resetReview() {$('reviewed').checked = false;}
+function textInput(v, callback, type = 'text', label = '') {
+  const n = el('input'); n.type = type; n.value = v ?? '';
+  n.setAttribute('aria-label', label || 'Requirement detail');
+  if (type === 'number') {n.min = '0'; n.max = '100000000'; n.step = '0.01';}
+  n.onchange = () => {if (editable()) callback(type === 'number' ? Number(n.value) : n.value);};
+  return n;
+}
+function select(options, v, callback, label) {
+  const n = el('select'); n.setAttribute('aria-label', label || 'Classification');
+  for (const option of options) {const x = el('option', option); x.value = option; n.append(x);}
+  n.value = v; n.onchange = () => {if (editable()) callback(n.value);}; return n;
+}
+function check(label, on, callback) {
+  const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = !!on;
+  c.onchange = () => {if (editable()) callback(c.checked);};
+  l.append(c, document.createTextNode(' ' + label)); return l;
+}
+async function api(path, data) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await fetch('/api/' + path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data), signal: controller.signal});
+    if (!response.ok) {
+      let detail = '';
+      try {const body = await response.json(); if (typeof body.detail === 'string') detail = ': ' + body.detail;} catch {}
+      throw Error('Request failed (' + response.status + ')' + detail + '. Check inputs and retry.');
+    }
+    return await response.json();
+  } catch (e) {
+    if (e.name === 'AbortError') throw Error('The request timed out. Retry when the service is ready.');
+    throw e;
+  } finally {clearTimeout(timeout);}
+}
+async function busy(id, fn) {
+  if (!editable()) return;
+  error(); const button = $(id), text = button.textContent;
+  button.disabled = true; button.textContent = 'Working…';
+  try {await fn();} catch (e) {error(e.message || 'Something went wrong.');}
+  finally {button.disabled = false; button.textContent = text;}
+}
+const tabs = {
+  overview: ['Clarity before commitment', 'A better brief. A fairer scope.'],
+  analysis: ['Start with the request.', 'Paste the client message. We’ll separate facts from gaps.'],
+  clarify: ['Connect the decisions.', 'Trace a requirement. Resolve what’s missing.'],
+  brief: ['Make it an agreement.', 'Review deliverables, terms and open decisions.'],
+  scope: ['What changed?', 'Compare the new request with the approved scope.'],
+  price: ['Price the difference.', 'Your rates. Reviewed changes. One clear proposal.'],
+  history: ['The agreement, over time.', 'Approved versions and recorded decisions.']
+};
+function go(tab, updateHistory = true) {
+  if (!tabs[tab]) tab = 'overview';
+  for (const k in tabs) $(k).hidden = k !== tab;
+  document.querySelectorAll('[data-tab]').forEach(link => {
+    link.classList.toggle('active', link.dataset.tab === tab);
+    if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+  });
+  $('workspaceChrome').hidden = tab === 'overview';
+  const inBrief = ['analysis','clarify','brief'].includes(tab);
+  document.querySelector('.workflow-strip').hidden = !inBrief;
+  document.querySelector('#nav [data-tab=analysis]').classList.toggle('active', inBrief);
+  document.querySelectorAll('[data-step]').forEach(link => link.classList.toggle('current-step', link.dataset.step === tab));
+  document.documentElement.dataset.page = tab;
+  $('heading').textContent = tabs[tab][0]; $('subtitle').textContent = tabs[tab][1];
+  error(); render(); if (storageConflict) error('Reload before continuing; this workspace changed or could not be read.');
+  if (updateHistory && location.hash !== '#' + tab) history.pushState(null, '', '#' + tab);
+  document.title = tab === 'overview' ? 'BriefReady | Clarity before commitment' : tabs[tab][0] + ' | BriefReady';
+  document.body.classList.remove('route-changing'); $(tab).classList.remove('entering');
+  if (document.documentElement.dataset.motion === 'on') {
+    void $(tab).offsetWidth; document.body.classList.add('route-changing'); $(tab).classList.add('entering');
+  }
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-tab],[data-go]').forEach(link => {link.onclick = event => {
+  if (link.tagName === 'A' && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0)) return;
+  event.preventDefault(); go(link.dataset.tab || link.dataset.go);
+};});
+window.addEventListener('popstate', () => go(location.hash.slice(1), false));
+window.addEventListener('hashchange', () => go(location.hash.slice(1), false));
+
+// Immediate domain branching only; advanced optimisation stays reserved for Round 3.
+function rebuildReviewedGraph() {
+  const pack = s.analysis?.knowledge;
+  if (!pack || !pack.dependencies || !pack.labels) return;
+  const rows = s.requirements.filter(r => !(r.status === 'Missing' && !r.quote && !r.answer_evidence?.length && !r.acceptance && !r.origin));
+  const present = new Set(rows.map(r => r.key)), excluded = new Set(), active = new Set(), byKey = new Map();
+  for (const row of rows) {
+    if (!byKey.has(row.key)) byKey.set(row.key, []);
+    byKey.get(row.key).push(row);
+  }
+  for (const [key, entries] of byKey) {
+    if (entries.some(r => !r.excluded && r.status !== 'Missing')) active.add(key);
+    if (entries.every(r => r.excluded)) excluded.add(key);
+  }
+  const nodes = new Map(rows.map(r => [r.key, {id: r.key, label: r.title, status: r.status, excluded: !!r.excluded,
+    conflict: byKey.get(r.key).some(x => !!x.excluded !== !!r.excluded)}]));
+  for (const node of nodes.values()) if (node.conflict) {node.status = 'Unclear'; node.excluded = false;}
+  const questions = new Map(), edges = [];
+  for (const root of [...active].sort()) for (const [child, question] of pack.dependencies[root] || []) {
+    if (excluded.has(child)) continue;
+    if (!nodes.has(child)) nodes.set(child, {id: child, label: pack.labels[child] || child, status: 'Missing', excluded: false});
+    edges.push({source: root, target: child});
+    if (!present.has(child)) questions.set(child, question);
+  }
+  for (const row of rows) if (row.status === 'Unclear') questions.set(row.key,
+    (s.analysis.questions || []).find(q => q.key === row.key)?.question || 'Please clarify ' + row.title + ': what exactly is included or excluded?');
+  for (const [key] of questions) if (!present.has(key)) rows.push({id: 'REQ-' + key, key,
+    title: pack.labels[key] || key, status: 'Missing', detail: 'To be confirmed', quote: '', evidence: [], excluded: false});
+  const descendants = key => {
+    const visited = new Set([key]), pending = [key];
+    while (pending.length) {
+      const current = pending.pop();
+      for (const edge of edges.filter(e => e.source === current)) if (!visited.has(edge.target)) {visited.add(edge.target); pending.push(edge.target);}
+    }
+    return visited.size - 1;
+  };
+  s.requirements = rows; s.analysis.graph = {nodes: [...nodes.values()], edges};
+  s.analysis.questions = [...questions].map(([key, question]) => ({key, question,
+    priority: Math.min(100, (nodes.get(key)?.conflict ? 98 : pack.impact?.[key] || 65) + Math.min(8, descendants(key) * 2)),
+    reason: nodes.get(key)?.conflict ? 'Conflicting reviewed statements' : 'Reviewed decision and domain dependency'})).sort((a,b) => b.priority - a.priority || a.key.localeCompare(b.key));
+}
+function reviewUpdated() {resetReview(); rebuildReviewedGraph(); save(); render();}
+function evidence(row) {
+  const quotes = row.evidence?.length ? row.evidence : row.quote ? [row.quote] : [];
+  const answers = row.answer_evidence || [];
+  if (!quotes.length && !answers.length) return el('small', row.origin || 'Unresolved decision; no source quotation.', 'hint');
+  const details = el('details', undefined, 'evidence');
+  details.append(el('summary', 'Evidence · ' + (quotes.length + answers.length)));
+  for (const quote of quotes) details.append(el('p', quote));
+  if (row.origin) details.append(el('small', row.origin));
+  for (const answer of answers) details.append(el('p', 'Recorded answer (' + new Date(answer.time).toLocaleString() + '): ' + answer.text));
+  return details;
+}
+function card(row) {
+  const c = el('div', undefined, 'req'), line = el('div', undefined, 'line');
+  line.append(el('strong', row.id + ' · ' + row.title), el('span', row.status + (row.excluded ? ' / excluded' : ''), 'status ' + row.status));
+  c.append(line, el('p', row.detail), evidence(row)); return c;
+}
+function aiLabel(mode, ai) {
+  const reasons = {
+    not_configured: 'Gemini key is not configured', not_requested: 'Gemini was not requested',
+    local_rate_limit: 'local AI request limit reached; retry after a minute',
+    invalid_model: 'model configuration is invalid', authentication_failed: 'Gemini authentication failed',
+    access_denied: 'Gemini access denied', model_unavailable: 'Gemini model is unavailable',
+    quota_or_rate_limit: 'Gemini quota or rate limit reached', network_or_timeout: 'Gemini network error or timeout',
+    invalid_response: 'Gemini returned an invalid response', invalid_request: 'Gemini rejected the request',
+    provider_error: 'Gemini service error', no_valid_requirements: 'Gemini returned no valid grounded requirements'
+  };
+  return 'Analysis mode: ' + mode + ' · ' +
+    (ai?.status === 'success' ? 'Live Gemini response validated (' + ai.accepted_requirements + ' items)' :
+      reasons[ai?.status] || 'AI inference not verified for this result') + ' · Human review required.';
+}
+function quoteFingerprint() {
+  return JSON.stringify({version: current()?.version, price: current()?.price, change: s.change,
+    changes: s.changes, discount: s.discount, revisionRate: s.revisionRate,
+    allowance: s.allowance, revisionUsed: s.revisionUsed, hourlyRate: s.hourlyRate});
+}
+function renderInterpretations() {
+  const options = s.analysis?.interpretations || [];
+  const undecided = el('button', 'Other / undecided', 'ghost');
+  undecided.onclick = () => {s.interpretation = null; save(); renderInterpretations();};
+  put('interpretations', ...options.map((option, i) => {
+    const d = el('div', undefined, 'req');
+    d.append(el('strong', option.name), el('p', option.detail));
+    const button = el('button', s.interpretation === i ? 'Selected simulation' : 'Simulate this option', 'ghost');
+    button.onclick = () => {s.interpretation = i; save(); renderInterpretations();};
+    d.append(button); return d;
+  }));
+  if (options.length) $('interpretations').append(undecided);
+  if (!options.length) {$('interpretations').append(el('p', 'No scenario comparison for this request.', 'hint')); return;}
+  const option = options[s.interpretation];
+  if (!option) return;
+  const result = el('div', undefined, 'simulation'); result.id = 'simulationResult';
+  result.append(el('strong', option.name + ' — hypothetical scope'));
+  for (const feature of option.features) {
+    const row = s.requirements.find(r => r.key === feature);
+    result.append(el('p', (s.analysis?.knowledge?.labels?.[feature] || feature.replaceAll('_', ' ')) + ': ' + (row?.excluded ? 'Excluded · needs agreement' :
+      row?.status === 'Confirmed' ? 'Already in the brief' : 'Needs confirmation')));
+  }
+  result.append(el('p', 'Decisions: ' + option.decisions.map(x => x.replaceAll('_', ' ')).join(', ')),
+    el('small', 'Simulation only. Scope and price stay unchanged.'));
+  $('interpretations').append(result);
+}
+function render() {
+  const rows = s.requirements;
+  document.querySelector('.graph-note').textContent = s.analysis && !s.analysis.knowledge ? 'This saved analysis uses an earlier rule pack. Export your work and re-analyse to enable reviewed dependency updates. Approved snapshots remain in history.' : 'Review an answer as Confirmed, and mark it excluded if the client said no. Dependencies update immediately; approved history stays intact.';
+  put('counts', ...['Confirmed', 'Unclear', 'Missing'].map(status => {
+    const n = el('div', undefined, 'stat'); n.append(el('strong', String(rows.filter(r => r.status === status).length)), el('span', status)); return n;
+  }));
+  const filter = $('requirementFilter').value;
+  const filtered = rows.filter(r => filter === 'All' || (filter === 'Excluded' ? r.excluded : !r.excluded && r.status === filter));
+  put('requirements', ...filtered.map(card));
+  if (!filtered.length) $('requirements').append(el('p', rows.length ? 'No requirements match this filter.' : 'Analyse a request to reveal its requirements.', 'hint empty-state'));
+  const relevant = rows.filter(r => !r.excluded);
+  $('readiness').textContent = relevant.length ? Math.round(100 * relevant.filter(r => r.status === 'Confirmed').length / relevant.length) + '% reviewed · heuristic' : '';
+  $('progress').value = relevant.length ? Math.round(100 * relevant.filter(r => r.status === 'Confirmed').length / relevant.length) : 0;
+  $('progress').hidden = !rows.length;
+  $('mode').textContent = s.analysis ? aiLabel(s.analysis.mode, s.analysis.ai) : '';
+  $('analysisMethod').hidden = !s.analysis; $('analysisMethodLabel').textContent = s.analysis?.mode || 'Analysis method';
+  drawDependencyGraph($('graph'), s.analysis?.graph, rows, id => {
+    const inspector = $('graphDetail'), row = rows.find(x => x.key === id);
+    inspector.hidden = !row;
+    if (!row) {inspector.replaceChildren(); return;}
+    const title = el('div', undefined, 'inspector-title');
+    title.append(el('strong', row.title), el('span', row.excluded ? 'Excluded' : row.status, 'status ' + row.status));
+    inspector.replaceChildren(title, el('p', row.detail), evidence(row));
+    const review = el('button', 'Review in brief', 'ghost');
+    review.onclick = () => {go('brief'); const item = [...document.querySelectorAll('#editor .edit-row')].find(node => node.dataset.key === id); if (item) {item.scrollIntoView({block:'center',behavior:'instant'}); item.querySelector('input')?.focus({preventScroll:true});}};
+    inspector.append(review);
+  });
+  const graph = s.analysis?.graph;
+  put('dependencyList', ...(graph?.edges || []).map(edge => {
+    const label = id => graph.nodes.find(n => n.id === id)?.label || id;
+    return el('p', label(edge.source) + ' requires a decision about ' + label(edge.target) + '.');
+  }));
+  if (!graph?.edges?.length) $('dependencyList').append(el('p', 'No dependency connections to display yet.', 'hint'));
+  renderInterpretations();
+  put('questions', ...(s.analysis?.questions || []).map(q => {
+    const d = el('div', undefined, 'edit-row');
+    const row = rows.find(r => r.key === q.key), resolved = row?.status === 'Confirmed';
+    const heading = el('div', undefined, 'question-heading');
+    const shortQuestion = {budget: 'What’s the budget?', deadline: 'When should it launch?', content: 'Who supplies the content?', acceptance: 'What counts as done?', hosting: 'Who owns hosting?', product_data: 'Who supplies product data?', contact_destination: 'Where do enquiries go?', orders: 'Browse only, or buy online?', payment_provider: 'Which payment provider?', fulfilment: 'Delivery, pickup, or both?', design: 'What should it look like?'};
+    heading.append(el('span', resolved ? '✓' : String((s.analysis.questions || []).indexOf(q) + 1).padStart(2, '0'), 'question-number'), el('strong', shortQuestion[q.key] || q.question));
+    const context = el('details', undefined, 'question-context');
+    context.append(el('summary', resolved ? 'Reviewed' : q.priority >= 80 ? 'High priority' : 'Review next'), el('p', 'Priority ' + q.priority + '/100 · ' + (q.reason || 'heuristic'), 'hint'));
+    d.append(heading, context, textInput(s.answers[q.key], v => {s.answers[q.key] = v; resetReview(); save();}, 'text', 'Answer: ' + q.question));
+    return d;
+  }));
+  put('editor', ...rows.map(row => {
+    const d = el('div', undefined, 'edit-row'); d.dataset.key = row.key;
+    d.append(el('strong', row.id + ' · ' + row.title), evidence(row));
+    const f = el('div', undefined, 'edit-fields');
+    f.append(textInput(row.detail, v => {row.detail = v; row.origin = 'Edited · source preserved'; resetReview(); save();}, 'text', row.title + ' detail'),
+      select(['Confirmed', 'Unclear', 'Missing'], row.status, v => {row.status = v; reviewUpdated();}, row.title + ' status'));
+    const acceptance = el('textarea'); acceptance.rows = 2; acceptance.value = row.acceptance || '';
+    acceptance.placeholder = 'Define how the client will verify this deliverable';
+    acceptance.setAttribute('aria-label', row.title + ' acceptance criteria');
+    acceptance.onchange = () => {if (editable()) {row.acceptance = acceptance.value; resetReview(); save();}};
+    const criteria = el('details', undefined, 'acceptance-control'); criteria.open = !!row.acceptance;
+    criteria.append(el('summary', 'Acceptance criteria'), acceptance);
+    d.append(f, check('Explicitly excluded', row.excluded, v => {row.excluded = v; reviewUpdated();}), criteria); return d;
+  }));
+  $('baselineInfo').textContent = current() ? 'Comparing with ' + current().version + ' · ' + money(current().price) + ' · ' + current().requirements.length + ' records.' : 'Save a reviewed baseline in Project brief first.';
+  $('changeMode').textContent = s.mode ? aiLabel(s.mode, s.ai) : '';
+  $('changeMethod').hidden = !s.mode; $('changeMethodLabel').textContent = s.mode || 'Analysis method';
+  const classes = ['Potential revision', 'Included revision', 'Extra revision', 'Major modification', 'Scope expansion', 'Potential scope expansion', 'Defect correction', 'Clarification', 'Unclear'];
+  put('changes', ...s.changes.map(row => {
+    const d = el('div', undefined, 'req'); d.dataset.key = row.key;
+    d.append(el('strong', row.title), el('span', (row.operation || 'review') + ' · ' + (row.match_method || 'manual review'), 'operation'));
+    const comparison = el('div', undefined, 'comparison');
+    const original = el('div'); original.append(el('small', 'APPROVED SCOPE'),
+      el('p', row.baseline_evidence?.length ? row.baseline_evidence.join(' | ') : 'No confirmed matching feature. Absence does not prove exclusion.', 'evidence'));
+    const incoming = el('div'); incoming.append(el('small', 'NEW CLIENT REQUEST'), el('p', row.quote || row.detail, 'evidence'));
+    comparison.append(original, incoming);
+    d.append(comparison, el('p', row.reason || 'Review against the agreement.', 'hint'),
+      select(classes, row.classification, v => {row.classification = v; row.selected = false; invalidateQuote(); save(); render();}, row.title + ' classification'),
+      textInput(row.reviewReason || '', v => {row.reviewReason = v; invalidateQuote(); save();}, 'text', row.title + ' review reason'));
+    d.lastChild.placeholder = 'Record why you accepted or changed this classification';
+    return d;
+  }));
+  put('prices', ...s.changes.map(row => {
+    const d = el('div', undefined, 'price-row'); d.dataset.key = row.key;
+    const label = el('div'), eligible = billable.has(row.classification);
+    const c = check(row.title + ' · ' + row.classification, eligible && row.selected, v => {row.selected = v; invalidateQuote(); save();});
+    c.querySelector('input').disabled = !eligible;
+    label.append(c, el('small', row.classification === 'Extra revision' ? 'Uses the agreed extra revision rate' : eligible ? 'Select to quote' : 'Included · no extra charge'));
+    const controls = el('div', undefined, 'price-controls');
+    const mode = row.classification === 'Extra revision' ? 'revision' : row.priceMode || 'fixed';
+    if (eligible && mode !== 'revision') controls.append(select(['fixed', 'hourly'], mode, v => {row.priceMode = v; invalidateQuote(); save(); render();}, row.title + ' pricing mode'));
+    const amount = textInput(mode === 'revision' ? s.revisionRate : eligible ? row.amount : 0, v => {row.amount = v; s.rates[row.key] = v; invalidateQuote(); save();}, 'number', row.title + ' amount');
+    amount.disabled = !eligible || row.classification === 'Extra revision';
+    if (mode === 'hourly') {
+      const hours = textInput(row.hours || '', v => {row.hours = v; invalidateQuote(); save();}, 'number', row.title + ' estimated hours');
+      hours.placeholder = 'Hours'; controls.append(hours, el('small', money(s.hourlyRate) + ' / hour · developer estimate'));
+    } else controls.append(amount);
+    d.append(label, controls); return d;
+  }));
+  if (!s.changes.length) $('prices').append(el('p', 'Analyse a change request in ScopeGuard first.', 'hint'));
+  put('quote');
+  if (s.quote) {
+    const q = el('div', undefined, 'quote');
+    q.append(el('p', 'Current agreement: ' + money(s.quote.base)), el('p', 'Selected additional work: ' + money(s.quote.additional)),
+      el('p', 'Discount: ' + money(s.quote.discount)), el('strong', money(s.quote.proposed)), el('p', 'Proposed total · awaiting agreement', 'hint'));
+    $('quote').append(q);
+    for (const line of s.quote.charges) {
+      const row = s.changes.find(r => r.id === line.id);
+      q.append(el('p', (line.covers?.length > 1 ? 'One revision event (' + line.covers.length + ' items)' : row?.title || line.key) + ': ' + money(line.amount)));
+    }
+  }
+  put('versions', ...s.versions.map(v => {
+    const d = el('div', undefined, 'req');
+    d.append(el('strong', v.version + ' · ' + money(v.price)), el('p', new Date(v.time).toLocaleString() + ' · recorded approval'));
+    const source = el('details'); source.append(el('summary', v.request ? 'Original approved request' : 'Approved change request'), el('p', v.request || v.change || '', 'evidence')); d.append(source);
+    for (const r of v.requirements.filter(x => x.status === 'Confirmed')) d.append(el('p', (r.excluded ? 'Excluded: ' : '') + r.title + ' — ' + r.detail, 'hint'));
+    if (v.approvalNote) d.append(el('p', 'Approval note: ' + v.approvalNote, 'hint'));
+    return d;
+  }));
+  if (!s.versions.length) $('versions').append(el('p', 'No approved versions yet.', 'hint'));
+  for (const decision of s.decisions || []) {
+    const d = el('div', undefined, 'req'); d.append(el('strong', 'Rejected request · ' + decision.version), el('p', decision.text), el('p', decision.reason, 'hint'));
+    $('versions').append(d);
+  }
+  put('historySummary', ...[[s.versions.length, 'Approved versions'], [current() ? money(current().price) : '—', 'Current agreement'], [(s.decisions || []).length, 'Rejected requests']].map(([v, label]) => {const item = el('div', undefined, 'stat'); item.append(el('strong', String(v)), el('span', label)); return item;}));
+  put('catalogue', ...Object.entries(s.rates).map(([key, rate]) => {
+    const label = el('label', key.replaceAll('_', ' '));
+    label.append(textInput(rate, v => {s.rates[key] = v; save();}, 'number', key + ' catalogue rate'));
+    return label;
+  }));
+}
+const fields = {project: 'project', request: 'request', base: 'base', allowance: 'allowance', revisionRate: 'revisionRate', change: 'change', discount: 'discount', hourlyRate: 'hourlyRate', approvalNote: 'approvalNote', rejectionReason: 'rejectionReason'};
+function hydrate() {for (const [id, k] of Object.entries(fields)) value(id, s[k]); $('useAI').checked = s.useAI;}
+hydrate();
+for (const [id, k] of Object.entries(fields)) {
+  $(id).oninput = () => {
+    if (!editable()) return;
+    s[k] = ['base', 'allowance', 'revisionRate', 'discount', 'hourlyRate'].includes(k) ? Number($(id).value) : $(id).value;
+    if (['discount', 'change', 'revisionRate', 'allowance', 'hourlyRate'].includes(k)) invalidateQuote();
+    if (k !== 'change' && k !== 'discount') resetReview();
+    save();
+  };
+}
+$('requirementFilter').onchange = () => render();
+$('useAI').onchange = () => {if (editable()) {s.useAI = $('useAI').checked; save();}};
+$('demo').onclick = () => {
+  if (!editable()) return;
+  if ((s.request || s.versions.length) && !confirm('Replace the current workspace with the sample? Export it first if needed.')) return;
+  s = init(); s.project = 'Clothing Store Website';
+  s.request = 'Build a modern five pages website for my clothing store with a product catalogue, contact form and responsive design. Online purchasing is not included. Complete it quickly.';
+  s.change = 'Just a small revision: add customer login, shopping cart and payment gateway. Change the homepage colour to black.';
+  hydrate(); resetReview(); save(); go('analysis');
+};
+$('analyze').onclick = () => busy('analyze', async () => {
+  if (!s.request.trim()) throw Error('Paste a client request first.');
+  if (current() && !confirm('Replace analysis? Approved baseline stays in history.')) return;
+  if (s.analysis && !current() && !confirm('Replace the current analysis, recorded answers and brief edits? Export your workspace first if needed.')) return;
+  const source = s.request, result = await api('analyze', {text: source, use_ai: s.useAI});
+  if (s.request !== source) throw Error('Request changed while analysing. Analyse the current text again.');
+  s.analysis = result; s.analysisSource = source; s.requirements = clone(result.requirements);
+  s.answers = {}; s.interpretation = null; resetReview(); save(); render();
+});
+$('apply').onclick = () => {
+  if (!editable()) return;
+  for (const [k, answer] of Object.entries(s.answers)) {
+    if (!answer.trim()) continue;
+    const row = s.requirements.find(r => r.key === k);
+    if (row && row.answer_evidence?.at(-1)?.text !== answer.trim()) {
+      row.detail = answer.trim(); row.origin = 'Recorded answer · needs review'; row.status = 'Unclear';
+      (row.answer_evidence ||= []).push({text: answer.trim(), time: new Date().toISOString()});
+    }
+  }
+  resetReview(); save(); go('brief');
+};
+$('add').onclick = () => {
+  if (!editable()) return;
+  const id = 'manual-' + crypto.randomUUID();
+  s.requirements.push({id, key: id, title: 'Manual requirement', detail: '', status: 'Unclear', quote: '', evidence: [], excluded: false, origin: 'Manually entered'});
+  resetReview(); save(); render();
+};
+function briefText() {
+  const pending = s.requirements.filter(r => r.status !== 'Confirmed');
+  return [s.project || 'Project brief', 'Original client request:', s.analysisSource,
+    'Deliverables (reviewed confirmed):', ...s.requirements.filter(r => r.status === 'Confirmed' && !r.excluded).map(r => '☐ ' + r.title + ': ' + r.detail),
+    'Explicit exclusions:', ...s.requirements.filter(r => r.status === 'Confirmed' && r.excluded).map(r => '- ' + r.title + ': ' + r.detail),
+    'Acceptance criteria:', ...s.requirements.filter(r => r.status === 'Confirmed' && !r.excluded).map(r => '- ' + r.title + ': ' + (r.acceptance || 'To be confirmed')),
+    'To be confirmed:', ...pending.map(r => '- ' + r.title + ': ' + r.detail),
+    'Price: ' + money(current()?.price ?? s.base), 'Included revisions: ' + s.allowance, 'Additional hourly rate: ' + money(s.hourlyRate),
+    'Clarification questions:', ...(s.analysis?.questions || []).filter(q => pending.some(r => r.key === q.key)).map(q => '- ' + q.question)].join('\n');
+}
+async function copy(text) {
+  try {await navigator.clipboard.writeText(text); error('Copied to clipboard.');}
+  catch {error('Clipboard unavailable. Select and copy the text below.'); const area = el('textarea'); area.id = 'copyFallback'; area.value = text; $('error').append(area); area.focus(); area.select();}
+}
+$('copyBrief').onclick = () => copy(briefText());
+$('copyChecklist').onclick = () => copy(s.requirements.filter(r => r.status === 'Confirmed' && !r.excluded).map(r => '☐ ' + r.title + ': ' + r.detail + '\nAcceptance: ' + (r.acceptance || 'To be confirmed')).join('\n\n'));
+$('copyQuestions').onclick = () => copy((s.analysis?.questions || []).filter(q => s.requirements.find(r => r.key === q.key)?.status !== 'Confirmed').map((q, i) => (i + 1) + '. ' + q.question).join('\n'));
+$('baseline').onclick = () => {
+  if (!editable()) return;
+  if (!s.analysis || s.analysisSource !== s.request) return error('Analyse the current original request before saving.');
+  if (!$('reviewed').checked) return error("Confirm that the reviewed agreement has been recorded.");
+  if (!s.requirements.some(r => r.status === 'Confirmed' && !r.excluded)) return error('Confirm at least one deliverable.');
+  if (s.requirements.some(r => r.status === 'Confirmed' && !r.detail.trim())) return error('Confirmed requirements need a non-empty detail.');
+  const polarities = new Map();
+  for (const row of s.requirements.filter(r => r.status === 'Confirmed')) {
+    if (polarities.has(row.key) && polarities.get(row.key) !== !!row.excluded) return error('Resolve conflicting confirmed inclusion and exclusion before saving a baseline.');
+    polarities.set(row.key, !!row.excluded);
+  }
+  if (current()) return error('Baseline already exists. Record new approved requests through ScopeGuard.');
+  if (!Number.isFinite(s.base) || s.base < 0 || s.base > 100000000 || !Number.isInteger(s.allowance) || s.allowance < 0 || s.allowance > 100000 || !Number.isFinite(s.revisionRate) || s.revisionRate < 0 || s.revisionRate > 100000000 || !Number.isFinite(s.hourlyRate) || s.hourlyRate < 0 || s.hourlyRate > 100000000) return error('Check commercial terms.');
+  s.versions.push({version: 'V1.0', time: new Date().toISOString(), price: s.base,
+    requirements: clone(s.requirements), request: s.analysisSource,
+    approvalNote: s.approvalNote, unresolved: s.requirements.filter(r => r.status !== 'Confirmed').map(r => r.key),
+    terms: {allowance: s.allowance, revisionRate: s.revisionRate, hourlyRate: s.hourlyRate}});
+  save(); go('scope');
+};
+$('compare').onclick = () => busy('compare', async () => {
+  if (!current()) throw Error('Save an approved baseline first.');
+  if (!s.change.trim()) throw Error('Enter a change request.');
+  const source = s.change, version = current().version;
+  if (s.changes.length && !confirm('Replace the current change review? Export first if needed.')) return;
+  const result = await api('compare', {text: source, baseline: current().requirements, use_ai: s.useAI});
+  if (s.change !== source || current()?.version !== version) throw Error('The request or baseline changed. Analyse changes again.');
+  s.mode = result.mode; s.ai = result.ai; s.comparedSource = source;
+  s.changes = result.changes.map(r => ({...r, selected: false, amount: s.rates[r.key] ?? null, priceMode: 'fixed', hours: 0}));
+  invalidateQuote(); save(); render();
+});
+$('calculate').onclick = () => busy('calculate', async () => {
+  if (!current() || !s.changes.length) throw Error('Save a baseline and compare a request first.');
+  if (s.comparedSource !== s.change) throw Error('Change request was edited. Analyse changes again before pricing.');
+  const terms = current().terms || s.versions[0]?.terms;
+  if (terms && (terms.allowance !== s.allowance || terms.revisionRate !== s.revisionRate || (terms.hourlyRate != null && terms.hourlyRate !== s.hourlyRate))) throw Error('Restore approved revision terms before calculating.');
+  if (s.changes.some(r => r.selected && r.classification !== 'Extra revision' && r.priceMode !== 'hourly' && r.amount == null)) throw Error('Enter a reviewed price for every selected billable item.');
+  const items = s.changes.map(r => ({id: r.id, key: r.key, classification: r.classification,
+    selected: !!r.selected, amount: r.classification === 'Extra revision' ? s.revisionRate : r.amount ?? 0,
+    mode: r.classification === 'Extra revision' ? 'revision' : r.priceMode || 'fixed', hours: r.hours || 0, rate: s.hourlyRate}));
+  if (items.some(r => r.classification === 'Extra revision' && r.selected) && s.revisionUsed < s.allowance) throw Error('Included revision allowance remains. Review classification before charging.');
+  const fingerprint = quoteFingerprint();
+  const quote = await api('price', {base: current().price, items, discount: s.discount, remaining_revisions: Math.max(0, s.allowance - s.revisionUsed)});
+  if (fingerprint !== quoteFingerprint()) throw Error('Pricing inputs changed during calculation. Calculate again.');
+  s.quote = quote; s.quoteSource = fingerprint; save(); render();
+});
+function quoteText() {
+  const charges = new Map((s.quote.charges || []).map(c => [c.id, c]));
+  return [s.project, 'Proposed scope change quotation', 'Current price: ' + money(s.quote.base),
+    ...s.changes.filter(r => charges.has(r.id)).map(r => (charges.get(r.id).covers?.length > 1 ? 'One additional revision event' : r.title) + ' — ' + money(charges.get(r.id).amount) + (charges.get(r.id).mode === 'hourly' ? ' (' + charges.get(r.id).hours + ' hours × ' + money(charges.get(r.id).rate) + ')' : '')),
+    'Additional: ' + money(s.quote.additional), 'Discount: ' + money(s.quote.discount), 'Proposed total: ' + money(s.quote.proposed), 'Subject to client approval.'].join('\n');
+}
+$('copyQuote').onclick = () => s.quote ? copy(quoteText()) : error('Calculate the quotation first.');
+$('approveChange').onclick = () => {
+  if (!editable()) return;
+  if (!s.quote || !current() || s.quoteSource !== quoteFingerprint()) return error('Calculate the current quotation first.');
+  if (s.comparedSource !== s.change) return error('Analyse the edited change request first.');
+  if (s.changes.some(r => tentative.has(r.classification))) return error('Resolve all tentative classifications before recording approval.');
+  if (s.changes.some(r => billable.has(r.classification) && !r.selected)) return error('Select every approved billable item or classify agreed free work as Included revision or Clarification.');
+  if (s.changes.some(r => r.operation === 'remove' && billable.has(r.classification))) return error('Review removals as non-billable changes. Credits require a separate commercial agreement.');
+  if (!confirm('Record that the client approved this revised scope and price?')) return;
+  const previous = current(); let requirements = clone(previous.requirements);
+  for (const row of s.changes) {
+    if (['Scope expansion', 'Major modification', 'Included revision', 'Extra revision', 'Clarification'].includes(row.classification)) {
+      const existing = requirements.find(x => x.key === row.key && !x.excluded);
+      requirements = requirements.filter(x => x.key !== row.key);
+      requirements.push({id: 'CHG-' + (s.versions.length + 1) + '-' + row.id, key: row.key,
+        title: row.title, detail: row.detail, quote: row.quote, evidence: row.evidence,
+        status: 'Confirmed', excluded: row.operation === 'remove' || !!row.excluded,
+        acceptance: row.operation === 'remove' ? '' : row.acceptance ?? existing?.acceptance ?? ''});
+    }
+  }
+  if (s.changes.some(r => ['Included revision', 'Extra revision'].includes(r.classification))) s.revisionUsed++;
+  s.versions.push({version: 'V1.' + s.versions.length, time: new Date().toISOString(),
+    price: Number(s.quote.proposed), requirements, change: s.comparedSource,
+    originalRequest: s.versions[0].request, changes: clone(s.changes), quote: clone(s.quote),
+    approvalNote: s.approvalNote,
+    terms: clone(previous.terms || {allowance: s.allowance, revisionRate: s.revisionRate})});
+  s.requirements = clone(requirements); rebuildReviewedGraph(); s.changes = []; s.change = ''; s.comparedSource = '';
+  value('change', ''); invalidateQuote(); resetReview(); save(); go('history');
+};
+$('rejectChange').onclick = () => {
+  if (!editable()) return;
+  if (!current() || !s.changes.length || s.comparedSource !== s.change) return error('Analyse the current change request first.');
+  if (!s.rejectionReason.trim()) return error('Record a rejection reason first.');
+  if (!confirm('Record this change request as rejected? The approved scope and price will stay as agreed.')) return;
+  s.decisions.push({time: new Date().toISOString(), version: current().version, text: s.comparedSource,
+    reason: s.rejectionReason.trim(), changes: clone(s.changes), quote: clone(s.quote)});
+  s.changes = []; s.change = ''; s.comparedSource = ''; s.rejectionReason = '';
+  hydrate(); invalidateQuote(); save(); go('history');
+};
+$('export').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], {type: 'application/json'}));
+  const a = el('a'); a.href = url; a.download = 'briefready-workspace.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+$('reset').onclick = () => {
+  if (confirm('Delete all local project data?')) {
+    try {localStorage.removeItem(storageKey); location.reload();}
+    catch {error('Browser storage could not be cleared. Check browser settings.');}
+  }
+};
+fetch('/health').then(r => r.json()).then(data => {
+  $('health').textContent = data.ai_configured ? 'Gemini key configured · inference status appears after each analysis' : 'Rule-only mode · Gemini key not configured';
+}).catch(() => {$('health').textContent = 'Service status unavailable';});
+go(location.hash.slice(1) || 'overview', false); if (startupWarning) error(startupWarning);
