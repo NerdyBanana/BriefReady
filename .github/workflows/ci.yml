@@ -32,4 +32,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t briefready-test BriefReady_MVP
       - run: docker run -d --name briefready-test -e PORT=8000 -p 8000:8000 briefready-test
-      - run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/health
+      - run: curl --fail --retry 10 --retry-all-errors --retry-delay 2 --max-time 5 --retry-max-time 60 http://127.0.0.1:8000/health
+      - run: docker logs briefready-test
+        if: failure()
