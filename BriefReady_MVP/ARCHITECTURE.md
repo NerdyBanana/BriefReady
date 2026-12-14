@@ -1,5 +1,9 @@
 # Implemented architecture
 
+## Round 3 identity foundation (14 December 2026)
+
+`static/round3.js` owns browser-only stable identity and exact source utilities. Requirement UUIDs (`rid`) persist across versions, edits and reviewed same-key links. Sources and recorded answers have their own IDs. Existing display IDs and domain keys retain their roles; unmatched custom wording is never automatically merged. Legacy exact-key identity migration does not authenticate earlier records. Source highlighting validates Python code-point spans and converts them safely for JavaScript UTF-16. `/api/compare` accepts optional bounded rid/source_id metadata; pricing is unchanged.
+
 Version 0.4.0, 10 December 2026.
 
 ```mermaid

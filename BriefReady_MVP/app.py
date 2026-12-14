@@ -242,6 +242,8 @@ class AnalyzeInput(InputModel):
 
 
 class BaselineRow(InputModel):
+    rid: str = Field(default='', max_length=100)
+    source_id: str = Field(default='', max_length=100)
     key: str = Field(min_length=1, max_length=100)
     title: str = Field(default='', max_length=200)
     detail: str = Field(default='', max_length=10000)

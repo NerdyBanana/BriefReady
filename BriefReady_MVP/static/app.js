@@ -83,6 +83,7 @@ function save() {
       error('This workspace changed in another tab. Reload this tab before editing to avoid overwriting newer work.');
       return false;
     }
+    Round3.identify(s);
     const serialized = JSON.stringify(s);
     localStorage.setItem(storageKey, serialized);
     storageSnapshot = serialized;
@@ -238,6 +239,15 @@ function evidence(row) {
   const details = el('details', undefined, 'evidence');
   details.append(el('summary', 'Evidence · ' + (quotes.length + answers.length)));
   for (const quote of quotes) details.append(el('p', quote));
+  const source = (s.sources || []).find(item => item.id === row.source_id);
+  for (const span of row.spans || []) {
+    const parts = source && Round3.sourceParts(source.text, span);
+    if (!parts) continue;
+    const line = el('p', undefined, 'source-highlight');
+    line.append(document.createTextNode(parts[0]), el('mark', parts[1]), document.createTextNode(parts[2]));
+    details.append(line);
+  }
+  if (row.rid) details.append(el('small', 'Stable identity: ' + row.rid));
   if (row.origin) details.append(el('small', row.origin));
   for (const answer of answers) details.append(el('p', 'Recorded answer (' + new Date(answer.time).toLocaleString() + '): ' + answer.text));
   return details;
@@ -480,6 +490,8 @@ $('analyze').onclick = () => busy('analyze', async () => {
   const source = s.request, result = await api('analyze', {text: source, use_ai: s.useAI});
   if (s.request !== source) throw Error('Request changed while analysing. Analyse the current text again.');
   s.analysis = result; s.analysisSource = source; s.requirements = clone(result.requirements);
+  const sourceId = Round3.source(s, source, 'original request');
+  for (const row of s.requirements) if (row.quote) row.source_id = sourceId;
   s.answers = {}; s.interpretation = null; resetReview(); save(); render();
 });
 $('apply').onclick = () => {
@@ -489,7 +501,8 @@ $('apply').onclick = () => {
     const row = s.requirements.find(r => r.key === k);
     if (row && row.answer_evidence?.at(-1)?.text !== answer.trim()) {
       row.detail = answer.trim(); row.origin = 'Recorded answer · needs review'; row.status = 'Unclear';
-      (row.answer_evidence ||= []).push({text: answer.trim(), time: new Date().toISOString()});
+      (row.answer_evidence ||= []).push({id: Round3.freshId('answer'), rid: row.rid,
+        text: answer.trim(), time: new Date().toISOString()});
     }
   }
   resetReview(); save(); go('brief');
@@ -544,7 +557,8 @@ $('compare').onclick = () => busy('compare', async () => {
   const result = await api('compare', {text: source, baseline: current().requirements, use_ai: s.useAI});
   if (s.change !== source || current()?.version !== version) throw Error('The request or baseline changed. Analyse changes again.');
   s.mode = result.mode; s.ai = result.ai; s.comparedSource = source;
-  s.changes = result.changes.map(r => ({...r, selected: false, amount: s.rates[r.key] ?? null, priceMode: 'fixed', hours: 0}));
+  const sourceId = Round3.source(s, source, 'change request');
+  s.changes = result.changes.map(r => ({...r, source_id: sourceId, selected: false, amount: s.rates[r.key] ?? null, priceMode: 'fixed', hours: 0}));
   invalidateQuote(); save(); render();
 });
 $('calculate').onclick = () => busy('calculate', async () => {
@@ -582,7 +596,8 @@ $('approveChange').onclick = () => {
     if (['Scope expansion', 'Major modification', 'Included revision', 'Extra revision', 'Clarification'].includes(row.classification)) {
       const existing = requirements.find(x => x.key === row.key && !x.excluded);
       requirements = requirements.filter(x => x.key !== row.key);
-      requirements.push({id: 'CHG-' + (s.versions.length + 1) + '-' + row.id, key: row.key,
+      requirements.push({id: 'CHG-' + (s.versions.length + 1) + '-' + row.id, key: row.key, rid: row.rid,
+        source_id: row.source_id,
         title: row.title, detail: row.quantity_delta ? row.quantity_delta.after + ' pages (reviewed total)' : row.detail, quote: row.quote, evidence: row.evidence,
         status: 'Confirmed', excluded: row.operation === 'remove' || !!row.excluded,
         acceptance: row.operation === 'remove' ? '' : row.acceptance ?? existing?.acceptance ?? ''});
