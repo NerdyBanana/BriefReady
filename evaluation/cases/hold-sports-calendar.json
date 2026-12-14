@@ -1,0 +1,31 @@
+{
+  "id": "hold-sports-calendar",
+  "project_id": "hold-sports-calendar",
+  "root": "booking",
+  "message": "Build an appointment booking system for a sports centre.",
+  "answers": {
+    "booking_type": "calendar",
+    "availability": "team"
+  },
+  "critical": [
+    "booking_type",
+    "availability",
+    "cancellation"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {
+      "booking_type": "Required project decision not settled by the intake message or later explicit answer.",
+      "availability": "Required project decision not settled by the intake message or later explicit answer.",
+      "cancellation": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "held_out"
+}

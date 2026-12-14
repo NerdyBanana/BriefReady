@@ -1,0 +1,3944 @@
+{
+  "schema": 1,
+  "product_freeze_commit": "7697b8d",
+  "manifest_sha256": "6e64299135aa74246da3c545cd4a6f56ed945a158ca024deea41451f97ecf763",
+  "runner_sha256": "b4b3f8ed088adecc37d62a1f402d143fdd53b2c05c7db3bd91661305f91f126a",
+  "harness_sha256": "2b87ef85982fe543dee3c50f68111fff101496daf9c7e01519edf4be176062df",
+  "provider_calls": 0,
+  "network_requests": 0,
+  "summary": {
+    "development": {
+      "cases": 16,
+      "critical_labels": 69,
+      "old": {
+        "questions_asked": 59,
+        "missed": 12,
+        "errors": 2
+      },
+      "new": {
+        "questions_asked": 57,
+        "missed": 12,
+        "errors": 0
+      },
+      "matched_full_coverage": {
+        "cases": 12,
+        "old": 53,
+        "new": 53
+      },
+      "equal": [
+        "clothes-browse",
+        "cafe-enquiry",
+        "books-gateway-delivery",
+        "crafts-manual-pickup",
+        "clinic-calendar-owner",
+        "studio-platform-team",
+        "classes-calendar-team",
+        "dev-plumber-website",
+        "dev-vague-business",
+        "dev-electronics-commerce",
+        "dev-furniture-shop",
+        "dev-audio",
+        "dev-reports",
+        "dev-stock",
+        "dev-languages"
+      ],
+      "worse": [],
+      "better": [
+        "salon-enquiry"
+      ],
+      "calibration": {
+        "n": 18,
+        "brier": 0.647171201814059,
+        "ece_5_bins": 0.23849206349206353,
+        "unmodelled_excluded": 1
+      }
+    },
+    "held_out": {
+      "cases": 16,
+      "critical_labels": 57,
+      "old": {
+        "questions_asked": 50,
+        "missed": 22,
+        "errors": 10
+      },
+      "new": {
+        "questions_asked": 46,
+        "missed": 23,
+        "errors": 8
+      },
+      "matched_full_coverage": {
+        "cases": 8,
+        "old": 30,
+        "new": 30
+      },
+      "equal": [
+        "hold-museum-catalogue",
+        "hold-farm-enquiries",
+        "hold-bakery-checkout",
+        "hold-spares-commerce",
+        "hold-sports-calendar",
+        "hold-coaching-platform",
+        "hold-detailed-accountant",
+        "hold-no-project-stated",
+        "hold-conflicting-membership",
+        "hold-vague-startup",
+        "hold-podcasts",
+        "hold-renewals",
+        "hold-library",
+        "hold-community"
+      ],
+      "worse": [
+        "hold-clinic-slot-enquiries"
+      ],
+      "better": [
+        "hold-lawyer-enquiry"
+      ],
+      "calibration": {
+        "n": 14,
+        "brier": 0.6188338192419826,
+        "ece_5_bins": 0.13061224489795922,
+        "unmodelled_excluded": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "clothes-browse",
+      "project_id": "clothes-browse",
+      "split": "development",
+      "root": "catalogue",
+      "difficulty": "regular",
+      "critical": [
+        "product_data",
+        "orders"
+      ],
+      "old": {
+        "questions_asked": 2,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "browse",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 2,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 2,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "browse",
+            "priority_heuristic": 94,
+            "information_bits": 1.5128876215181606,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "orders",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "browse": 0.45,
+              "enquiry": 0.2,
+              "checkout": 0.35
+            },
+            "observed": "browse",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 2,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "cafe-enquiry",
+      "project_id": "cafe-enquiry",
+      "split": "development",
+      "root": "catalogue",
+      "difficulty": "regular",
+      "critical": [
+        "product_data",
+        "orders"
+      ],
+      "old": {
+        "questions_asked": 2,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "enquiry",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 2,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 2,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "enquiry",
+            "priority_heuristic": 94,
+            "information_bits": 1.5128876215181606,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "orders",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "browse": 0.45,
+              "enquiry": 0.2,
+              "checkout": 0.35
+            },
+            "observed": "enquiry",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 2,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "books-gateway-delivery",
+      "project_id": "books-gateway-delivery",
+      "split": "development",
+      "root": "catalogue",
+      "difficulty": "regular",
+      "critical": [
+        "product_data",
+        "orders",
+        "payment",
+        "fulfilment",
+        "cart",
+        "payment_provider",
+        "refunds"
+      ],
+      "old": {
+        "questions_asked": 7,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart",
+          "payment_provider",
+          "refunds"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "gateway",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "payment_provider",
+            "decision": "payment_provider",
+            "question": "Which payment provider and payment methods are required?",
+            "answer": "resolved",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "delivery",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "refunds",
+            "decision": "refunds",
+            "question": "What is the refund and cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 7,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 7,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart",
+          "payment_provider",
+          "refunds"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": 1.5128876215181606,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "delivery",
+            "priority_heuristic": 80,
+            "information_bits": 0.8812908992306928,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "gateway",
+            "priority_heuristic": 94,
+            "information_bits": 0.863120568566631,
+            "unresolved": false
+          },
+          {
+            "key": "payment_provider",
+            "decision": "payment_provider",
+            "question": "Which payment provider and payment methods are required?",
+            "answer": "resolved",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "refunds",
+            "decision": "refunds",
+            "question": "What is the refund and cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "orders",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "browse": 0.45,
+              "enquiry": 0.2,
+              "checkout": 0.35
+            },
+            "observed": "checkout",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "fulfilment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "delivery": 0.7000000000000001,
+              "pickup": 0.3
+            },
+            "observed": "delivery",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "payment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "gateway": 0.7142857142857143,
+              "manual": 0.28571428571428575
+            },
+            "observed": "gateway",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 7,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "crafts-manual-pickup",
+      "project_id": "crafts-manual-pickup",
+      "split": "development",
+      "root": "catalogue",
+      "difficulty": "regular",
+      "critical": [
+        "product_data",
+        "orders",
+        "payment",
+        "fulfilment",
+        "cart"
+      ],
+      "old": {
+        "questions_asked": 5,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "manual",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "pickup",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 5,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 5,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": 1.5128876215181606,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "pickup",
+            "priority_heuristic": 80,
+            "information_bits": 0.8812908992306928,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "manual",
+            "priority_heuristic": 94,
+            "information_bits": 0.863120568566631,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "orders",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "browse": 0.45,
+              "enquiry": 0.2,
+              "checkout": 0.35
+            },
+            "observed": "checkout",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "fulfilment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "delivery": 0.7000000000000001,
+              "pickup": 0.3
+            },
+            "observed": "pickup",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "payment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "gateway": 0.7142857142857143,
+              "manual": 0.2857142857142857
+            },
+            "observed": "manual",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 5,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "salon-enquiry",
+      "project_id": "salon-enquiry",
+      "split": "development",
+      "root": "booking",
+      "difficulty": "regular",
+      "critical": [
+        "booking_type"
+      ],
+      "old": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type"
+        ],
+        "errors": [
+          {
+            "key": "availability",
+            "type": "inapplicable/unlabelled question"
+          },
+          {
+            "key": "cancellation",
+            "type": "inapplicable/unlabelled question"
+          }
+        ],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "enquiry",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "resolved",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 1,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [],
+        "covered": [
+          "booking_type"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "enquiry",
+            "priority_heuristic": 88,
+            "information_bits": 1.4854752972273344,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "booking_type",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "enquiry": 0.5000000000000001,
+              "calendar": 0.30000000000000004,
+              "platform": 0.20000000000000004
+            },
+            "observed": "enquiry",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 1,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "clinic-calendar-owner",
+      "project_id": "clinic-calendar-owner",
+      "split": "development",
+      "root": "booking",
+      "difficulty": "regular",
+      "critical": [
+        "booking_type",
+        "availability",
+        "cancellation"
+      ],
+      "old": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "calendar",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "owner",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "calendar",
+            "priority_heuristic": 88,
+            "information_bits": 1.4854752972273344,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "owner",
+            "priority_heuristic": 84,
+            "information_bits": 0.9709505944546686,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "booking_type",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "enquiry": 0.5000000000000001,
+              "calendar": 0.30000000000000004,
+              "platform": 0.20000000000000004
+            },
+            "observed": "calendar",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "availability",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "owner": 0.6,
+              "team": 0.4
+            },
+            "observed": "owner",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "studio-platform-team",
+      "project_id": "studio-platform-team",
+      "split": "development",
+      "root": "booking",
+      "difficulty": "regular",
+      "critical": [
+        "booking_type",
+        "availability",
+        "cancellation"
+      ],
+      "old": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "platform",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "team",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "platform",
+            "priority_heuristic": 88,
+            "information_bits": 1.4854752972273344,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "team",
+            "priority_heuristic": 84,
+            "information_bits": 0.9709505944546687,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "booking_type",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "enquiry": 0.5000000000000001,
+              "calendar": 0.30000000000000004,
+              "platform": 0.20000000000000004
+            },
+            "observed": "platform",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "availability",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "owner": 0.6,
+              "team": 0.39999999999999997
+            },
+            "observed": "team",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "classes-calendar-team",
+      "project_id": "classes-calendar-team",
+      "split": "development",
+      "root": "booking",
+      "difficulty": "regular",
+      "critical": [
+        "booking_type",
+        "availability",
+        "cancellation"
+      ],
+      "old": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "calendar",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "team",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "calendar",
+            "priority_heuristic": 88,
+            "information_bits": 1.4854752972273344,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "team",
+            "priority_heuristic": 84,
+            "information_bits": 0.9709505944546686,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "booking_type",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "enquiry": 0.5000000000000001,
+              "calendar": 0.30000000000000004,
+              "platform": 0.20000000000000004
+            },
+            "observed": "calendar",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "availability",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "owner": 0.6,
+              "team": 0.4
+            },
+            "observed": "team",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "dev-plumber-website",
+      "project_id": "dev-plumber-website",
+      "split": "development",
+      "root": "website",
+      "difficulty": "regular",
+      "critical": [
+        "budget",
+        "deadline",
+        "content",
+        "acceptance",
+        "hosting",
+        "contact_destination"
+      ],
+      "old": {
+        "questions_asked": 6,
+        "missed": [],
+        "covered": [
+          "budget",
+          "deadline",
+          "content",
+          "acceptance",
+          "hosting",
+          "contact_destination"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "budget",
+            "decision": "budget",
+            "question": "What is the agreed budget?",
+            "answer": "resolved",
+            "priority_heuristic": 92,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "deadline",
+            "decision": "deadline",
+            "question": "What is the exact delivery date?",
+            "answer": "resolved",
+            "priority_heuristic": 90,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "contact_destination",
+            "decision": "contact_destination",
+            "question": "Where should form submissions be delivered?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 6,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 6,
+        "missed": [],
+        "covered": [
+          "budget",
+          "deadline",
+          "content",
+          "acceptance",
+          "hosting",
+          "contact_destination"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "budget",
+            "decision": "budget",
+            "question": "What is the agreed budget?",
+            "answer": "resolved",
+            "priority_heuristic": 92,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "deadline",
+            "decision": "deadline",
+            "question": "What is the exact delivery date?",
+            "answer": "resolved",
+            "priority_heuristic": 90,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "contact_destination",
+            "decision": "contact_destination",
+            "question": "Where should form submissions be delivered?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 6,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "dev-vague-business",
+      "project_id": "dev-vague-business",
+      "split": "development",
+      "root": "website",
+      "difficulty": "vague",
+      "critical": [
+        "budget",
+        "deadline",
+        "content",
+        "acceptance",
+        "hosting",
+        "design"
+      ],
+      "old": {
+        "questions_asked": 6,
+        "missed": [],
+        "covered": [
+          "budget",
+          "deadline",
+          "content",
+          "acceptance",
+          "hosting",
+          "design"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "budget",
+            "decision": "budget",
+            "question": "What is the agreed budget?",
+            "answer": "resolved",
+            "priority_heuristic": 92,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "deadline",
+            "decision": "deadline",
+            "question": "What exact launch date and review milestones should we agree?",
+            "answer": "resolved",
+            "priority_heuristic": 90,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "design",
+            "decision": "design",
+            "question": "Which reference, colours and layout should define the design, and how will you approve it?",
+            "answer": "resolved",
+            "priority_heuristic": 66,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 6,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 6,
+        "missed": [],
+        "covered": [
+          "budget",
+          "deadline",
+          "content",
+          "acceptance",
+          "hosting",
+          "design"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "budget",
+            "decision": "budget",
+            "question": "What is the agreed budget?",
+            "answer": "resolved",
+            "priority_heuristic": 92,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "deadline",
+            "decision": "deadline",
+            "question": "What exact launch date and review milestones should we agree?",
+            "answer": "resolved",
+            "priority_heuristic": 90,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "design",
+            "decision": "design",
+            "question": "Which reference, colours and layout should define the design, and how will you approve it?",
+            "answer": "resolved",
+            "priority_heuristic": 66,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 6,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "dev-electronics-commerce",
+      "project_id": "dev-electronics-commerce",
+      "split": "development",
+      "root": "ecommerce",
+      "difficulty": "regular",
+      "critical": [
+        "product_data",
+        "cart",
+        "fulfilment",
+        "payment_provider",
+        "refunds"
+      ],
+      "old": {
+        "questions_asked": 5,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "cart",
+          "fulfilment",
+          "payment_provider",
+          "refunds"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "payment_provider",
+            "decision": "payment_provider",
+            "question": "Which payment provider and payment methods are required?",
+            "answer": "resolved",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "refunds",
+            "decision": "refunds",
+            "question": "What is the refund and cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 5,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 5,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "cart",
+          "fulfilment",
+          "payment_provider",
+          "refunds"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": 0.8812908992306927,
+            "unresolved": false
+          },
+          {
+            "key": "payment_provider",
+            "decision": "payment_provider",
+            "question": "Which payment provider and payment methods are required?",
+            "answer": "resolved",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "refunds",
+            "decision": "refunds",
+            "question": "What is the refund and cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "fulfilment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "delivery": 0.7,
+              "pickup": 0.3
+            },
+            "observed": "resolved",
+            "scored": false,
+            "exclusion": "Unmodelled/undecided answer; no calibration score"
+          }
+        ],
+        "prefix_to_full_critical_coverage": 5,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "dev-furniture-shop",
+      "project_id": "dev-furniture-shop",
+      "split": "development",
+      "root": "ecommerce",
+      "difficulty": "regular",
+      "critical": [
+        "budget",
+        "deadline",
+        "content",
+        "acceptance",
+        "hosting",
+        "product_data",
+        "orders",
+        "payment",
+        "fulfilment",
+        "cart"
+      ],
+      "old": {
+        "questions_asked": 10,
+        "missed": [],
+        "covered": [
+          "budget",
+          "deadline",
+          "content",
+          "acceptance",
+          "hosting",
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "manual",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "budget",
+            "decision": "budget",
+            "question": "What is the agreed budget?",
+            "answer": "resolved",
+            "priority_heuristic": 92,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "deadline",
+            "decision": "deadline",
+            "question": "What is the exact delivery date?",
+            "answer": "resolved",
+            "priority_heuristic": 90,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "delivery",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 10,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 10,
+        "missed": [],
+        "covered": [
+          "budget",
+          "deadline",
+          "content",
+          "acceptance",
+          "hosting",
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": 1.5128876215181606,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "delivery",
+            "priority_heuristic": 80,
+            "information_bits": 0.8812908992306928,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "manual",
+            "priority_heuristic": 94,
+            "information_bits": 0.863120568566631,
+            "unresolved": false
+          },
+          {
+            "key": "budget",
+            "decision": "budget",
+            "question": "What is the agreed budget?",
+            "answer": "resolved",
+            "priority_heuristic": 92,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "deadline",
+            "decision": "deadline",
+            "question": "What is the exact delivery date?",
+            "answer": "resolved",
+            "priority_heuristic": 90,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "orders",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "browse": 0.45,
+              "enquiry": 0.2,
+              "checkout": 0.35
+            },
+            "observed": "checkout",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "fulfilment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "delivery": 0.7000000000000001,
+              "pickup": 0.3
+            },
+            "observed": "delivery",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "payment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "gateway": 0.7142857142857143,
+              "manual": 0.28571428571428575
+            },
+            "observed": "manual",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 10,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "dev-audio",
+      "project_id": "dev-audio",
+      "split": "development",
+      "root": "other",
+      "difficulty": "regular",
+      "critical": [
+        "custom_scope",
+        "audio_formats",
+        "offline_sync",
+        "storage_quota"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "audio_formats",
+          "offline_sync",
+          "storage_quota"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_409b68d25248",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "audio_formats",
+          "offline_sync",
+          "storage_quota"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_409b68d25248",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "dev-reports",
+      "project_id": "dev-reports",
+      "split": "development",
+      "root": "other",
+      "difficulty": "regular",
+      "critical": [
+        "custom_scope",
+        "report_columns",
+        "report_frequency",
+        "privacy"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "report_columns",
+          "report_frequency",
+          "privacy"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_034ff566b2be",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "report_columns",
+          "report_frequency",
+          "privacy"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_034ff566b2be",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "dev-stock",
+      "project_id": "dev-stock",
+      "split": "development",
+      "root": "other",
+      "difficulty": "regular",
+      "critical": [
+        "custom_scope",
+        "stock_events",
+        "barcode_format",
+        "roles"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "stock_events",
+          "barcode_format",
+          "roles"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_5ab2d20b948b",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "stock_events",
+          "barcode_format",
+          "roles"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_5ab2d20b948b",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "dev-languages",
+      "project_id": "dev-languages",
+      "split": "development",
+      "root": "other",
+      "difficulty": "regular",
+      "critical": [
+        "custom_scope",
+        "languages",
+        "translation_owner",
+        "fallback_language"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "languages",
+          "translation_owner",
+          "fallback_language"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_5dbde800fcf9",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "languages",
+          "translation_owner",
+          "fallback_language"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_5dbde800fcf9",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-museum-catalogue",
+      "project_id": "hold-museum-catalogue",
+      "split": "held_out",
+      "root": "catalogue",
+      "difficulty": "regular",
+      "critical": [
+        "product_data",
+        "orders"
+      ],
+      "old": {
+        "questions_asked": 2,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "browse",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 2,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 2,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "browse",
+            "priority_heuristic": 94,
+            "information_bits": 1.5128876215181606,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "orders",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "browse": 0.45,
+              "enquiry": 0.2,
+              "checkout": 0.35
+            },
+            "observed": "browse",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 2,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-farm-enquiries",
+      "project_id": "hold-farm-enquiries",
+      "split": "held_out",
+      "root": "catalogue",
+      "difficulty": "regular",
+      "critical": [
+        "product_data",
+        "orders"
+      ],
+      "old": {
+        "questions_asked": 2,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "enquiry",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 2,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 2,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "enquiry",
+            "priority_heuristic": 94,
+            "information_bits": 1.5128876215181606,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "orders",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "browse": 0.45,
+              "enquiry": 0.2,
+              "checkout": 0.35
+            },
+            "observed": "enquiry",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 2,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-bakery-checkout",
+      "project_id": "hold-bakery-checkout",
+      "split": "held_out",
+      "root": "catalogue",
+      "difficulty": "regular",
+      "critical": [
+        "product_data",
+        "orders",
+        "payment",
+        "fulfilment",
+        "cart",
+        "payment_provider",
+        "refunds"
+      ],
+      "old": {
+        "questions_asked": 7,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart",
+          "payment_provider",
+          "refunds"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "gateway",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "payment_provider",
+            "decision": "payment_provider",
+            "question": "Which payment provider and payment methods are required?",
+            "answer": "resolved",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "pickup",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "refunds",
+            "decision": "refunds",
+            "question": "What is the refund and cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 7,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 7,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart",
+          "payment_provider",
+          "refunds"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": 1.5128876215181606,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "pickup",
+            "priority_heuristic": 80,
+            "information_bits": 0.8812908992306928,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "gateway",
+            "priority_heuristic": 94,
+            "information_bits": 0.863120568566631,
+            "unresolved": false
+          },
+          {
+            "key": "payment_provider",
+            "decision": "payment_provider",
+            "question": "Which payment provider and payment methods are required?",
+            "answer": "resolved",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "refunds",
+            "decision": "refunds",
+            "question": "What is the refund and cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "orders",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "browse": 0.45,
+              "enquiry": 0.2,
+              "checkout": 0.35
+            },
+            "observed": "checkout",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "fulfilment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "delivery": 0.7000000000000001,
+              "pickup": 0.3
+            },
+            "observed": "pickup",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "payment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "gateway": 0.7142857142857143,
+              "manual": 0.2857142857142857
+            },
+            "observed": "gateway",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 7,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-spares-commerce",
+      "project_id": "hold-spares-commerce",
+      "split": "held_out",
+      "root": "ecommerce",
+      "difficulty": "regular",
+      "critical": [
+        "product_data",
+        "orders",
+        "payment",
+        "fulfilment",
+        "cart"
+      ],
+      "old": {
+        "questions_asked": 5,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "manual",
+            "priority_heuristic": 94,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "delivery",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 5,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 5,
+        "missed": [],
+        "covered": [
+          "product_data",
+          "orders",
+          "payment",
+          "fulfilment",
+          "cart"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "orders",
+            "decision": "orders",
+            "question": "Will customers buy online or only browse the catalogue?",
+            "answer": "checkout",
+            "priority_heuristic": 94,
+            "information_bits": 1.5128876215181606,
+            "unresolved": false
+          },
+          {
+            "key": "fulfilment",
+            "decision": "fulfilment",
+            "question": "How will orders be fulfilled: delivery, pickup or another method?",
+            "answer": "delivery",
+            "priority_heuristic": 80,
+            "information_bits": 0.8812908992306928,
+            "unresolved": false
+          },
+          {
+            "key": "payment",
+            "decision": "payment",
+            "question": "How will customers pay?",
+            "answer": "manual",
+            "priority_heuristic": 94,
+            "information_bits": 0.863120568566631,
+            "unresolved": false
+          },
+          {
+            "key": "product_data",
+            "decision": "product_data",
+            "question": "Who supplies product information, photos and prices?",
+            "answer": "resolved",
+            "priority_heuristic": 80,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cart",
+            "decision": "cart",
+            "question": "Is a shopping cart required?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "orders",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "browse": 0.45,
+              "enquiry": 0.2,
+              "checkout": 0.35
+            },
+            "observed": "checkout",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "fulfilment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "delivery": 0.7000000000000001,
+              "pickup": 0.3
+            },
+            "observed": "delivery",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "payment",
+            "model": "commerce-expert-v1",
+            "probabilities": {
+              "gateway": 0.7142857142857143,
+              "manual": 0.28571428571428575
+            },
+            "observed": "manual",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 5,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-lawyer-enquiry",
+      "project_id": "hold-lawyer-enquiry",
+      "split": "held_out",
+      "root": "booking",
+      "difficulty": "regular",
+      "critical": [
+        "booking_type"
+      ],
+      "old": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type"
+        ],
+        "errors": [
+          {
+            "key": "availability",
+            "type": "inapplicable/unlabelled question"
+          },
+          {
+            "key": "cancellation",
+            "type": "inapplicable/unlabelled question"
+          }
+        ],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "enquiry",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "resolved",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 1,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [],
+        "covered": [
+          "booking_type"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "enquiry",
+            "priority_heuristic": 88,
+            "information_bits": 1.4854752972273344,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "booking_type",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "enquiry": 0.5000000000000001,
+              "calendar": 0.30000000000000004,
+              "platform": 0.20000000000000004
+            },
+            "observed": "enquiry",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 1,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-sports-calendar",
+      "project_id": "hold-sports-calendar",
+      "split": "held_out",
+      "root": "booking",
+      "difficulty": "regular",
+      "critical": [
+        "booking_type",
+        "availability",
+        "cancellation"
+      ],
+      "old": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "calendar",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "team",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "calendar",
+            "priority_heuristic": 88,
+            "information_bits": 1.4854752972273344,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "team",
+            "priority_heuristic": 84,
+            "information_bits": 0.9709505944546686,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "booking_type",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "enquiry": 0.5000000000000001,
+              "calendar": 0.30000000000000004,
+              "platform": 0.20000000000000004
+            },
+            "observed": "calendar",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "availability",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "owner": 0.6,
+              "team": 0.4
+            },
+            "observed": "team",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-coaching-platform",
+      "project_id": "hold-coaching-platform",
+      "split": "held_out",
+      "root": "booking",
+      "difficulty": "regular",
+      "critical": [
+        "booking_type",
+        "availability",
+        "cancellation"
+      ],
+      "old": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "platform",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "owner",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 3,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability",
+          "cancellation"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "platform",
+            "priority_heuristic": 88,
+            "information_bits": 1.4854752972273344,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "owner",
+            "priority_heuristic": 84,
+            "information_bits": 0.9709505944546687,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "booking_type",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "enquiry": 0.5000000000000001,
+              "calendar": 0.30000000000000004,
+              "platform": 0.20000000000000004
+            },
+            "observed": "platform",
+            "scored": true,
+            "exclusion": null
+          },
+          {
+            "key": "availability",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "owner": 0.6,
+              "team": 0.39999999999999997
+            },
+            "observed": "owner",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": 3,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-clinic-slot-enquiries",
+      "project_id": "hold-clinic-slot-enquiries",
+      "split": "held_out",
+      "root": "booking",
+      "difficulty": "conditional-availability",
+      "critical": [
+        "booking_type",
+        "availability"
+      ],
+      "old": {
+        "questions_asked": 4,
+        "missed": [],
+        "covered": [
+          "booking_type",
+          "availability"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "enquiry",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "availability",
+            "decision": "availability",
+            "question": "Who manages availability and time slots?",
+            "answer": "owner",
+            "priority_heuristic": 84,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "cancellation",
+            "decision": "cancellation",
+            "question": "What is the cancellation policy?",
+            "answer": "resolved",
+            "priority_heuristic": 78,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "custom_87f336e98fbb",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 2,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 2,
+        "missed": [
+          "availability"
+        ],
+        "covered": [
+          "booking_type"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "booking_type",
+            "decision": "booking_type",
+            "question": "Is booking an enquiry, a live calendar, or a complete booking platform?",
+            "answer": "enquiry",
+            "priority_heuristic": 88,
+            "information_bits": 1.4854752972273344,
+            "unresolved": false
+          },
+          {
+            "key": "custom_87f336e98fbb",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [
+          {
+            "key": "booking_type",
+            "model": "booking-expert-v1",
+            "probabilities": {
+              "enquiry": 0.5000000000000001,
+              "calendar": 0.30000000000000004,
+              "platform": 0.20000000000000004
+            },
+            "observed": "enquiry",
+            "scored": true,
+            "exclusion": null
+          }
+        ],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-detailed-accountant",
+      "project_id": "hold-detailed-accountant",
+      "split": "held_out",
+      "root": "website",
+      "difficulty": "already-detailed",
+      "critical": [],
+      "old": {
+        "questions_asked": 8,
+        "missed": [],
+        "covered": [],
+        "errors": [
+          {
+            "key": "acceptance",
+            "type": "already stated"
+          },
+          {
+            "key": "content",
+            "type": "already stated"
+          },
+          {
+            "key": "hosting",
+            "type": "already stated"
+          },
+          {
+            "key": "contact_destination",
+            "type": "already stated"
+          },
+          {
+            "key": "custom_scope",
+            "type": "inapplicable/unlabelled question"
+          },
+          {
+            "key": "custom_scope",
+            "type": "duplicate generic/decision question"
+          },
+          {
+            "key": "custom_scope",
+            "type": "duplicate generic/decision question"
+          },
+          {
+            "key": "custom_scope",
+            "type": "duplicate generic/decision question"
+          }
+        ],
+        "steps": [
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "contact_destination",
+            "decision": "contact_destination",
+            "question": "Where should form submissions be delivered?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "custom_2ee278e8c7cb",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "custom_9f86d081884c",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "custom_e28fd3e55e67",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "custom_fa0a18ad6bfe",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 0,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 8,
+        "missed": [],
+        "covered": [],
+        "errors": [
+          {
+            "key": "acceptance",
+            "type": "already stated"
+          },
+          {
+            "key": "content",
+            "type": "already stated"
+          },
+          {
+            "key": "hosting",
+            "type": "already stated"
+          },
+          {
+            "key": "contact_destination",
+            "type": "already stated"
+          },
+          {
+            "key": "custom_scope",
+            "type": "inapplicable/unlabelled question"
+          },
+          {
+            "key": "custom_scope",
+            "type": "duplicate generic/decision question"
+          },
+          {
+            "key": "custom_scope",
+            "type": "duplicate generic/decision question"
+          },
+          {
+            "key": "custom_scope",
+            "type": "duplicate generic/decision question"
+          }
+        ],
+        "steps": [
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "contact_destination",
+            "decision": "contact_destination",
+            "question": "Where should form submissions be delivered?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "custom_2ee278e8c7cb",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "custom_9f86d081884c",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "custom_e28fd3e55e67",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "custom_fa0a18ad6bfe",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 0,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-no-project-stated",
+      "project_id": "hold-no-project-stated",
+      "split": "held_out",
+      "root": "other",
+      "difficulty": "nothing-stated",
+      "critical": [
+        "project_type",
+        "deliverables",
+        "budget",
+        "deadline",
+        "acceptance"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "project_type",
+          "deliverables",
+          "budget",
+          "deadline",
+          "acceptance"
+        ],
+        "covered": [],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_9bde0cfc36a1",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "project_type",
+          "deliverables",
+          "budget",
+          "deadline",
+          "acceptance"
+        ],
+        "covered": [],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_9bde0cfc36a1",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-conflicting-membership",
+      "project_id": "hold-conflicting-membership",
+      "split": "held_out",
+      "root": "website",
+      "difficulty": "contradictory",
+      "critical": [
+        "budget",
+        "deadline",
+        "content",
+        "acceptance",
+        "hosting",
+        "auth"
+      ],
+      "old": {
+        "questions_asked": 7,
+        "missed": [],
+        "covered": [
+          "budget",
+          "deadline",
+          "content",
+          "acceptance",
+          "hosting",
+          "auth"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "auth",
+            "decision": "auth",
+            "question": "Is Customer authentication included or excluded? Which conflicting statement is the agreed decision?",
+            "answer": "undecided",
+            "priority_heuristic": 100,
+            "information_bits": null,
+            "unresolved": true
+          },
+          {
+            "key": "budget",
+            "decision": "budget",
+            "question": "What is the agreed budget?",
+            "answer": "resolved",
+            "priority_heuristic": 92,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "deadline",
+            "decision": "deadline",
+            "question": "What is the exact delivery date?",
+            "answer": "resolved",
+            "priority_heuristic": 90,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "access",
+            "decision": "access",
+            "question": "Which user roles and account recovery options are needed?",
+            "answer": "resolved",
+            "priority_heuristic": 86,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 7,
+        "unresolved_answers": 1
+      },
+      "new": {
+        "questions_asked": 7,
+        "missed": [],
+        "covered": [
+          "budget",
+          "deadline",
+          "content",
+          "acceptance",
+          "hosting",
+          "auth"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "auth",
+            "decision": "auth",
+            "question": "Is Customer authentication included or excluded? Which conflicting statement is the agreed decision?",
+            "answer": "undecided",
+            "priority_heuristic": 100,
+            "information_bits": null,
+            "unresolved": true
+          },
+          {
+            "key": "budget",
+            "decision": "budget",
+            "question": "What is the agreed budget?",
+            "answer": "resolved",
+            "priority_heuristic": 92,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "deadline",
+            "decision": "deadline",
+            "question": "What is the exact delivery date?",
+            "answer": "resolved",
+            "priority_heuristic": 90,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "acceptance",
+            "decision": "acceptance",
+            "question": "What are the acceptance criteria and definition of done?",
+            "answer": "resolved",
+            "priority_heuristic": 88,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "access",
+            "decision": "access",
+            "question": "Which user roles and account recovery options are needed?",
+            "answer": "resolved",
+            "priority_heuristic": 86,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "content",
+            "decision": "content",
+            "question": "Who supplies the text, images and brand assets?",
+            "answer": "resolved",
+            "priority_heuristic": 82,
+            "information_bits": null,
+            "unresolved": false
+          },
+          {
+            "key": "hosting",
+            "decision": "hosting",
+            "question": "Who handles domain, hosting and maintenance?",
+            "answer": "resolved",
+            "priority_heuristic": 76,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": 7,
+        "unresolved_answers": 1
+      }
+    },
+    {
+      "id": "hold-vague-startup",
+      "project_id": "hold-vague-startup",
+      "split": "held_out",
+      "root": "other",
+      "difficulty": "vague",
+      "critical": [
+        "project_type",
+        "deliverables",
+        "budget",
+        "deadline",
+        "acceptance"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "project_type",
+          "deliverables",
+          "budget",
+          "deadline",
+          "acceptance"
+        ],
+        "covered": [],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_d22534df58db",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "project_type",
+          "deliverables",
+          "budget",
+          "deadline",
+          "acceptance"
+        ],
+        "covered": [],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_d22534df58db",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-podcasts",
+      "project_id": "hold-podcasts",
+      "split": "held_out",
+      "root": "other",
+      "difficulty": "regular",
+      "critical": [
+        "custom_scope",
+        "audio_formats",
+        "offline_sync",
+        "storage_quota"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "audio_formats",
+          "offline_sync",
+          "storage_quota"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_3280d161b94d",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "audio_formats",
+          "offline_sync",
+          "storage_quota"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_3280d161b94d",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-renewals",
+      "project_id": "hold-renewals",
+      "split": "held_out",
+      "root": "other",
+      "difficulty": "regular",
+      "critical": [
+        "custom_scope",
+        "report_columns",
+        "report_frequency",
+        "privacy"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "report_columns",
+          "report_frequency",
+          "privacy"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_a3d281f343b2",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "report_columns",
+          "report_frequency",
+          "privacy"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_a3d281f343b2",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-library",
+      "project_id": "hold-library",
+      "split": "held_out",
+      "root": "other",
+      "difficulty": "regular",
+      "critical": [
+        "custom_scope",
+        "stock_events",
+        "barcode_format",
+        "roles"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "stock_events",
+          "barcode_format",
+          "roles"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_791d844c6c63",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "stock_events",
+          "barcode_format",
+          "roles"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_791d844c6c63",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    },
+    {
+      "id": "hold-community",
+      "project_id": "hold-community",
+      "split": "held_out",
+      "root": "other",
+      "difficulty": "regular",
+      "critical": [
+        "custom_scope",
+        "languages",
+        "translation_owner",
+        "fallback_language"
+      ],
+      "old": {
+        "questions_asked": 1,
+        "missed": [
+          "languages",
+          "translation_owner",
+          "fallback_language"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_bccb3db876d4",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      },
+      "new": {
+        "questions_asked": 1,
+        "missed": [
+          "languages",
+          "translation_owner",
+          "fallback_language"
+        ],
+        "covered": [
+          "custom_scope"
+        ],
+        "errors": [],
+        "steps": [
+          {
+            "key": "custom_bccb3db876d4",
+            "decision": "custom_scope",
+            "question": "Please clarify Additional request: what exactly is included or excluded?",
+            "answer": "resolved",
+            "priority_heuristic": 65,
+            "information_bits": null,
+            "unresolved": false
+          }
+        ],
+        "forecasts": [],
+        "prefix_to_full_critical_coverage": null,
+        "unresolved_answers": 0
+      }
+    }
+  ]
+}

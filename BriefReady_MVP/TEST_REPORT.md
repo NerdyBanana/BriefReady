@@ -1,3 +1,11 @@
+# Task 4 — offline clarification evaluation
+
+Task 4 full suite: **231 passed, 0 failures, 0 errors, 0 skipped** (JUnit 341.104s). All 230 baseline cases remain present and passing, plus one subprocess evaluation/split-isolation test. Baseline before the task: 230 passed in 301.34s. One existing Starlette/HTTPX deprecation warning remains.
+
+See [evaluation/RESULTS.md](../evaluation/RESULTS.md) for the 16/16 split, controlled method and limits, and [evaluation/VALIDATION.md](../evaluation/VALIDATION.md) for test/freeze evidence. Held-out old/new outcomes are 50/46 questions, 22/23 missed decisions and 10/8 labelled errors; matched full-critical-coverage prefix counts are 30/30. Tests passing do not make this a blanket product improvement. Product logic is unchanged.
+
+---
+
 # Task 3 — verified workspace import
 
 Final full suite: **230 passed, 0 failures, 0 errors, 0 skipped** (JUnit 318.174s), including all **211 baseline cases and 19 new import/vector cases**. One existing Starlette/HTTPX deprecation warning remains. JUnit: `test-results/import-final.xml`. All prior cases are present and passing; no existing assertions were removed.

@@ -1,0 +1,31 @@
+{
+  "id": "clinic-calendar-owner",
+  "project_id": "clinic-calendar-owner",
+  "root": "booking",
+  "message": "Build a booking system.",
+  "answers": {
+    "booking_type": "calendar",
+    "availability": "owner"
+  },
+  "critical": [
+    "booking_type",
+    "availability",
+    "cancellation"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Existing development fixture; Task 4 adds full-question annotation, not held-out",
+    "rationale": {
+      "booking_type": "Required project decision not settled by the intake message or later explicit answer.",
+      "availability": "Required project decision not settled by the intake message or later explicit answer.",
+      "cancellation": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "development"
+}

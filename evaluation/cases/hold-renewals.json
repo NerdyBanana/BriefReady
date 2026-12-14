@@ -1,0 +1,30 @@
+{
+  "id": "hold-renewals",
+  "project_id": "hold-renewals",
+  "root": "other",
+  "message": "Generate a weekly spreadsheet of subscription renewals.",
+  "answers": {},
+  "critical": [
+    "custom_scope",
+    "report_columns",
+    "report_frequency",
+    "privacy"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": "reporting",
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {
+      "custom_scope": "Required project decision not settled by the intake message or later explicit answer.",
+      "report_columns": "Required project decision not settled by the intake message or later explicit answer.",
+      "report_frequency": "Required project decision not settled by the intake message or later explicit answer.",
+      "privacy": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "held_out"
+}

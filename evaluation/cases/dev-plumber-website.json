@@ -1,0 +1,34 @@
+{
+  "id": "dev-plumber-website",
+  "project_id": "dev-plumber-website",
+  "root": "website",
+  "message": "Build a website with a contact form.",
+  "answers": {},
+  "critical": [
+    "budget",
+    "deadline",
+    "content",
+    "acceptance",
+    "hosting",
+    "contact_destination"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {
+      "budget": "Required project decision not settled by the intake message or later explicit answer.",
+      "deadline": "Required project decision not settled by the intake message or later explicit answer.",
+      "content": "Required project decision not settled by the intake message or later explicit answer.",
+      "acceptance": "Required project decision not settled by the intake message or later explicit answer.",
+      "hosting": "Required project decision not settled by the intake message or later explicit answer.",
+      "contact_destination": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "development"
+}

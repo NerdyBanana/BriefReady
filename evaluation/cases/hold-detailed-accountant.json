@@ -1,0 +1,28 @@
+{
+  "id": "hold-detailed-accountant",
+  "project_id": "hold-detailed-accountant",
+  "root": "website",
+  "message": "Build a five-page website with a contact form. Budget INR 30000. Deliver by 20 January. The owner supplies text and images. Domain and hosting belong to the client. Acceptance means the agreed pages render on mobile and each enquiry reaches hello@example.test.",
+  "answers": {},
+  "critical": [],
+  "acceptable": [],
+  "already_stated": [
+    "budget",
+    "deadline",
+    "content",
+    "acceptance",
+    "hosting",
+    "contact_destination",
+    "pages"
+  ],
+  "difficulty": "already-detailed",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {}
+  },
+  "split": "held_out"
+}

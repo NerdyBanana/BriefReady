@@ -1,0 +1,16 @@
+{
+  "product_freeze_commit": "7697b8d",
+  "execution_order": [
+    "development-only smoke run to tmp/evaluation-development",
+    "first all-split run to evaluation/results.json",
+    "subprocess regression uses isolated output"
+  ],
+  "first_held_out_runner_sha256": "b4b3f8ed088adecc37d62a1f402d143fdd53b2c05c7db3bd91661305f91f126a",
+  "first_held_out_harness_sha256": "2b87ef85982fe543dee3c50f68111fff101496daf9c7e01519edf4be176062df",
+  "manifest_sha256": "6e64299135aa74246da3c545cd4a6f56ed945a158ca024deea41451f97ecf763",
+  "first_result_sha256": "ad8e001e4e7e3eb9e70f43179d10b36ba482363fea41b057e521f105141524ee",
+  "product_tuning_after_held_out": false,
+  "case_relabelling_after_held_out": false,
+  "independent_human_labels": false,
+  "note": "A repository provenance record, not a trusted timestamp or independent attestation."
+}

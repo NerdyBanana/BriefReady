@@ -1,0 +1,35 @@
+{
+  "id": "dev-electronics-commerce",
+  "project_id": "dev-electronics-commerce",
+  "root": "ecommerce",
+  "message": "Build a product catalogue with online ordering and payment gateway.",
+  "answers": {},
+  "critical": [
+    "product_data",
+    "cart",
+    "fulfilment",
+    "payment_provider",
+    "refunds"
+  ],
+  "acceptable": [],
+  "already_stated": [
+    "orders",
+    "payment"
+  ],
+  "difficulty": "regular",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {
+      "product_data": "Required project decision not settled by the intake message or later explicit answer.",
+      "cart": "Required project decision not settled by the intake message or later explicit answer.",
+      "fulfilment": "Required project decision not settled by the intake message or later explicit answer.",
+      "payment_provider": "Required project decision not settled by the intake message or later explicit answer.",
+      "refunds": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "development"
+}

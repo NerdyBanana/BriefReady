@@ -1,0 +1,28 @@
+{
+  "id": "clothes-browse",
+  "project_id": "clothes-browse",
+  "root": "catalogue",
+  "message": "Build a product catalogue.",
+  "answers": {
+    "orders": "browse"
+  },
+  "critical": [
+    "product_data",
+    "orders"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Existing development fixture; Task 4 adds full-question annotation, not held-out",
+    "rationale": {
+      "product_data": "Required project decision not settled by the intake message or later explicit answer.",
+      "orders": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "development"
+}

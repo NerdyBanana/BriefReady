@@ -1,0 +1,46 @@
+{
+  "id": "dev-furniture-shop",
+  "project_id": "dev-furniture-shop",
+  "root": "ecommerce",
+  "message": "Build a website with a product catalogue.",
+  "answers": {
+    "orders": "checkout",
+    "payment": "manual",
+    "fulfilment": "delivery"
+  },
+  "critical": [
+    "budget",
+    "deadline",
+    "content",
+    "acceptance",
+    "hosting",
+    "product_data",
+    "orders",
+    "payment",
+    "fulfilment",
+    "cart"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {
+      "budget": "Required project decision not settled by the intake message or later explicit answer.",
+      "deadline": "Required project decision not settled by the intake message or later explicit answer.",
+      "content": "Required project decision not settled by the intake message or later explicit answer.",
+      "acceptance": "Required project decision not settled by the intake message or later explicit answer.",
+      "hosting": "Required project decision not settled by the intake message or later explicit answer.",
+      "product_data": "Required project decision not settled by the intake message or later explicit answer.",
+      "orders": "Required project decision not settled by the intake message or later explicit answer.",
+      "payment": "Required project decision not settled by the intake message or later explicit answer.",
+      "fulfilment": "Required project decision not settled by the intake message or later explicit answer.",
+      "cart": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "development"
+}

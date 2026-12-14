@@ -76,3 +76,6 @@ Open http://127.0.0.1:8010/?design=editorial#overview. Black/gold is the default
 
 
 Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is local integrity work; no public deployment was changed.
+
+
+The [offline clarification evaluation](evaluation/RESULTS.md) now covers 32 AI-labelled synthetic projects with a frozen 16/16 development/held-out split. Run `.\.venv2\Scripts\python.exe evaluation\run_eval.py` from this checkout. It reports misses and regressions, not a general accuracy claim; product rules, priors, ranking and UI were unchanged.

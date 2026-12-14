@@ -1,0 +1,40 @@
+{
+  "id": "books-gateway-delivery",
+  "project_id": "books-gateway-delivery",
+  "root": "catalogue",
+  "message": "Build a product catalogue.",
+  "answers": {
+    "orders": "checkout",
+    "payment": "gateway",
+    "fulfilment": "delivery"
+  },
+  "critical": [
+    "product_data",
+    "orders",
+    "payment",
+    "fulfilment",
+    "cart",
+    "payment_provider",
+    "refunds"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Existing development fixture; Task 4 adds full-question annotation, not held-out",
+    "rationale": {
+      "product_data": "Required project decision not settled by the intake message or later explicit answer.",
+      "orders": "Required project decision not settled by the intake message or later explicit answer.",
+      "payment": "Required project decision not settled by the intake message or later explicit answer.",
+      "fulfilment": "Required project decision not settled by the intake message or later explicit answer.",
+      "cart": "Required project decision not settled by the intake message or later explicit answer.",
+      "payment_provider": "Required project decision not settled by the intake message or later explicit answer.",
+      "refunds": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "development"
+}

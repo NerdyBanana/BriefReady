@@ -63,3 +63,14 @@ Use the existing migration functions only for the known unversioned pre-chain fo
 
 
 Task 3 acceptance: Final full suite: **230 passed, 0 failures, 0 errors, 0 skipped** (JUnit 318.174s), including all **211 baseline cases and 19 new import/vector cases**. One existing Starlette/HTTPX deprecation warning remains. JUnit: `test-results/import-final.xml`. All prior cases are present and passing; no existing assertions were removed. Fixed optional-field SHA-256 vectors are recorded in INTEGRITY_FORMAT.md. Baseline 1e122b8 remains intact, API metadata is 0.4.1, and evaluation/README.md now exists. No push, merge or deployment.
+
+## Task 4 — frozen clarification evaluation only
+
+Freeze app.py, app.js, clarification.js and the Round 2 reference at 7697b8d before authoring the new cases. Manifest records normalised source/case hashes and disjoint project splits. Use 32 AI-labelled synthetic projects (16 development / 16 held-out), including the original eight as development. Run development before the first held-out execution; never tune product rules, priors, ranking or UI against held-out results. No production file changed and no blocking product bug was fixed.
+
+Offline runner uses in-process rules-only extraction and local JavaScript in offline Chromium, with the provider disabled and browser requests blocked. It measures full-queue counts, misses and labelled question errors, plus matched full-critical-coverage prefixes. Probability scoring applies only to modelled distributions actually used; no probability is invented for the heuristic checklist. Fixture review is controlled, not free-text understanding or authenticated agreement.
+
+First held-out outcome: old/new questions 50/46, missed critical decisions 22/23, errors 10/8. Four fewer questions include an additional missed availability decision; this is not a blanket improvement. Matched full-coverage prefixes are 30/30 on eight cases. Report 14 equal, one worse and one better held-out project; leave product behaviour unchanged. Synthetic AI labels and correlated small-sample probability scores do not establish general accuracy or calibration. Full validation is recorded with evaluation/RESULTS.md. Do not push, merge or deploy.
+
+
+Task 4 full suite: **231 passed, 0 failures, 0 errors, 0 skipped** (JUnit 341.104s). All 230 baseline cases remain present and passing, plus one subprocess evaluation/split-isolation test. Baseline before the task: 230 passed in 301.34s. One existing Starlette/HTTPX deprecation warning remains. Source/case freeze verified after the suite. The raw first held-out artefact is unchanged; no tuning or relabelling followed inspection. Package test details are in evaluation/VALIDATION.md.

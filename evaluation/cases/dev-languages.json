@@ -1,0 +1,30 @@
+{
+  "id": "dev-languages",
+  "project_id": "dev-languages",
+  "root": "other",
+  "message": "Translate articles using a language switcher.",
+  "answers": {},
+  "critical": [
+    "custom_scope",
+    "languages",
+    "translation_owner",
+    "fallback_language"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": "translation",
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {
+      "custom_scope": "Required project decision not settled by the intake message or later explicit answer.",
+      "languages": "Required project decision not settled by the intake message or later explicit answer.",
+      "translation_owner": "Required project decision not settled by the intake message or later explicit answer.",
+      "fallback_language": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "development"
+}

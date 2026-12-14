@@ -1,0 +1,30 @@
+{
+  "id": "hold-library",
+  "project_id": "hold-library",
+  "root": "other",
+  "message": "Scan book labels and reconcile stock movements between library branches.",
+  "answers": {},
+  "critical": [
+    "custom_scope",
+    "stock_events",
+    "barcode_format",
+    "roles"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": "inventory",
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {
+      "custom_scope": "Required project decision not settled by the intake message or later explicit answer.",
+      "stock_events": "Required project decision not settled by the intake message or later explicit answer.",
+      "barcode_format": "Required project decision not settled by the intake message or later explicit answer.",
+      "roles": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "held_out"
+}

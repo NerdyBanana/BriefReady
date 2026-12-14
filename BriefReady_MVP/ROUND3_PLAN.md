@@ -40,3 +40,6 @@ Validation: multi-version projects with reversals, re-additions, paraphrases, pe
 
 
 Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](INTEGRITY_FORMAT.md) and [import validation](WORKSPACE_IMPORT_VALIDATION.md). This is local integrity work; no public deployment was changed.
+
+
+Task 4 adds the [frozen offline evaluation package](../evaluation/RESULTS.md): 32 synthetic AI-labelled projects, separate 16/16 development/held-out results, one-command runner and split-isolation test. This closes the missing evaluation-package artefacts; it does not establish independent calibration or broad NLP accuracy. Product ranking, priors, rules and UI remain frozen.

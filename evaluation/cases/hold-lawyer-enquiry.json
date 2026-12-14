@@ -1,0 +1,26 @@
+{
+  "id": "hold-lawyer-enquiry",
+  "project_id": "hold-lawyer-enquiry",
+  "root": "booking",
+  "message": "Build an appointment booking system for a legal practice.",
+  "answers": {
+    "booking_type": "enquiry"
+  },
+  "critical": [
+    "booking_type"
+  ],
+  "acceptable": [],
+  "already_stated": [],
+  "difficulty": "regular",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {
+      "booking_type": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "held_out"
+}

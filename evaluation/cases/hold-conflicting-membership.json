@@ -1,0 +1,38 @@
+{
+  "id": "hold-conflicting-membership",
+  "project_id": "hold-conflicting-membership",
+  "root": "website",
+  "message": "Build a website. No login. Add customer login.",
+  "answers": {
+    "auth": "undecided"
+  },
+  "critical": [
+    "budget",
+    "deadline",
+    "content",
+    "acceptance",
+    "hosting",
+    "auth"
+  ],
+  "acceptable": [
+    "access"
+  ],
+  "already_stated": [],
+  "difficulty": "contradictory",
+  "concept": null,
+  "labels": {
+    "by": "Codex (AI assistant)",
+    "kind": "synthetic developer annotation",
+    "independent_human_review": false,
+    "origin": "Task 4 synthetic project",
+    "rationale": {
+      "budget": "Required project decision not settled by the intake message or later explicit answer.",
+      "deadline": "Required project decision not settled by the intake message or later explicit answer.",
+      "content": "Required project decision not settled by the intake message or later explicit answer.",
+      "acceptance": "Required project decision not settled by the intake message or later explicit answer.",
+      "hosting": "Required project decision not settled by the intake message or later explicit answer.",
+      "auth": "Required project decision not settled by the intake message or later explicit answer."
+    }
+  },
+  "split": "held_out"
+}

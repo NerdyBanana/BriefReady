@@ -29,3 +29,8 @@ The Round 2 reference is `tests/fixtures/round2_rebuild_reference.js`: the `rebu
 Both algorithms cover all **22 declared critical decisions**, with zero missed decisions on these fixtures. The adaptive queue has zero irrelevant domain questions; the frozen Round 2 queue has two (availability/cancellation for enquiry-only booking). The generated detail is `test-results/clarification-evaluation.json`. The exhaustive pool is an additional simple reference, not the Round 2 count.
 
 These are deterministic code/fixture measurements, not an independent user study, real-world savings or general accuracy. Fixtures were used during development, are not held out, and share a small curated domain model. Manual answer-to-status/exclusion mapping is controlled by the fixture. No empirical calibration score is claimed: independently labelled outcomes are still needed to assess the expert assumptions. Improvements on these fixtures do not establish broad superiority or measured dispute reduction.
+
+
+## Task 4 broader evaluation
+
+The earlier eight-project comparison above is retained as historical development evidence. The reproducible offline package in [evaluation/RESULTS.md](../evaluation/RESULTS.md) now evaluates 32 AI-annotated synthetic projects with a frozen 16/16 split, full-question/miss/error counts and matched critical-coverage prefixes. Descriptive probability scores are limited to forecasts actually used. It reports equal/worse cases, including an enquiry-availability miss, without product tuning or a general accuracy claim.
