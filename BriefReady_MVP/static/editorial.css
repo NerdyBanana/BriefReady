@@ -39,4 +39,5 @@ mark {background:var(--accent); color:var(--bg); padding:.1em .2em;}
 .impact-path {display:block;width:100%;text-align:left;white-space:normal;margin:.7rem 0;padding:.8rem;border:1px solid var(--border);border-radius:.7rem;background:var(--surface);color:var(--text);line-height:1.6;}
 .impact-evidence {padding:.3rem 1rem;border-left:2px solid var(--accent);overflow-wrap:anywhere;}
 .drift-unresolved {border-left:2px solid var(--accent);padding-left:.75rem;}
+.round3-panel small, .evidence small, .scenario-decision, .drift-delta {overflow-wrap:anywhere;}
 @media(max-width:600px){.drift-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}

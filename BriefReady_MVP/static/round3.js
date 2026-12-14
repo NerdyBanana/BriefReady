@@ -25,6 +25,7 @@ window.Round3 = (() => {
   }
   // Python offsets count code points, whereas String.slice counts UTF-16 units.
   function sourceParts(text, span) {
+    if(!span || typeof span!=='object')return null;
     const points = Array.from(text);
     if (!Number.isInteger(span.start) || !Number.isInteger(span.end) || span.start < 0 ||
         span.end < span.start || span.end > points.length) return null;

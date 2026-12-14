@@ -111,7 +111,11 @@ def page_quantity(statement):
         return None
     match = matches[-1]
     parts = re.split(r'[ -]+', match['count'].lower())
+    if parts[0].isdigit() and len(parts[0]) > 6:
+        return None  # Bound integer parsing, including adversarial thousands-digit input.
     value = int(parts[0]) if parts[0].isdigit() else sum(NUMBER_WORDS[p] for p in parts)
+    if value > 100000:
+        return None
     return dict(value=value, quote=match.group(), start=match.start())
 
 
@@ -133,6 +137,8 @@ def page_delta(row, matches):
                     re.search(r'\b(?:more|extra|additional)\b', new['quote']))
     before = old[0]['value']
     after = before + new['value'] if additive else new['value']
+    if after > 100000:
+        return None
     return dict(unit='pages', before=before, after=after, change=after - before,
                 basis='additional pages' if additive else 'explicit total')
 

@@ -64,7 +64,7 @@ def test_sha256_vectors_match_independent_python_hashlib(page, text):
 def test_canonical_vectors_and_nonfinite_rejection(page):
     result = page.evaluate('''() => {
       const a = {z: '😀 é', a: [null,true,1,'1.25']};
-      let rejected=0; for (const value of [NaN,Infinity,1.25,undefined]) {
+      let rejected=0; for (const value of [NaN,Infinity,1.25,undefined,new Date()]) {
         try {EvidenceChain.canonical(value);} catch {rejected++;}
       }
       return {canonical: EvidenceChain.canonical(a), hash: EvidenceChain.digest(a),
@@ -72,7 +72,7 @@ def test_canonical_vectors_and_nonfinite_rejection(page):
     }''')
     assert result['canonical'] == '{"a":[null,true,1,"1.25"],"z":"😀 é"}'
     assert result['hash'] == hashlib.sha256(result['canonical'].encode()).hexdigest()
-    assert result['same'] and result['rejected'] == 4
+    assert result['same'] and result['rejected'] == 5
 
 
 @pytest.mark.parametrize('attack', ['alter', 'delete', 'reorder', 'truncate', 'rewrite', 'workspace', 'schema', 'malformed'])
@@ -457,3 +457,42 @@ def test_rejected_and_stale_requests_stay_outside_approved_drift(page):
     page.once('dialog',lambda dialog:dialog.accept());page.locator('#rejectChange').click()
     assert state(page)['versions']==before
     expect(page.locator('#approvedDrift [data-count=added] strong')).to_have_text('0')
+
+
+@pytest.mark.parametrize('field',['sources','identity','clarification','spans','knowledge','lineage'])
+def test_corrupt_round3_data_preserves_raw_recovery_export_without_script_errors(page,field):
+    analyse(page,'Build a product catalogue with a contact form.')
+    damaged=page.evaluate('''([key,field])=>{
+      const s=JSON.parse(localStorage.getItem(key));
+      if(field==='sources')s.sources=[null];
+      if(field==='identity')s.identity.keys=null;
+      if(field==='clarification')s.clarification.reviewed=null;
+      if(field==='spans')s.requirements[0].spans=[null];
+      if(field==='knowledge')s.analysis.knowledge.dependencies={catalogue:{bad:true}};
+      if(field==='lineage')s.integrity.events[0].payload.kind={toString:null};
+      const raw=JSON.stringify(s);localStorage.setItem(key,raw);return raw;
+    }''',[KEY,field])
+    page.reload()
+    expect(page.locator('#error')).to_be_visible()
+    nav(page,'history')
+    with page.expect_download() as info:page.locator('#export').click()
+    assert info.value.path().read_text()==damaged
+    assert page.evaluate('(key)=>localStorage.getItem(key)',KEY)==damaged
+
+
+def test_round3_mobile_keyboard_and_reduced_motion_views(page):
+    page.set_viewport_size({'width':375,'height':812})
+    page.emulate_media(reduced_motion='reduce')
+    analyse(page,'Build a product catalogue.')
+    nav(page,'clarify')
+    choice=page.get_by_label('Scenario answer for orders',exact=True)
+    choice.focus();choice.select_option('checkout')
+    button=page.locator('#questions [data-key=orders]').get_by_role('button',name='Record scenario answer',exact=True)
+    button.focus();page.keyboard.press('Enter')
+    page.locator('#scenarioDecisions').get_by_role('button',name='Review scenario decision',exact=True).click()
+    for view in ('clarify','brief','scope','history'):
+        nav(page,view)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),view
+    page.locator('#copyHead').focus();page.keyboard.press('Enter')
+    assert len(page.evaluate('navigator.clipboard.readText()'))==64
+    assert not state(page)['versions']

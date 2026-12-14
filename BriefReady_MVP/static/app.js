@@ -27,21 +27,36 @@ function restore(raw) {
   const number = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
   const strings = v => Array.isArray(v) && v.every(x => typeof x === 'string');
   const optional = (v, check) => v === undefined || check(v);
+  const string = v => typeof v==='string';
+  const validSpan = span => record(span) && Number.isInteger(span.start) && Number.isInteger(span.end) && span.start>=0 && span.end>=span.start && string(span.quote);
+  const validKnowledge = k => record(k) && optional(k.version,string) &&
+    optional(k.dependencies, v=>record(v)&&Object.values(v).every(pairs=>Array.isArray(pairs)&&pairs.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(string)))) &&
+    optional(k.labels,v=>record(v)&&Object.values(v).every(string)) && optional(k.impact,v=>record(v)&&Object.values(v).every(number)) &&
+    optional(k.clarifications,v=>record(v)&&Object.values(v).every(string));
+  const validPlanning = c => record(c) && ['expert','deterministic'].includes(c.mode) && strings(c.deferred) && string(c.override) &&
+    record(c.responses) && Object.values(c.responses).every(r=>record(r)&&['choice','answer_id','text'].every(k=>string(r[k]))) &&
+    record(c.reviewed) && Object.values(c.reviewed).every(r=>record(r)&&['choice','answer_id','time'].every(k=>string(r[k])));
   const validRow = r => record(r) && typeof r.key === 'string' && typeof r.title === 'string' &&
     typeof r.detail === 'string' && ['Confirmed', 'Unclear', 'Missing'].includes(r.status) &&
     optional(r.quote, v => typeof v === 'string') && optional(r.excluded, v => typeof v === 'boolean') &&
     optional(r.acceptance, v => typeof v === 'string') && optional(r.evidence, strings) &&
+    optional(r.rid,string) && optional(r.source_id,string) && optional(r.quantity,v=>v===null||Number.isSafeInteger(v)&&v>=0&&v<=100000) &&
+    optional(r.spans,v=>Array.isArray(v)&&v.every(validSpan)) &&
     optional(r.answer_evidence, v => Array.isArray(v) && v.every(a => record(a) && typeof a.text === 'string' && typeof a.time === 'string'));
   const amount = v => ['number', 'string'].includes(typeof v) && String(v).trim() !== '' && number(Number(v));
   const validQuote = q => record(q) && ['base', 'additional', 'discount', 'proposed'].every(k => amount(q[k])) &&
     Array.isArray(q.charges) && q.charges.every(c => record(c) && typeof c.id === 'string' && amount(c.amount) && optional(c.covers, strings));
   const validAnalysis = a => record(a) && Array.isArray(a.requirements) && a.requirements.every(validRow) &&
+    optional(a.knowledge,validKnowledge) &&
     Array.isArray(a.questions) && a.questions.every(q => record(q) && typeof q.key === 'string' && typeof q.question === 'string') &&
     record(a.graph) && Array.isArray(a.graph.nodes) && a.graph.nodes.every(n => record(n) && typeof n.id === 'string' && typeof n.label === 'string') &&
     Array.isArray(a.graph.edges) && a.graph.edges.every(e => record(e) && typeof e.source === 'string' && typeof e.target === 'string') &&
     Array.isArray(a.interpretations) && a.interpretations.every(i => record(i) && typeof i.name === 'string' && typeof i.detail === 'string' && strings(i.features) && strings(i.decisions));
   const validChange = r => record(r) && typeof r.id === 'string' && typeof r.key === 'string' &&
     typeof r.title === 'string' && typeof r.detail === 'string' && typeof r.classification === 'string' &&
+    optional(r.rid,string) && optional(r.source_id,string) &&
+    optional(r.match_candidates,v=>Array.isArray(v)&&v.every(c=>record(c)&&string(c.key)&&string(c.title)&&strings(c.evidence)&&strings(c.shared_terms))) &&
+    optional(r.quantity_delta,v=>v===null||record(v)&&['before','after'].every(k=>number(v[k]))&&Number.isFinite(v.change)&&string(v.unit)&&string(v.basis)) &&
     optional(r.evidence, strings) && optional(r.baseline_evidence, strings);
   if (!record(data) ||
       !['requirements', 'versions', 'changes'].every(k => Array.isArray(data[k])) ||
@@ -50,12 +65,15 @@ function restore(raw) {
       !record(data.rates) || !Object.values(data.rates).every(number) ||
       !['base', 'allowance', 'revisionRate', 'revisionUsed', 'discount'].every(k => number(data[k])) ||
       !data.requirements.every(validRow) ||
-      !data.versions.every(v => record(v) && typeof v.version === 'string' && typeof v.time === 'string' && number(v.price) && Array.isArray(v.requirements) && v.requirements.every(validRow)) ||
+      !data.versions.every(v => record(v) && typeof v.version === 'string' && typeof v.time === 'string' && number(v.price) && Array.isArray(v.requirements) && v.requirements.every(validRow) && optional(v.knowledge,validKnowledge) && optional(v.changes,rows=>Array.isArray(rows)&&rows.every(validChange))) ||
       !data.changes.every(validChange) ||
       (data.analysis != null && !validAnalysis(data.analysis)) ||
       (data.quote != null && !validQuote(data.quote)) ||
       !optional(data.hourlyRate, number) ||
-      !optional(data.decisions, v => Array.isArray(v) && v.every(d => record(d) && typeof d.version === 'string' && typeof d.text === 'string' && typeof d.reason === 'string'))) throw Error('Invalid saved workspace');
+      !optional(data.identity,v=>record(v)&&v.schema===1&&string(v.workspace_id)&&record(v.keys)&&Object.values(v.keys).every(string)) ||
+      !optional(data.sources,v=>Array.isArray(v)&&v.every(src=>record(src)&&['id','text','role','time'].every(k=>string(src[k])))) ||
+      !optional(data.clarification,validPlanning) ||
+      !optional(data.decisions, v => Array.isArray(v) && v.every(d => record(d) && typeof d.version === 'string' && typeof d.text === 'string' && typeof d.reason === 'string' && optional(d.changes,rows=>Array.isArray(rows)&&rows.every(validChange))))) throw Error('Invalid saved workspace');
   // Never revive a pre-update quotation: its input snapshot was not recorded.
   return {...init(), ...data, quote: data.quoteSource ? data.quote : null};
 }
@@ -594,6 +612,8 @@ function renderIntegrity() {
   filter.value = previous;
   const events = (Array.isArray(s.integrity?.events) ? s.integrity.events : []).filter(e =>
     e?.payload?.refs && ['requirements', 'sources', 'answers'].every(key => Array.isArray(e.payload.refs[key])) &&
+    typeof e.payload.kind==='string' && typeof e.payload.time==='string' && typeof e.payload.seq==='number' &&
+    typeof e.payload.prev==='string' && typeof e.hash==='string' &&
     (!filter.value || e.payload.refs.requirements.includes(filter.value)));
   put('evidenceTimeline', ...events.slice().reverse().map(event => {
     const p = event.payload, d = el('details', undefined, 'temporal-event');
@@ -601,7 +621,7 @@ function renderIntegrity() {
       el('p', 'Requirement IDs: ' + (p.refs.requirements.join(', ') || 'Workspace settings'), 'hint'),
       el('p', 'Source IDs: ' + (p.refs.sources.join(', ') || 'None added') + ' · Answer IDs: ' + (p.refs.answers.join(', ') || 'None added'), 'hint'),
       el('p', 'Previous: ' + p.prev, 'hash'), el('p', 'Hash: ' + event.hash, 'hash'));
-    for(const link of Array.isArray(p.links)?p.links:[]) if(link&&typeof link.type==='string') d.append(el('p',link.from+' — '+link.type+' → '+link.to,'hash lineage-link'));
+    for(const link of Array.isArray(p.links)?p.links:[]) if(link&&['from','to','type'].every(k=>typeof link[k]==='string')) d.append(el('p',link.from+' — '+link.type+' → '+link.to,'hash lineage-link'));
     const data = el('pre', JSON.stringify(p.patch, null, 2)); d.append(data); return d;
   }));
 }
@@ -806,7 +826,7 @@ function download(text, name, type) {
   const a = el('a'); a.href = url; a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-$('export').onclick = () => download(JSON.stringify(s, null, 2), 'briefready-workspace.json', 'application/json');
+$('export').onclick = () => download(storageConflict&&storageSnapshot?storageSnapshot:JSON.stringify(s, null, 2), 'briefready-workspace.json', 'application/json');
 $('reset').onclick = () => {
   if (confirm('Delete all local project data?')) {
     try {localStorage.removeItem(storageKey); location.reload();}

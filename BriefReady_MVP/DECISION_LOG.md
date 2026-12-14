@@ -31,3 +31,7 @@ Snapshot the domain pack with approved versions. Traverse sorted active edges wi
 ## 2026-12-14 — explicit temporal graph edges
 
 Make lineage independently inspectable with typed source-support, answer-inform, review, approval, requirement-state and supersession links inside new event payloads. Preserve hashes of earlier version-1 events without links. Test both ancestor checkpoint extensions and exact first-broken-event reporting, plus approved requirement/version supersession. An optional typed edge does not authenticate the actor or retrospectively verify legacy history.
+
+## 2026-12-14 — restoration and recovery hardening
+
+Validate nested Round 3 sources, identities, planner state, spans, saved rule packs and match candidates before using restored data. Retain the exact unreadable/corrupt localStorage value for recovery export instead of exporting an empty substitute. Malformed temporal fields remain readable as verification failures without breaking the screen. Bound page-number parsing and cumulative structural totals to avoid oversized-integer crashes or unsupported metadata. Verify mobile/keyboard/reduced-motion flows; these checks are not a comprehensive accessibility certification.

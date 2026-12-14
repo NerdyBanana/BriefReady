@@ -26,3 +26,15 @@ def test_grounded_page_quantity_is_structural_and_never_a_price():
 def test_invalid_structural_quantity_is_rejected(quantity):
     row=dict(key='pages',status='Confirmed',detail='5 pages',quantity=quantity)
     assert TestClient(app).post('/api/compare',json={'text':'Add one page.','use_ai':False,'baseline':[row]}).status_code==422
+
+
+def test_adversarial_page_numbers_do_not_crash_or_create_unsupported_totals():
+    client=TestClient(app)
+    for text in ['Build '+ '9'*5000 +' pages.', 'Build 100001 pages.']:
+        response=client.post('/api/analyze',json={'text':text,'use_ai':False})
+        assert response.status_code==200
+        assert all('quantity' not in r for r in response.json()['requirements'])
+    baseline=build_analysis('Build 99999 pages.')['requirements']
+    response=client.post('/api/compare',json={'text':'Add two more pages.','baseline':baseline,'use_ai':False})
+    assert response.status_code==200
+    assert next(r for r in response.json()['changes'] if r['key']=='pages')['quantity_delta'] is None
