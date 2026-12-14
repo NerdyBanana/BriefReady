@@ -120,8 +120,9 @@ if (storageSnapshot && !storageConflict) {
     const check = EvidenceChain.verify(s);
     if (!check.ok) {storageConflict = true; startupWarning = 'Integrity check failed: ' + check.reason + '. Export retained data before clearing; edits are blocked.';}
   } else {
-    save('legacy.imported');
-    startupWarning = 'Legacy workspace migrated. Earlier records are preserved but were not integrity-verified before this import.';
+    const persisted=save('legacy.imported');
+    startupWarning = persisted ? 'Legacy workspace migrated. Earlier records are preserved but were not integrity-verified before this import.' :
+      'Legacy migration is temporary and could not be persisted. Original retained records are unchanged; export before closing. Earlier history was not integrity-verified.';
   }
 }
 window.addEventListener('storage', event => {

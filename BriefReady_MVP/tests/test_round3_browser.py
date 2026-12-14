@@ -173,6 +173,20 @@ def test_legacy_migration_preserves_history_and_labels_unverified_past(page):
     assert page.evaluate('(key) => EvidenceChain.verify(JSON.parse(localStorage.getItem(key))).ok', KEY)
 
 
+def test_failed_legacy_migration_reports_temporary_state_and_preserves_original(page):
+    baseline(page)
+    raw=page.evaluate('''key=>{const s=JSON.parse(localStorage.getItem(key));delete s.integrity;
+      const raw=JSON.stringify(s);localStorage.setItem(key,raw);return raw;}''',KEY)
+    page.add_init_script('''(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){
+      if(key==='briefready-mvp-v1')throw new DOMException('Full','QuotaExceededError');return original.call(this,key,value);};})();''')
+    page.reload()
+    expect(page.locator('#error')).to_contain_text('could not be persisted')
+    assert page.evaluate('(key)=>localStorage.getItem(key)',KEY)==raw
+    nav(page,'history')
+    with page.expect_download() as info:page.locator('#export').click()
+    assert json.loads(info.value.path().read_text())['versions']==json.loads(raw)['versions']
+
+
 def test_failed_persistence_cannot_create_a_baseline_in_memory(page):
     analyse(page, 'Build a website.')
     before = state(page)

@@ -39,3 +39,7 @@ Validate nested Round 3 sources, identities, planner state, spans, saved rule pa
 ## 2026-12-14 — active graph versus archived branch evidence
 
 Visual review found retained child answers could remain connected after their scenario branch became inactive. Keep those records in the brief/temporal history, remove their inactive graph nodes/edges, and retain independent observed-source requirements/questions. In particular, explicit online payments must still raise provider/refund decisions even before catalogue ordering is settled. Added assertions for both sides of this boundary; restart the full regression suite after the correction.
+
+## 2026-12-14 — failed migration must not claim persistence
+
+A negative quota test reproduced a startup warning that claimed migration succeeded even when its save failed. Report the migration as temporary, preserve the exact original retained value and keep export available. The prior complete run passed 210 cases; rerun the expanded full suite after this correction and final reference-evaluation additions.
