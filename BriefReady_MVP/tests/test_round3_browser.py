@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import expect
 from test_browser import server, browser, context, page, analyse, nav, state, baseline, approve, KEY
+from app import build_analysis
 
 pytestmark = [pytest.mark.e2e, pytest.mark.skipif(os.getenv('BRIEFREADY_E2E') != '1', reason='Set BRIEFREADY_E2E=1')]
 
@@ -297,20 +298,32 @@ def test_invalid_priors_conflicts_and_unknown_domain_have_honest_fallback(page):
 
 def test_project_separated_clarification_checklist_evaluation(page):
     cases=json.loads((Path(__file__).parent/'fixtures/round3_clarification_projects.json').read_text())
+    for case in cases:case['analysis']=build_analysis('Build a product catalogue.' if case['root']=='catalogue' else 'Build a booking system.')
+    page.evaluate('() => {'+(Path(__file__).parent/'fixtures/round2_rebuild_reference.js').read_text()+'}')
     results=page.evaluate('''cases => cases.map(c=>{
       const model=Clarifier.models.find(m=>m.root===c.root);
-      const s={requirements:[{key:c.root,title:c.root,status:'Confirmed',excluded:false}],analysis:{questions:[],graph:{nodes:[],edges:[]},knowledge:{}},
+      const s={requirements:structuredClone(c.analysis.requirements),analysis:structuredClone(c.analysis),
         clarification:{mode:'expert',responses:{},reviewed:{},deferred:[],override:''}};
       const asked=[];
       for(let i=0;i<20;i++) {
-        Clarifier.sync(s); const q=Clarifier.plan(s).questions[0]; if(!q)break;
+        Clarifier.sync(s); const q=Clarifier.plan(s).questions.find(q=>Object.hasOwn(model.questions,q.key)); if(!q)break;
         asked.push(q.key); s.clarification.reviewed[q.key]={choice:c.answers[q.key]||'resolved'};
       }
-      return {id:c.id, adaptive:asked, checklist:Object.keys(model.questions), missed:c.critical.filter(k=>!asked.includes(k)),
+      const old={requirements:structuredClone(c.analysis.requirements),analysis:structuredClone(c.analysis)},round2=[];
+      for(let i=0;i<20;i++) {
+        round2Reference(old);const q=old.analysis.questions.find(q=>Object.hasOwn(model.questions,q.key));if(!q)break;
+        round2.push(q.key);const row=old.requirements.find(r=>r.key===q.key);
+        row.status='Confirmed';row.detail=c.answers[q.key]||'Resolved for the fixture';row.origin='Recorded answer, manually reviewed';
+        row.excluded=q.key==='orders'&&['browse','enquiry'].includes(c.answers.orders)||q.key==='payment'&&c.answers.payment==='manual';
+      }
+      return {id:c.id, adaptive:asked,round2,checklist:Object.keys(model.questions),missed:c.critical.filter(k=>!asked.includes(k)),
+        round2_missed:c.critical.filter(k=>!round2.includes(k)),round2_irrelevant:round2.filter(k=>!c.critical.includes(k)),
         irrelevant:asked.filter(k=>!c.critical.includes(k)), coverage:c.critical.filter(k=>asked.includes(k)).length+'/'+c.critical.length};
     })''',cases)
     assert len({r['id'] for r in results})==8
     assert all(not r['missed'] and not r['irrelevant'] for r in results)
+    assert all(not r['round2_missed'] for r in results)
+    assert sum(len(r['adaptive']) for r in results) < sum(len(r['round2']) for r in results)
     assert sum(len(r['adaptive']) for r in results) < sum(len(r['checklist']) for r in results)
     (Path(__file__).resolve().parents[1]/'test-results/clarification-evaluation.json').write_text(json.dumps(results,indent=2))
 

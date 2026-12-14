@@ -10,6 +10,22 @@ The active graph omits inactive branch nodes/edges even when their answer record
 
 ## Reproducible validation and limits
 
-Tests independently calculate a known entropy partition, check conditional changes, invalid priors, conflicts, undecided, overrides, fallback, reload and source/answer preservation. Eight distinct developer-authored synthetic project fixtures in `tests/fixtures/round3_clarification_projects.json` specify applicable domain decisions. The evaluation asks the next planned question, records its fixture answer and repeats until the queue closes. It compares with an exhaustive domain checklist at equal coverage of the fixture's declared critical decisions. The saved output is `test-results/clarification-evaluation.json`.
+Tests independently calculate a known entropy partition and cover conditional changes, invalid priors, conflicts, undecided, overrides, fallback, reload and evidence preservation. Eight developer-authored synthetic projects in `tests/fixtures/round3_clarification_projects.json` declare applicable domain-critical decisions. The evaluation asks each planner's next domain question until its domain queue closes, using the same fixture answers. Business questions outside these two domain models remain in the app and are excluded from both counts.
 
-On those eight fixtures the adaptive planner asks **22 domain questions versus 36** in the exhaustive checklist, covering all **22 declared critical decisions**, with zero omitted or irrelevant domain questions. These are deterministic fixture results, not a user study or accuracy estimate. The exhaustive checklist is a reference domain pool, **not a measured replay of every Round 2 UI interaction**. Shared business questions outside these two domain models are excluded from this count and remain in the app's fallback queue. Fixtures were used during development, are not an independent held-out dataset, and cannot establish real question savings or general NLP reliability. No empirical calibration score is claimed: independent labelled outcomes are still needed to test these assumed probabilities.
+The Round 2 reference is `tests/fixtures/round2_rebuild_reference.js`: the `rebuildReviewedGraph` function copied verbatim from commit `1e122b8`, wrapped only to supply isolated state. It uses the unchanged domain dependency pack. Simulated manual review confirms an answered row and explicitly excludes online ordering for browse/enquiry or online payments for manual payment. This records the status/exclusion choices a reviewer would make; it does not evaluate free-text answer interpretation. The advanced planner uses explicit scenario planning review. Neither simulation approves a commercial agreement.
+
+| Synthetic project | Adaptive | Frozen Round 2 | Exhaustive domain pool |
+| --- | ---: | ---: | ---: |
+| Clothes / browse | 1 | 1 | 6 |
+| Cafe / enquiry | 1 | 1 | 6 |
+| Books / gateway + delivery | 6 | 6 | 6 |
+| Crafts / manual payment + pickup | 4 | 4 | 6 |
+| Salon / enquiry-only booking | 1 | 3 | 3 |
+| Clinic / owner calendar | 3 | 3 | 3 |
+| Studio / team platform | 3 | 3 | 3 |
+| Classes / team calendar | 3 | 3 | 3 |
+| Total | **22** | **24** | **36** |
+
+Both algorithms cover all **22 declared critical decisions**, with zero missed decisions on these fixtures. The adaptive queue has zero irrelevant domain questions; the frozen Round 2 queue has two (availability/cancellation for enquiry-only booking). The generated detail is `test-results/clarification-evaluation.json`. The exhaustive pool is an additional simple reference, not the Round 2 count.
+
+These are deterministic code/fixture measurements, not an independent user study, real-world savings or general accuracy. Fixtures were used during development, are not held out, and share a small curated domain model. Manual answer-to-status/exclusion mapping is controlled by the fixture. No empirical calibration score is claimed: independently labelled outcomes are still needed to assess the expert assumptions. Improvements on these fixtures do not establish broad superiority or measured dispute reduction.

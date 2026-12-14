@@ -43,3 +43,7 @@ Visual review found retained child answers could remain connected after their sc
 ## 2026-12-14 — failed migration must not claim persistence
 
 A negative quota test reproduced a startup warning that claimed migration succeeded even when its save failed. Report the migration as temporary, preserve the exact original retained value and keep export available. The prior complete run passed 210 cases; rerun the expanded full suite after this correction and final reference-evaluation additions.
+
+## 2026-12-14 — frozen Round 2 clarification comparison
+
+Add a test-only verbatim copy of the original rebuild function from commit 1e122b8. On the same eight synthetic projects, simulate explicit manual status/exclusion review and compare full domain-queue completion: advanced 22 questions, Round 2 24, exhaustive pool 36. Both cover all 22 declared critical decisions; Round 2 retains two irrelevant enquiry-booking prompts. Publish the controlled mapping/stopping method and development-data limitations; these counts are not a general accuracy or user-study claim.
