@@ -1,5 +1,7 @@
 # BriefReady - two-minute demonstration
 
+For the implemented local Round 3 features use [ROUND3_DEMO.md](ROUND3_DEMO.md). The published-release walkthrough below is a historical Round 2 flow; local work has not changed public hosting.
+
 Lead with the problem: "A client calls a new feature a small revision. BriefReady helps a freelancer show what was agreed, what changed, and the proposed price, with evidence."
 
 Public guest app: https://briefready-mvp.onrender.com. Public source: https://github.com/NerdyBanana/BriefReady. Free hosting: first load may take about 60 seconds. Open it before a scheduled demonstration. Use only synthetic or anonymised data.
@@ -34,6 +36,6 @@ Use http://127.0.0.1:8011 for these new 0.4.1 checks. Do not claim they are in t
 
 ## Round 3 commitments
 
-Advanced probabilistic clarification; temporal evidence integrity with hash-chain verification; cumulative scope drift and downstream impact. These remain substantial future work, as defined in ROUND3_PLAN.md.
+All three are now implemented locally on `codex/round3-commitments`: expert-assumption clarification, temporal integrity with external-head verification, and cumulative scope drift with source-backed paths. See ROUND3_PLAN.md, ROUND3_DEMO.md and ROUND3_VALIDATION.md for exact behaviour, demonstration and limitations. No public release is claimed for this branch.
 
 Significant AI assistance was used in code, design, testing and documentation. Describe actual human contributions only after the team confirms them. No form has been filled or submitted by this walkthrough.

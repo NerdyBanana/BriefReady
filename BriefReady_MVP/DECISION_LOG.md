@@ -47,3 +47,10 @@ A negative quota test reproduced a startup warning that claimed migration succee
 ## 2026-12-14 — frozen Round 2 clarification comparison
 
 Add a test-only verbatim copy of the original rebuild function from commit 1e122b8. On the same eight synthetic projects, simulate explicit manual status/exclusion review and compare full domain-queue completion: advanced 22 questions, Round 2 24, exhaustive pool 36. Both cover all 22 declared critical decisions; Round 2 retains two irrelevant enquiry-booking prompts. Publish the controlled mapping/stopping method and development-data limitations; these counts are not a general accuracy or user-study claim.
+
+
+## 2026-12-14 — final acceptance evidence
+
+After the final changes: **211 passed, 0 failures, 0 errors, 0 skipped** (128 backend/configuration/scenario and 83 Chromium cases; JUnit elapsed 237.489s). All **154 original cases** remain present and passing; **57 new cases** were added. Code/tests verified at `bb4765e`; the following delivery commit updates documentation only. JUnit: `test-results/round3-final.xml`. The complete named case ledger is [ROUND3_TEST_CASES.csv](ROUND3_TEST_CASES.csv).
+
+The eight synthetic reference projects reproduce 22 adaptive versus 24 frozen-Round-2 questions (36 exhaustive), with all 22 declared critical decisions covered by both implementations. Keep independent calibration, broader domain validation and browser trust limits explicit. Local preview runs on 127.0.0.1:8011; no public deployment, new infrastructure or credential change was performed.

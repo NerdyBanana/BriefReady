@@ -1,3 +1,11 @@
+# Round 3 local verification — 14 December 2026
+
+After the final changes: **211 passed, 0 failures, 0 errors, 0 skipped** (128 backend/configuration/scenario and 83 Chromium cases; JUnit elapsed 237.489s). All **154 original cases** remain present and passing; **57 new cases** were added. Code/tests verified at `bb4765e`; the following delivery commit updates documentation only. JUnit: `test-results/round3-final.xml`. The complete named case ledger is [ROUND3_TEST_CASES.csv](ROUND3_TEST_CASES.csv).
+
+The full suite ran with `BRIEFREADY_E2E=1` before and after implementation. One existing Starlette/HTTPX deprecation warning remains. Read [ROUND3_VALIDATION.md](ROUND3_VALIDATION.md) for methods, negative/adversarial cases, measured reference comparison and limits, and [ROUND3_DEMO.md](ROUND3_DEMO.md) for the expected end-to-end journeys. No new-branch deployment, hosted AI inference, CI/container run, independent accuracy or judge score is claimed. Public deployment and credentials were not changed. The local preview health and new asset return success; health does not verify inference.
+
+---
+
 # Local 0.4.1 candidate verification - not yet published
 
 **154 passed, 0 failures, 0 errors, 0 skipped.** 121 backend/configuration/scenario and 33 Chromium cases. Run: 2026-12-10T05:11:54.787255+05:30; JUnit duration 141.308s. This local branch has not been pushed or deployed. The public 0.4.0 verification below remains separate.

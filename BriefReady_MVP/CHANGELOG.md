@@ -1,5 +1,15 @@
 # Changelog
 
+## Round 3 local build — 14 December 2026 (unreleased, API metadata 0.4.1)
+
+- Stable logical requirement/source/answer identities and Unicode code-point highlighting.
+- Expert-assumption catalogue/booking clarification, conditional information gain, separate answer/planning review, undecided, overrides, deferral and deterministic fallback.
+- Canonical SHA-256 event/state verification, typed source/answer/review/approval/supersession links, external-head checkpointing, read-only exported-file verification and explicit legacy migration.
+- Unique original/latest/pending scope deltas, reversals/re-additions, cumulative page totals, versioned rules and cycle-safe source-backed downstream paths.
+- Nested restoration, exact damaged-data recovery exports, failed-save commercial rollback and oversized-number safeguards.
+- New regression/adversarial/browser cases and explicit method/trust/counting documentation. See ROUND3_VALIDATION.md for the complete final run. No dependency, infrastructure, account, database or public deployment change.
+
+
 ## 0.4.1 - Local evaluation candidate, not yet published
 
 - Fixed explicit negative add/build/offer/support wording and preserved non-add operations for rejected features.

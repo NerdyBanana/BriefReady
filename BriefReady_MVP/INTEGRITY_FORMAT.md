@@ -20,4 +20,6 @@ Copy/download the current head to a location outside this browser, then paste it
 
 An exported JSON file can be verified read-only in History without importing it or changing scope. The file limit is 10 MiB. No account, database, remote timestamp service, signature or client authentication is added. Browser access can delete or rewrite all local data. Hashing does not establish legal admissibility. Redaction/deletion changes hashes: retain the original privately or start a clearly separate workspace; never silently rewrite old events. Clear/sample replacement deliberately starts another workspace and invalidates old checkpoint expectations.
 
+Export before downgrading to a client that cannot append this chain format. Such a client must not edit migrated data: old writes can invalidate the retained state commitment. Unknown future schema versions fail verification rather than being silently rewritten. If migration cannot be persisted because storage is full, the UI labels it temporary and retains the original stored value.
+
 Independent Python hashlib vectors cover ASCII, emoji, combining marks and multi-block inputs. Adversarial tests cover altered/deleted/reordered events, schema errors, malformed events, workspace edits, suffix truncation and full rewrite with/without an external head.

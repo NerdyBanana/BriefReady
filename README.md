@@ -1,6 +1,6 @@
-# BriefReady - Round 2 MVP
+# BriefReady — guest MVP and Round 3 commitments
 
-Local branch `improve/evaluation` contains the unpublished 0.4.1 candidate. Preview at http://127.0.0.1:8011. See [the concrete improvements](BriefReady_MVP/EVALUATION_UPGRADE.md) and [the judge walkthrough](BriefReady_MVP/JUDGE_DEMO.md). The Render app and public `main` remain on the verified 0.4.0 release until this candidate is approved for publication.
+Branch `codex/round3-commitments` implements the three Round 3 commitments on the tested local 0.4.1 candidate. Start `./start.ps1 -Port 8011` and open http://127.0.0.1:8011. Follow [the Round 3 demo and expected results](BriefReady_MVP/ROUND3_DEMO.md), [implementation status](BriefReady_MVP/ROUND3_PLAN.md) and [validation](BriefReady_MVP/ROUND3_VALIDATION.md). This work is local and has not changed public deployment. API version metadata remains 0.4.1 for this unreleased build.
 
 BriefReady helps freelance web developers turn client messages into reviewed briefs, compare later requests with agreed scope, and propose itemised prices for additional work.
 
@@ -60,7 +60,7 @@ See [status](BriefReady_MVP/ROUND2_STATUS.md), [test report](BriefReady_MVP/TEST
 
 See [the complete 24-area feature audit](BriefReady_MVP/FEATURE_AUDIT.md) and [every collected test's expected/actual result](BriefReady_MVP/TEST_CASE_RESULTS.md). The core MVP is working locally, but the entire original proposal is not implemented.
 
-Browser-local prototype: no accounts, cross-device sync, authenticated sign-off, JSON import, payments or tamper-resistant audit. Matching uses canonical keys and curated aliases; no embeddings/NLI or accuracy benchmark. Source substring checks establish traceability, not complete entailment. Domain coverage is limited and classifications require human review. Readiness and priorities are heuristics. Advanced clarification, temporal integrity and cumulative drift remain Round 3 work. Significant AI assistance was used and is disclosed in CONTRIBUTIONS.md.
+Browser-local guest storage has no accounts, cross-device sync, authenticated sign-off, JSON import or payments. Round 3 adds expert-assumption information gain, a replay-bound temporal hash chain with external-head checks, and cumulative scope/impact views. These do not approve work or change pricing. Priors are not independently calibrated; source substring checks establish traceability, not entailment. Canonical/curated matching stays limited, with no embeddings/NLI or general accuracy benchmark. A fully rewritten local chain needs an externally retained head to detect; hashing is not client authentication or legal proof. Structural counts/paths never infer effort or money. Readiness and the separate 0–100 priority remain heuristics. Significant AI assistance is disclosed in CONTRIBUTIONS.md.
 
 ## Interface preferences and reviewed graph updates
 

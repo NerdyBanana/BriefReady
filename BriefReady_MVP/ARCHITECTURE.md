@@ -10,7 +10,9 @@
 
 `static/drift.js` computes unique stable-ID deltas and read-only pending projections, per-version transitions and deterministic cycle-safe dependency paths. Versions retain their domain pack. Explicit page quantities are structural metadata, invalidated by manual detail edits; the Decimal engine remains unchanged. History and ScopeGuard display distinct approved/pending results, source-backed expandable paths and stale/Unclear states. [SCOPE_DRIFT_METHOD.md](SCOPE_DRIFT_METHOD.md) defines net counting and its limits. Historical statements below about absent cumulative drift describe Round 2.
 
-Version 0.4.0, 10 December 2026.
+## Round 2 architecture — historical baseline
+
+Version 0.4.0, 10 December 2026. The Round 3 additions above supersede statements below about unimplemented advanced features.
 
 ```mermaid
 flowchart LR

@@ -1,0 +1,212 @@
+Module,Case,Result,Seconds
+tests.test_app,test_health,PASS,0.009
+tests.test_app,test_page,PASS,0.046
+tests.test_app,test_quotes,PASS,0.004
+tests.test_app,test_scope,PASS,0.006
+tests.test_app,test_prices,PASS,0.007
+tests.test_app,test_fake_evidence,PASS,0.000
+tests.test_audit,test_malformed_provider_parts_fall_back_instead_of_crashing[parts0],PASS,0.001
+tests.test_audit,test_malformed_provider_parts_fall_back_instead_of_crashing[parts1],PASS,0.001
+tests.test_audit,test_malformed_provider_parts_fall_back_instead_of_crashing[parts2],PASS,0.001
+tests.test_audit,test_malformed_provider_parts_fall_back_instead_of_crashing[parts3],PASS,0.001
+tests.test_audit,test_quote_total_stays_within_the_supported_baseline_range,PASS,0.006
+tests.test_audit,test_required_sample_discount_total,PASS,0.005
+tests.test_audit,test_prompt_like_input_cannot_create_approval_or_billing,PASS,0.006
+tests.test_browser,test_page_growth_preserves_the_reviewed_total_across_versions,PASS,8.821
+tests.test_browser,test_comparison_evidence_is_readable_as_soon_as_results_arrive,PASS,3.572
+tests.test_browser,test_custom_match_requires_explicit_link_and_classification_review,PASS,3.616
+tests.test_browser,test_priority_questions_keep_every_remaining_answer_accessible,PASS,2.789
+tests.test_browser,test_complete_sample_copy_approval_and_reload,PASS,5.714
+tests.test_browser,test_graph_drag_zoom_filter_and_keyboard,PASS,2.811
+tests.test_browser,test_answers_editable_brief_and_source_preservation,PASS,3.699
+tests.test_browser,test_stale_quote_and_unselected_charge_are_blocked,PASS,6.150
+tests.test_browser,test_defects_and_included_revision_allowance,PASS,6.625
+tests.test_browser,test_separate_browser_contexts_are_isolated,PASS,1.552
+tests.test_browser,test_same_origin_tabs_prevent_overwrite,PASS,1.887
+tests.test_browser,test_xss_and_small_screen_layout,PASS,1.827
+tests.test_browser,test_api_failure_and_clipboard_fallback,PASS,2.567
+tests.test_browser,test_corrupt_storage_recovers_without_js_error,PASS,1.513
+tests.test_browser,test_storage_denied_still_allows_temporary_work,PASS,2.281
+tests.test_browser,test_export_original_and_versions,PASS,3.974
+tests.test_browser,test_hourly_quote_and_acceptance_criteria,PASS,6.180
+tests.test_browser,test_removal_approval_and_rejected_request_history,PASS,6.753
+tests.test_browser,test_one_extra_revision_fee_for_multiple_items,PASS,5.881
+tests.test_browser,test_missing_decision_displays_recorded_answer_evidence,PASS,5.312
+tests.test_browser,test_conflicting_confirmed_polarities_cannot_be_baselined,PASS,3.300
+tests.test_browser,test_clarification_preserves_acceptance_criteria,PASS,5.412
+tests.test_browser,test_structurally_corrupt_storage_shows_recovery[graph],PASS,2.025
+tests.test_browser,test_structurally_corrupt_storage_shows_recovery[evidence],PASS,2.052
+tests.test_browser,test_structurally_corrupt_storage_shows_recovery[quote],PASS,1.938
+tests.test_browser,test_overview_routes_and_native_history,PASS,2.114
+tests.test_browser,test_theme_persistence_and_motion_pause,PASS,2.329
+tests.test_browser,test_reduced_motion_and_keyboard_dialog,PASS,0.603
+tests.test_browser,test_reviewed_answers_activate_and_prune_dependencies,PASS,4.852
+tests.test_browser,test_mobile_navigation_themes_and_filters,PASS,3.436
+tests.test_browser,test_theme_text_contrast_tokens,PASS,0.575
+tests.test_browser,test_editorial_palettes_and_local_fonts,PASS,1.239
+tests.test_browser,test_graph_focus_clear_keyboard_and_inspector,PASS,3.204
+tests.test_evaluation,test_negative_requests_cannot_become_positive_deliverables[Do not add payment gateway.],PASS,0.014
+tests.test_evaluation,test_negative_requests_cannot_become_positive_deliverables[Don't build customer login.],PASS,0.017
+tests.test_evaluation,test_negative_requests_cannot_become_positive_deliverables[Never offer online payments.],PASS,0.013
+tests.test_evaluation,test_negative_requests_cannot_become_positive_deliverables[Customers must not be able to pay by credit card.],PASS,0.011
+tests.test_evaluation,test_preservation_and_not_only_do_not_exclude_features[There are no problems with login.],PASS,0.001
+tests.test_evaluation,test_preservation_and_not_only_do_not_exclude_features[Do not remove customer login.],PASS,0.001
+tests.test_evaluation,test_preservation_and_not_only_do_not_exclude_features[Not only login but shopping cart is required.],PASS,0.001
+tests.test_evaluation,test_grounded_additional_domain_phrasings[Members should sign into their accounts.-auth],PASS,0.002
+tests.test_evaluation,test_grounded_additional_domain_phrasings[Customers should pay by credit card.-payment],PASS,0.002
+tests.test_evaluation,test_grounded_additional_domain_phrasings[Customers pay by debit card.-payment],PASS,0.002
+tests.test_evaluation,test_grounded_additional_domain_phrasings[Build a twelve-page website.-pages],PASS,0.002
+tests.test_evaluation,test_grounded_additional_domain_phrasings[Create twenty-one pages.-pages],PASS,0.001
+tests.test_evaluation,test_explicit_page_growth_is_expansion_without_automatic_billing[Increase to twelve pages.-12-explicit total],PASS,0.015
+tests.test_evaluation,test_explicit_page_growth_is_expansion_without_automatic_billing[Add three pages.-8-additional pages],PASS,0.016
+tests.test_evaluation,test_explicit_page_growth_is_expansion_without_automatic_billing[We need three more pages.-8-additional pages],PASS,0.016
+tests.test_evaluation,test_explicit_page_growth_is_expansion_without_automatic_billing[Change from five pages to ten pages.-10-explicit total],PASS,0.014
+tests.test_evaluation,test_page_reduction_remains_nonbillable_and_uncertain_counts_are_not_guessed,PASS,0.045
+tests.test_evaluation,test_custom_wording_is_only_a_review_candidate_never_an_automatic_match,PASS,0.023
+tests.test_evaluation,test_fault_phrasing_stays_a_nonbillable_defect_for_an_approved_feature,PASS,0.014
+tests.test_evaluation,test_clarification_questions_give_concrete_decisions_and_preserve_conflicts,PASS,0.002
+tests.test_regressions,test_coordinated_exclusions[No login or shopping cart.-excluded0],PASS,0.002
+tests.test_regressions,test_coordinated_exclusions[Login and shopping cart are not included.-excluded1],PASS,0.001
+tests.test_regressions,test_coordinated_exclusions[We do not need login or cart.-excluded2],PASS,0.002
+tests.test_regressions,test_coordinated_exclusions[A website without login.-excluded3],PASS,0.001
+tests.test_regressions,"test_coordinated_exclusions[No login, but shopping cart is required.-excluded4]",PASS,0.002
+tests.test_regressions,test_newlines_consolidation_and_evidence,PASS,0.002
+tests.test_regressions,test_conflict_is_unresolved_and_high_priority,PASS,0.002
+tests.test_regressions,test_stable_unknown_keys,PASS,0.001
+tests.test_regressions,test_interpretations_do_not_override_exclusions,PASS,0.002
+tests.test_regressions,test_graph_integrity,PASS,0.001
+tests.test_regressions,test_invalid_ai_grounding[bad0],PASS,0.001
+tests.test_regressions,test_invalid_ai_grounding[bad1],PASS,0.001
+tests.test_regressions,test_invalid_ai_grounding[bad2],PASS,0.001
+tests.test_regressions,test_invalid_ai_grounding[bad3],PASS,0.001
+tests.test_regressions,test_ai_cannot_reverse_exclusion,PASS,0.001
+tests.test_regressions,test_provider_error_is_visible_and_sanitized[400-invalid_request],PASS,0.002
+tests.test_regressions,test_provider_error_is_visible_and_sanitized[401-authentication_failed],PASS,0.003
+tests.test_regressions,test_provider_error_is_visible_and_sanitized[403-access_denied],PASS,0.003
+tests.test_regressions,test_provider_error_is_visible_and_sanitized[404-model_unavailable],PASS,0.002
+tests.test_regressions,test_provider_error_is_visible_and_sanitized[429-quota_or_rate_limit],PASS,0.002
+tests.test_regressions,test_provider_error_is_visible_and_sanitized[503-provider_error],PASS,0.004
+tests.test_regressions,test_gemini_success_and_malformed_response,PASS,0.003
+tests.test_regressions,test_rate_limit_does_not_silently_claim_ai,PASS,0.094
+tests.test_regressions,test_compare_evidence_defects_and_modifications,PASS,0.013
+tests.test_regressions,test_mixed_defect_and_new_work_needs_review,PASS,0.012
+tests.test_regressions,test_prices_rounding_discount_and_nonbillable,PASS,0.010
+tests.test_regressions,test_duplicate_charge_rejected[items0],PASS,0.010
+tests.test_regressions,test_duplicate_charge_rejected[items1],PASS,0.013
+tests.test_regressions,test_nonbillable_classes_never_charge[Defect correction],PASS,0.010
+tests.test_regressions,test_nonbillable_classes_never_charge[Included revision],PASS,0.012
+tests.test_regressions,test_nonbillable_classes_never_charge[Potential revision],PASS,0.012
+tests.test_regressions,test_nonbillable_classes_never_charge[Potential scope expansion],PASS,0.010
+tests.test_regressions,test_nonbillable_classes_never_charge[Clarification],PASS,0.011
+tests.test_regressions,test_nonbillable_classes_never_charge[Unclear],PASS,0.013
+tests.test_regressions,test_invalid_price_input[body0],PASS,0.011
+tests.test_regressions,test_invalid_price_input[body1],PASS,0.010
+tests.test_regressions,test_invalid_price_input[body2],PASS,0.009
+tests.test_regressions,test_invalid_price_input[body3],PASS,0.010
+tests.test_regressions,test_invalid_price_input[body4],PASS,0.010
+tests.test_regressions,test_invalid_price_input[body5],PASS,0.010
+tests.test_regressions,test_invalid_price_input[body6],PASS,0.009
+tests.test_regressions,test_invalid_analysis[],PASS,0.008
+tests.test_regressions,test_invalid_analysis[   ],PASS,0.010
+tests.test_regressions,test_invalid_analysis[text2],PASS,0.009
+tests.test_regressions,test_request_limits_and_validation,PASS,0.037
+tests.test_regressions,test_security_headers_files_and_server_isolation,PASS,0.121
+tests.test_regressions,test_deployment_config,PASS,0.006
+tests.test_round2,test_source_spans_are_exact_unicode_substrings,PASS,0.002
+tests.test_round2,test_removal_is_separate_from_addition_and_stays_nonbillable,PASS,0.010
+tests.test_round2,test_unmentioned_feature_does_not_become_an_explicit_exclusion,PASS,0.009
+tests.test_round2,test_hourly_and_fixed_quote_exact_money,PASS,0.011
+tests.test_round2,test_one_extra_revision_event_covers_multiple_features,PASS,0.017
+tests.test_round2,test_hourly_work_cannot_be_unpriced_or_overflow,PASS,0.029
+tests.test_round2,test_local_consent_switch_never_contacts_provider,PASS,0.018
+tests.test_round2,test_design_preserves_requested_colour_and_conflicts_stay_unclear,PASS,0.002
+tests.test_round2,test_ai_schema_rejects_extra_or_wrong_typed_fields,PASS,0.002
+tests.test_round3_api,test_stable_identity_metadata_is_accepted_without_commercial_effects,PASS,0.011
+tests.test_round3_api,test_grounded_page_quantity_is_structural_and_never_a_price,PASS,0.002
+tests.test_round3_api,test_invalid_structural_quantity_is_rejected[-1],PASS,0.012
+tests.test_round3_api,test_invalid_structural_quantity_is_rejected[100001],PASS,0.010
+tests.test_round3_api,test_invalid_structural_quantity_is_rejected[1.25],PASS,0.009
+tests.test_round3_api,test_invalid_structural_quantity_is_rejected[True],PASS,0.012
+tests.test_round3_api,test_adversarial_page_numbers_do_not_crash_or_create_unsupported_totals,PASS,0.031
+tests.test_round3_browser,test_stable_identity_survives_review_removal_readdition_and_reload,PASS,12.601
+tests.test_round3_browser,test_legacy_identity_migration_does_not_merge_different_custom_wording,PASS,0.509
+tests.test_round3_browser,test_code_point_highlight_preserves_emoji_combining_marks_and_html,PASS,1.617
+tests.test_round3_browser,test_sha256_vectors_match_independent_python_hashlib[empty],PASS,0.492
+tests.test_round3_browser,test_sha256_vectors_match_independent_python_hashlib[abc],PASS,0.534
+tests.test_round3_browser,test_sha256_vectors_match_independent_python_hashlib[unicode],PASS,0.772
+tests.test_round3_browser,test_sha256_vectors_match_independent_python_hashlib[multi-block],PASS,0.636
+tests.test_round3_browser,test_canonical_vectors_and_nonfinite_rejection,PASS,0.673
+tests.test_round3_browser,test_temporal_attacks_and_checkpoint_limits[alter],PASS,2.986
+tests.test_round3_browser,test_temporal_attacks_and_checkpoint_limits[delete],PASS,3.137
+tests.test_round3_browser,test_temporal_attacks_and_checkpoint_limits[reorder],PASS,3.061
+tests.test_round3_browser,test_temporal_attacks_and_checkpoint_limits[truncate],PASS,3.798
+tests.test_round3_browser,test_temporal_attacks_and_checkpoint_limits[rewrite],PASS,4.035
+tests.test_round3_browser,test_temporal_attacks_and_checkpoint_limits[workspace],PASS,3.345
+tests.test_round3_browser,test_temporal_attacks_and_checkpoint_limits[schema],PASS,4.112
+tests.test_round3_browser,test_temporal_attacks_and_checkpoint_limits[malformed],PASS,2.944
+tests.test_round3_browser,test_temporal_ui_export_checkpoint_lineage_and_readonly_verification,PASS,5.158
+tests.test_round3_browser,test_integrity_failure_blocks_edits_and_preserves_damaged_export,PASS,3.064
+tests.test_round3_browser,test_legacy_migration_preserves_history_and_labels_unverified_past,PASS,3.008
+tests.test_round3_browser,test_failed_legacy_migration_reports_temporary_state_and_preserves_original,PASS,3.608
+tests.test_round3_browser,test_failed_persistence_cannot_create_a_baseline_in_memory,PASS,2.937
+tests.test_round3_browser,test_information_gain_matches_hand_calculated_partition_and_fallback,PASS,0.453
+tests.test_round3_browser,test_probabilistic_clarification_review_recomputes_branch_without_approval,PASS,3.636
+tests.test_round3_browser,test_undecided_fallback_override_and_answer_history_survive_reload,PASS,3.385
+tests.test_round3_browser,test_invalid_priors_conflicts_and_unknown_domain_have_honest_fallback,PASS,1.954
+tests.test_round3_browser,test_project_separated_clarification_checklist_evaluation,PASS,0.510
+tests.test_round3_browser,test_reopened_parent_archives_child_answers_without_constraining_new_branch,PASS,3.221
+tests.test_round3_browser,test_conditional_planner_preserves_explicit_source_payment_decisions,PASS,1.695
+tests.test_round3_browser,test_cumulative_identity_cases_are_unique_and_conservative[reversal],PASS,0.533
+tests.test_round3_browser,test_cumulative_identity_cases_are_unique_and_conservative[readd],PASS,0.483
+tests.test_round3_browser,test_cumulative_identity_cases_are_unique_and_conservative[rename],PASS,0.452
+tests.test_round3_browser,test_cumulative_identity_cases_are_unique_and_conservative[duplicate],PASS,0.535
+tests.test_round3_browser,test_cumulative_identity_cases_are_unique_and_conservative[conflict],PASS,0.488
+tests.test_round3_browser,test_cumulative_identity_cases_are_unique_and_conservative[uncertain],PASS,0.465
+tests.test_round3_browser,test_cumulative_identity_cases_are_unique_and_conservative[missing],PASS,0.503
+tests.test_round3_browser,test_cumulative_identity_cases_are_unique_and_conservative[different_ids],PASS,0.510
+tests.test_round3_browser,test_pending_conflicts_defects_and_repeated_changes_do_not_mutate_approved_scope,PASS,0.472
+tests.test_round3_browser,test_impact_paths_are_reproducible_cycle_safe_and_stop_at_exclusions,PASS,0.491
+tests.test_round3_browser,test_removed_dependency_uses_the_original_versioned_rule_pack,PASS,0.525
+tests.test_round3_browser,test_approved_net_quantities_and_event_history_reconcile_without_effort_or_money,PASS,0.556
+tests.test_round3_browser,test_scope_drift_ui_approval_reversal_readd_and_pending_isolation,PASS,11.614
+tests.test_round3_browser,test_ancestor_checkpoint_extensions_and_precise_broken_event_are_reported,PASS,1.897
+tests.test_round3_browser,test_rejected_and_stale_requests_stay_outside_approved_drift,PASS,5.492
+tests.test_round3_browser,test_corrupt_round3_data_preserves_raw_recovery_export_without_script_errors[sources],PASS,1.945
+tests.test_round3_browser,test_corrupt_round3_data_preserves_raw_recovery_export_without_script_errors[identity],PASS,2.001
+tests.test_round3_browser,test_corrupt_round3_data_preserves_raw_recovery_export_without_script_errors[clarification],PASS,2.842
+tests.test_round3_browser,test_corrupt_round3_data_preserves_raw_recovery_export_without_script_errors[spans],PASS,1.870
+tests.test_round3_browser,test_corrupt_round3_data_preserves_raw_recovery_export_without_script_errors[knowledge],PASS,2.647
+tests.test_round3_browser,test_corrupt_round3_data_preserves_raw_recovery_export_without_script_errors[lineage],PASS,2.941
+tests.test_round3_browser,test_round3_mobile_keyboard_and_reduced_motion_views,PASS,1.097
+tests.test_upgrade,test_curated_intent_scenario[neutral-problems],PASS,0.002
+tests.test_upgrade,test_curated_intent_scenario[neutral-issues],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[neutral-bugs],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[neutral-changes],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[preserve-feature],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[keep-cart],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[direct-no],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[coordinated-no],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[suffix-no],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[without],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[dont-want],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[remove],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[conditional-maybe],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[conditional-budget],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[conditional-consider],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[conditional-could],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[conditional-undecided],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[vague-style],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[vague-speed],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[vague-premium],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[signin-paraphrase],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[accounts-paraphrase],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[basket-paraphrase],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[card-paraphrase],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[credit-card-paraphrase],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[products-paraphrase],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[slot-paraphrase],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[schedule-paraphrase],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[business-domain],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[booking-domain],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[ecommerce-domain],PASS,0.001
+tests.test_upgrade,test_curated_intent_scenario[custom-app-domain],PASS,0.001

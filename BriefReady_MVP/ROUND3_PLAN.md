@@ -1,6 +1,18 @@
-# Three Round 3 improvements
+# Round 3 commitments — implemented locally
 
-Future commitments from the supplied brief; not fully implemented in Round 2.
+14 December 2026. Branch `codex/round3-commitments`, based on the tested 0.4.1 evaluation candidate. This is an unreleased local build; FastAPI version metadata remains 0.4.1. No public deployment, runtime dependency, account, database or hosting configuration was changed. The handoff's earlier open decisions are resolved by the user's implementation instructions.
+
+| Commitment | Delivered workflow | Contract / evidence |
+| --- | --- | --- |
+| Probabilistic clarification | Catalogue/booking scenarios, labelled expert priors, entropy/information gain, separate answer/planning review, conditional questions, undecided, overrides, deferral and deterministic fallback | [Method](CLARIFICATION_METHOD.md), eight synthetic project fixtures, browser tests |
+| Temporal evidence integrity | Stable IDs, typed state/review/approval/supersession links, canonical SHA-256 chain bound to workspace state, external-head checkpoints, read-only file verification, exact recovery export | [Format/trust model](INTEGRITY_FORMAT.md), hashlib vectors and adversarial tests |
+| Cumulative drift and downstream impact | Original-to-approved and approved-to-pending views, unique IDs, reversals/re-additions, page totals, transition history and source-backed cycle-safe paths | [Counting/path method](SCOPE_DRIFT_METHOD.md), multi-version/browser and ambiguity tests |
+
+An answer, drift count or impact path cannot approve work, select a charge or change an agreed price. Evidence, answers and reviews stay separate. Decimal pricing is unchanged; uncertain identity/classification stays Unclear. Hashing provides no client authentication or legal admissibility. Source highlighting converts Unicode code-point offsets.
+
+Use [ROUND3_DEMO.md](ROUND3_DEMO.md) for the repeatable demonstration, TEST_REPORT.md / ROUND3_VALIDATION.md for dated results, and DECISION_LOG.md for implementation decisions. The original commitments and validation goals below are retained for traceability.
+
+Still weak: independent prior calibration/user outcomes, broader domain/semantic coverage, guest durability and production abuse protection. No accounts, cross-device storage, JSON import, payments or comprehensive accessibility/load certification were added. The synthetic evaluation compares the frozen Round 2 rebuild function with controlled manual answer review; it is not a user study or general accuracy claim. Local tests do not establish deployment/CI/container execution of this branch; public hosting was left untouched.
 
 ## 1. Advanced probabilistic clarification optimisation
 
