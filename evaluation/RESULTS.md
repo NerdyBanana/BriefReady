@@ -1,5 +1,9 @@
 # Clarification evaluation results
 
+## Known limitation
+
+The named-slot enquiry case exposes a bug relative to its reference labels: booking_type=enquiry does not resolve ownership of availability, and the new trace never asks/records the availability answer. The model's availability.when permits only calendar/platform, and Clarifier.sync prunes the untouched decision. Proposed fix (not applied): retain availability until separate reviewed evidence resolves it or establishes irrelevance. **The held-out set must not be used to tune rules, priors or ranking.** Use fresh validation cases before any future change. Full diagnosis: KNOWN_LIMITATION.md. Synthetic labels still need independent human review.
+
 Product frozen at commit 7697b8d before new case authoring; SHA-256 source/case fingerprints are in manifest.json. No product rules, priors, ranking or UI changed for this task. No held-out results were used to tune them.
 
 ## Method and labels
