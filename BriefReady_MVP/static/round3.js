@@ -9,7 +9,7 @@ window.Round3 = (() => {
       ...(state.analysis?.requirements || []), ...state.changes,
       ...state.versions.flatMap(v => v.changes || []), ...state.decisions.flatMap(d => d.changes || [])];
     for (const row of rows) {
-      if (!Object.hasOwn(keys, row.key)) keys[row.key] = row.rid || freshId('requirement');
+      if (!Object.hasOwn(keys, row.key)) Object.defineProperty(keys, row.key, {value: row.rid || freshId('requirement'), writable: true, enumerable: true, configurable: true});
       row.rid = keys[row.key];
     }
     for (const row of rows) for (const answer of row.answer_evidence || []) {

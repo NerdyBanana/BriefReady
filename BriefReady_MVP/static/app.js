@@ -75,22 +75,34 @@ function error(message = '') {
   $('error').hidden = !message;
   $('error').textContent = message;
 }
-function save() {
+function save(kind) {
   try {
-    if (!storageAvailable) {error('Browser storage is unavailable. Export before closing.'); return false;}
-    if (storageConflict || localStorage.getItem(storageKey) !== storageSnapshot) {
+    if (storageConflict || (storageAvailable && localStorage.getItem(storageKey) !== storageSnapshot)) {
       storageConflict = true;
       error('This workspace changed in another tab. Reload this tab before editing to avoid overwriting newer work.');
       return false;
     }
     Round3.identify(s);
+    let previous = storageSnapshot ? JSON.parse(storageSnapshot) : null;
+    if (previous?.identity?.workspace_id !== s.identity.workspace_id && previous?.integrity) previous = null;
+    EvidenceChain.append(s, previous, kind);
+    if (!storageAvailable) {error('Browser storage is unavailable. Export before closing.'); return false;}
     const serialized = JSON.stringify(s);
     localStorage.setItem(storageKey, serialized);
     storageSnapshot = serialized;
     return true;
-  } catch {
-    error('Browser storage unavailable or full. Export your workspace before closing.');
+  } catch (e) {
+    error('Workspace could not be saved. Storage may be full or a value invalid. Export before closing.');
     return false;
+  }
+}
+if (storageSnapshot && !storageConflict) {
+  if (s.integrity) {
+    const check = EvidenceChain.verify(s);
+    if (!check.ok) {storageConflict = true; startupWarning = 'Integrity check failed: ' + check.reason + '. Export retained data before clearing; edits are blocked.';}
+  } else {
+    save('legacy.imported');
+    startupWarning = 'Legacy workspace migrated. Earlier records are preserved but were not integrity-verified before this import.';
   }
 }
 window.addEventListener('storage', event => {
@@ -231,7 +243,7 @@ function rebuildReviewedGraph() {
     priority: Math.min(100, (nodes.get(key)?.conflict ? 98 : pack.impact?.[key] || 65) + Math.min(8, descendants(key) * 2)),
     reason: nodes.get(key)?.conflict ? 'Conflicting reviewed statements' : 'Reviewed decision and domain dependency'})).sort((a,b) => b.priority - a.priority || a.key.localeCompare(b.key));
 }
-function reviewUpdated() {resetReview(); rebuildReviewedGraph(); save(); render();}
+function reviewUpdated() {resetReview(); rebuildReviewedGraph(); save('requirement.reviewed'); render();}
 function evidence(row) {
   const quotes = row.evidence?.length ? row.evidence : row.quote ? [row.quote] : [];
   const answers = row.answer_evidence || [];
@@ -460,6 +472,28 @@ function render() {
     label.append(textInput(rate, v => {s.rates[key] = v; save();}, 'number', key + ' catalogue rate'));
     return label;
   }));
+  renderIntegrity();
+}
+function renderIntegrity() {
+  const result = s.integrity ? EvidenceChain.verify(s) : {ok: false, reason: 'Start a workspace to create its event chain.'};
+  $('integrityStatus').textContent = result.reason;
+  $('chainHead').textContent = result.head || s.integrity?.head || 'No head yet';
+  $('integrityStatus').dataset.valid = String(result.ok);
+  const filter = $('lineageFilter'), previous = filter.value;
+  filter.replaceChildren(new Option('All requirements', ''));
+  for (const [key, rid] of Object.entries(s.identity?.keys || {})) filter.add(new Option(key.replaceAll('_', ' ') + ' · ' + rid.slice(-8), rid));
+  filter.value = previous;
+  const events = (Array.isArray(s.integrity?.events) ? s.integrity.events : []).filter(e =>
+    e?.payload?.refs && ['requirements', 'sources', 'answers'].every(key => Array.isArray(e.payload.refs[key])) &&
+    (!filter.value || e.payload.refs.requirements.includes(filter.value)));
+  put('evidenceTimeline', ...events.slice().reverse().map(event => {
+    const p = event.payload, d = el('details', undefined, 'temporal-event');
+    d.append(el('summary', '#' + p.seq + ' · ' + p.kind + ' · ' + new Date(p.time).toLocaleString()),
+      el('p', 'Requirement IDs: ' + (p.refs.requirements.join(', ') || 'Workspace settings'), 'hint'),
+      el('p', 'Source IDs: ' + (p.refs.sources.join(', ') || 'None added') + ' · Answer IDs: ' + (p.refs.answers.join(', ') || 'None added'), 'hint'),
+      el('p', 'Previous: ' + p.prev, 'hash'), el('p', 'Hash: ' + event.hash, 'hash'));
+    const data = el('pre', JSON.stringify(p.patch, null, 2)); d.append(data); return d;
+  }));
 }
 const fields = {project: 'project', request: 'request', base: 'base', allowance: 'allowance', revisionRate: 'revisionRate', change: 'change', discount: 'discount', hourlyRate: 'hourlyRate', approvalNote: 'approvalNote', rejectionReason: 'rejectionReason'};
 function hydrate() {for (const [id, k] of Object.entries(fields)) value(id, s[k]); $('useAI').checked = s.useAI;}
@@ -530,6 +564,24 @@ async function copy(text) {
 $('copyBrief').onclick = () => copy(briefText());
 $('copyChecklist').onclick = () => copy(s.requirements.filter(r => r.status === 'Confirmed' && !r.excluded).map(r => '☐ ' + r.title + ': ' + r.detail + '\nAcceptance: ' + (r.acceptance || 'To be confirmed')).join('\n\n'));
 $('copyQuestions').onclick = () => copy((s.analysis?.questions || []).filter(q => s.requirements.find(r => r.key === q.key)?.status !== 'Confirmed').map((q, i) => (i + 1) + '. ' + q.question).join('\n'));
+$('lineageFilter').onchange = renderIntegrity;
+$('copyHead').onclick = () => s.integrity ? copy(s.integrity.head) : error('No chain head yet.');
+$('downloadHead').onclick = () => {
+  if (!s.integrity) return error('No chain head yet.');
+  download(s.integrity.head + '\n', 'briefready-checkpoint.txt', 'text/plain');
+};
+$('verifyChain').onclick = () => {
+  const result = EvidenceChain.verify(s, $('expectedHead').value);
+  $('verificationResult').textContent = (result.ok ? 'PASS · ' : 'FAIL · ') + result.reason;
+};
+$('verifyFile').onchange = async () => {
+  try {
+    const file = $('verifyFile').files[0]; if (!file) return;
+    if (file.size > 10 * 1024 * 1024) throw Error('Export exceeds the 10 MiB verification limit');
+    const result = EvidenceChain.verify(JSON.parse(await file.text()), $('expectedHead').value);
+    $('verificationResult').textContent = (result.ok ? 'FILE PASS · ' : 'FILE FAIL · ') + result.reason;
+  } catch (e) {$('verificationResult').textContent = 'FILE FAIL · ' + e.message;}
+};
 $('baseline').onclick = () => {
   if (!editable()) return;
   if (!s.analysis || s.analysisSource !== s.request) return error('Analyse the current original request before saving.');
@@ -543,11 +595,13 @@ $('baseline').onclick = () => {
   }
   if (current()) return error('Baseline already exists. Record new approved requests through ScopeGuard.');
   if (!Number.isFinite(s.base) || s.base < 0 || s.base > 100000000 || !Number.isInteger(s.allowance) || s.allowance < 0 || s.allowance > 100000 || !Number.isFinite(s.revisionRate) || s.revisionRate < 0 || s.revisionRate > 100000000 || !Number.isFinite(s.hourlyRate) || s.hourlyRate < 0 || s.hourlyRate > 100000000) return error('Check commercial terms.');
+  const before = clone(s);
   s.versions.push({version: 'V1.0', time: new Date().toISOString(), price: s.base,
     requirements: clone(s.requirements), request: s.analysisSource,
     approvalNote: s.approvalNote, unresolved: s.requirements.filter(r => r.status !== 'Confirmed').map(r => r.key),
     terms: {allowance: s.allowance, revisionRate: s.revisionRate, hourlyRate: s.hourlyRate}});
-  save(); go('scope');
+  if (!save()) {s = before; render(); return;}
+  go('scope');
 };
 $('compare').onclick = () => busy('compare', async () => {
   if (!current()) throw Error('Save an approved baseline first.');
@@ -591,7 +645,7 @@ $('approveChange').onclick = () => {
   if (s.changes.some(r => billable.has(r.classification) && !r.selected)) return error('Select every approved billable item or classify agreed free work as Included revision or Clarification.');
   if (s.changes.some(r => r.operation === 'remove' && billable.has(r.classification))) return error('Review removals as non-billable changes. Credits require a separate commercial agreement.');
   if (!confirm('Record that the client approved this revised scope and price?')) return;
-  const previous = current(); let requirements = clone(previous.requirements);
+  const before = clone(s), previous = current(); let requirements = clone(previous.requirements);
   for (const row of s.changes) {
     if (['Scope expansion', 'Major modification', 'Included revision', 'Extra revision', 'Clarification'].includes(row.classification)) {
       const existing = requirements.find(x => x.key === row.key && !x.excluded);
@@ -610,23 +664,29 @@ $('approveChange').onclick = () => {
     approvalNote: s.approvalNote,
     terms: clone(previous.terms || {allowance: s.allowance, revisionRate: s.revisionRate})});
   s.requirements = clone(requirements); rebuildReviewedGraph(); s.changes = []; s.change = ''; s.comparedSource = '';
-  value('change', ''); invalidateQuote(); resetReview(); save(); go('history');
+  value('change', ''); invalidateQuote(); resetReview();
+  if (!save()) {s = before; hydrate(); render(); return;}
+  go('history');
 };
 $('rejectChange').onclick = () => {
   if (!editable()) return;
   if (!current() || !s.changes.length || s.comparedSource !== s.change) return error('Analyse the current change request first.');
   if (!s.rejectionReason.trim()) return error('Record a rejection reason first.');
   if (!confirm('Record this change request as rejected? The approved scope and price will stay as agreed.')) return;
+  const before = clone(s);
   s.decisions.push({time: new Date().toISOString(), version: current().version, text: s.comparedSource,
     reason: s.rejectionReason.trim(), changes: clone(s.changes), quote: clone(s.quote)});
   s.changes = []; s.change = ''; s.comparedSource = ''; s.rejectionReason = '';
-  hydrate(); invalidateQuote(); save(); go('history');
+  hydrate(); invalidateQuote();
+  if (!save()) {s = before; hydrate(); render(); return;}
+  go('history');
 };
-$('export').onclick = () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], {type: 'application/json'}));
-  const a = el('a'); a.href = url; a.download = 'briefready-workspace.json'; a.click();
+function download(text, name, type) {
+  const url = URL.createObjectURL(new Blob([text], {type}));
+  const a = el('a'); a.href = url; a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
+}
+$('export').onclick = () => download(JSON.stringify(s, null, 2), 'briefready-workspace.json', 'application/json');
 $('reset').onclick = () => {
   if (confirm('Delete all local project data?')) {
     try {localStorage.removeItem(storageKey); location.reload();}

@@ -19,3 +19,11 @@ footer #helpOpen{display:inline-flex;font-size:12px;min-height:44px}
 #questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#questions .edit-row{border:1px solid var(--border);border-radius:10px;padding:16px;background:var(--highlight)}.question-heading{font-weight:500}#questions input{margin-top:4px}.question-context{margin:6px 0 10px 34px}.question-context p{font-size:12px}@media(max-width:760px){#questions{grid-template-columns:1fr;gap:12px}}
 
 .analysis-method{font-size:12px;color:var(--muted);margin-top:16px}.analysis-method>summary{color:var(--accent)}.analysis-method p{margin:10px 0 0;font-size:12px}
+/* Round 3 evidence and reasoning panels use the existing palette and motion settings. */
+.round3-panel {margin-block: 1.5rem; min-width: 0;}
+.hash, .temporal-event pre {display:block; overflow-wrap:anywhere; white-space:pre-wrap; font-size:.78rem; max-width:100%;}
+.temporal-event {padding:.75rem 0; border-bottom:1px solid var(--border);}
+.temporal-event pre {max-height:18rem; overflow:auto;}
+.source-highlight {line-height:1.7; overflow-wrap:anywhere;}
+mark {background:var(--accent); color:var(--bg); padding:.1em .2em;}
+#integrityStatus[data-valid="false"] {font-weight:600;}

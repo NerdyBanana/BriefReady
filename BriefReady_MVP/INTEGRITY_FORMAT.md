@@ -1,0 +1,21 @@
+# Browser evidence chain v1
+
+Every successful workspace save appends a typed event and writes state plus chain in **one** localStorage value. Unchanged saves append nothing. The journal has a workspace UUID, schema 1, events and head. Event IDs and logical requirement/source/answer IDs are separate. Events link to the prior event hash; approval and rejection remain explicit workflow actions. Event timestamps are browser-recorded UTC ISO strings with millisecond precision, not trusted time.
+
+The event envelope is `{payload, hash}`. Payload fields are schema, workspace_id, seq, event_id, time, kind, refs, patch, prev and state_hash. `refs` separately lists requirement, source, answer and version IDs. Event payloads are inspectable in History, filtered by requirement. Recorded review changes retain earlier patches and exact source messages. An imported old workspace gets one `legacy.imported` event; no historical hash protection or authentication is invented.
+
+## Canonical bytes
+
+Canonical JSON has recursively sorted object keys using JavaScript UTF-16 code-unit ordering, no insignificant whitespace, normal JSON string escaping, and original array order. Its allowed values are null, boolean, string, safe integer, array and object. Unsupported/undefined/non-finite/fractional canonical numbers are rejected. UTF-8 bytes are hashed with SHA-256. The hash field is outside the payload and never hashes itself. The first previous hash is 64 zeroes. Seq starts at 1. Unknown schema versions fail closed.
+
+Workspace numeric values, including monetary decimal inputs, are retained in JSON-string patch values, **not floating canonical numbers**. Each changed top-level property maps to its exact `JSON.stringify` string; null means delete the property. State_hash hashes the canonical sorted map of these JSON strings after replay. For example a rate of 1.25 is the string `"1.25"` in that map. Existing API price totals remain Decimal-generated strings. Canonicalisation never trims/normalises source Unicode, timestamps or quoted content. Lone surrogates use JSON escaping; composed and decomposed Unicode remain distinct. This is a documented versioned format, not a claim of universal JSON canonicalisation compatibility.
+
+## Verification and limits
+
+Verification checks schema, sequence, unique event IDs, previous links, payload digests, replayed state hashes, final workspace state and stored head. It reports the first broken event where possible. A structurally readable but inconsistent saved workspace blocks edits and retains export/recovery access. Commercial transitions roll back in memory when persistence fails. Corrupt structural data retains the existing explicit-clear recovery flow.
+
+Copy/download the current head to a location outside this browser, then paste it during later verification. A retained ancestor checkpoint verifies the anchored prefix and reports later local extensions. A head missing from an otherwise consistent chain indicates truncation, rewriting, a different workspace or a wrong checkpoint. A fully rewritten/rehashed chain and a consistent suffix truncation can pass **without** an external checkpoint. Copying a head from an already altered workspace does not establish an independent anchor. New events after a retained checkpoint are locally consistent, not independently anchored until a newer head is retained.
+
+An exported JSON file can be verified read-only in History without importing it or changing scope. The file limit is 10 MiB. No account, database, remote timestamp service, signature or client authentication is added. Browser access can delete or rewrite all local data. Hashing does not establish legal admissibility. Redaction/deletion changes hashes: retain the original privately or start a clearly separate workspace; never silently rewrite old events. Clear/sample replacement deliberately starts another workspace and invalidates old checkpoint expectations.
+
+Independent Python hashlib vectors cover ASCII, emoji, combining marks and multi-block inputs. Adversarial tests cover altered/deleted/reordered events, schema errors, malformed events, workspace edits, suffix truncation and full rewrite with/without an external head.

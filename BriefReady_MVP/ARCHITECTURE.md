@@ -4,6 +4,8 @@
 
 `static/round3.js` owns browser-only stable identity and exact source utilities. Requirement UUIDs (`rid`) persist across versions, edits and reviewed same-key links. Sources and recorded answers have their own IDs. Existing display IDs and domain keys retain their roles; unmatched custom wording is never automatically merged. Legacy exact-key identity migration does not authenticate earlier records. Source highlighting validates Python code-point spans and converts them safely for JavaScript UTF-16. `/api/compare` accepts optional bounded rid/source_id metadata; pricing is unchanged.
 
+`static/integrity.js` implements version-1 canonical event hashing, state replay and external-head verification. History exposes the head, checkpoint download, read-only export verification and requirement-filtered event lineage. The guest save boundary appends typed source/answer/review/approval/rejection patches without conflating them. Unknown schema or altered state blocks edits. [INTEGRITY_FORMAT.md](INTEGRITY_FORMAT.md) defines exact bytes, migration and trust limits. Historical statements below about missing hashing describe the Round 2 baseline.
+
 Version 0.4.0, 10 December 2026.
 
 ```mermaid

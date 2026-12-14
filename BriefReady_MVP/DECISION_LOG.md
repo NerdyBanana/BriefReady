@@ -9,3 +9,9 @@ Browser-local guest storage, expert-assumption priors with deterministic fallbac
 Source messages have separate immutable IDs and exact text. Answers receive separate IDs. Highlighting converts code-point offsets using Array.from and validates the exact quotation before displaying a mark. Neither identities nor highlights approve work or calculate money.
 
 Baseline before changes: `BRIEFREADY_E2E=1`, 154 passed (139.92s); one existing Starlette/HTTPX deprecation warning.
+
+## 2026-12-14 — temporal evidence and external checkpoint
+
+Use a synchronous browser SHA-256 implementation so an event and workspace persist atomically in one localStorage write. Independent hashlib vectors check it. Canonical event values exclude fractional numbers; workspace decimals are preserved inside exact JSON-string patches. Full retained state is replay-bound to the chain, rather than merely hashing an unrelated event list. The versioned contract is in INTEGRITY_FORMAT.md.
+
+Keep the external checkpoint out of persisted guest state; copy/download it and paste it for a later check. A retained ancestor verifies its prefix, with later extension explicitly labelled. No checkpoint means full rewriting and consistent suffix truncation remain undetectable. Old snapshots migrate as one unverified legacy import. Integrity failures block edits; export and read-only file verification remain available. Failed persistence rolls back baseline/approval/rejection transitions. No client identity, trusted timestamp or legal proof is claimed.
