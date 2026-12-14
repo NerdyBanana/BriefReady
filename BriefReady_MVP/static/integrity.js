@@ -1,7 +1,7 @@
 'use strict';
 window.EvidenceChain = (() => {
   const ZERO = '0'.repeat(64), HEX = /^[a-f0-9]{64}$/;
-  const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const record = v => v !== null && typeof v === 'object' && [Object.prototype,null].includes(Object.getPrototypeOf(v));
   // This deliberately small canonical domain has no floating-point values.
   // Workspace values are JSON strings in a sorted-key patch, preserving exact text.
   function canonical(v) {
@@ -66,13 +66,16 @@ window.EvidenceChain = (() => {
         try {
           if (!record(event) || Object.keys(event).sort().join(',') !== 'hash,payload') throw Error('Invalid event envelope');
           const p = event.payload;
-          if (!record(p) || Object.keys(p).sort().join(',') !== 'event_id,kind,patch,prev,refs,schema,seq,state_hash,time,workspace_id' ||
+          const fields=record(p)?Object.keys(p).filter(k=>k!=='links').sort().join(','):'';
+          if (!record(p) || fields !== 'event_id,kind,patch,prev,refs,schema,seq,state_hash,time,workspace_id' ||
               p.schema !== 1 || p.seq !== index || p.workspace_id !== chain.workspace_id || p.prev !== head ||
               typeof p.event_id !== 'string' || ids.has(p.event_id) || typeof p.kind !== 'string' ||
               typeof p.time !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(p.time) || new Date(p.time).toISOString() !== p.time ||
               !record(p.patch) || !record(p.refs) || !HEX.test(p.state_hash) || !HEX.test(event.hash)) throw Error('Invalid schema, sequence, identity or previous link');
           if (Object.keys(p.refs).sort().join(',') !== 'answers,requirements,sources,versions' ||
               Object.values(p.refs).some(items => !Array.isArray(items) || items.some(x => typeof x !== 'string'))) throw Error('Invalid lineage references');
+          if(p.links!==undefined && (!Array.isArray(p.links)||p.links.some(link=>!record(link)||Object.keys(link).sort().join(',')!=='from,to,type'||
+              typeof link.from!=='string'||typeof link.to!=='string'||!['observes','records_answer','reviews','records_approval','records_rejection','supersedes','supports','informs','state_of','contains'].includes(link.type)))) throw Error('Invalid typed lineage links');
           if (digest(p) !== event.hash) throw Error('Payload hash differs');
           for (const [key, value] of Object.entries(p.patch)) {
             if (key === 'integrity') throw Error('Recursive journal patch');
@@ -104,17 +107,39 @@ window.EvidenceChain = (() => {
     const rows = [...state.requirements, ...state.changes], oldRows = [...(previous?.requirements || []), ...(previous?.changes || [])];
     const changed = rows.filter(r => !oldRows.some(old => old.rid === r.rid && JSON.stringify(old) === JSON.stringify(r)));
     const unique = xs => [...new Set(xs.filter(Boolean))].sort();
-    const refs = {requirements: unique(changed.map(r => r.rid)), sources: unique((state.sources || []).filter(x => !(previous?.sources || []).some(y => y.id === x.id)).map(x => x.id)),
-      answers: unique(changed.flatMap(r => r.answer_evidence || []).filter(x => !oldRows.some(r => (r.answer_evidence || []).some(a => a.id === x.id))).map(x => x.id)),
+    const newSources=unique((state.sources||[]).filter(x=>!(previous?.sources||[]).some(y=>y.id===x.id)).map(x=>x.id));
+    const newAnswers=unique(changed.flatMap(r=>r.answer_evidence||[]).filter(x=>!oldRows.some(r=>(r.answer_evidence||[]).some(a=>a.id===x.id))).map(x=>x.id));
+    const refs = {requirements: unique(changed.map(r => r.rid)), sources: newSources,
+      answers: newAnswers,
       versions: state.versions.length !== (previous?.versions.length || 0) ? [state.versions.at(-1).version] : []};
     if (refs.versions.length) refs.requirements = unique([...refs.requirements, ...state.versions.at(-1).requirements.map(r => r.rid)]);
     if (state.decisions.length > (previous?.decisions.length || 0)) refs.requirements = unique([...refs.requirements, ...(state.decisions.at(-1).changes || []).map(r => r.rid)]);
     if (!kind) kind = !previous ? 'workspace.created' : !previous.integrity ? 'legacy.imported' :
       refs.versions.length ? (state.versions.length === 1 ? 'baseline.recorded' : 'change.approved') :
-      state.decisions.length !== previous.decisions.length ? 'change.rejected' : refs.answers.length ? 'answer.recorded' :
-      refs.sources.length ? 'source.observed' : 'draft.edited';
+      state.decisions.length !== previous.decisions.length ? 'change.rejected' : newAnswers.length ? 'answer.recorded' :
+      newSources.length ? 'source.observed' : 'draft.edited';
+    const linkedRows=refs.versions.length?state.versions.at(-1).requirements:kind==='legacy.imported'?state.requirements:changed;
+    const reviewedAnswers=kind==='clarification.reviewed'?Object.values(state.clarification?.reviewed||{}).map(x=>x.answer_id):[];
+    refs.requirements=unique([...refs.requirements,...rows.filter(r=>(r.answer_evidence||[]).some(a=>reviewedAnswers.includes(a.id))).map(r=>r.rid)]);
+    refs.sources=unique([...refs.sources,...linkedRows.map(r=>r.source_id)]);
+    refs.answers=unique([...refs.answers,...linkedRows.flatMap(r=>r.answer_evidence||[]).map(a=>a.id),...reviewedAnswers]);
+    const eventId=Round3.freshId('event'), links=[], add=(from,type,to)=>{if(from&&to)links.push({from,type,to});};
+    const version=state.versions.at(-1), priorVersion=state.versions.at(-2), versionNode=v=>state.identity.workspace_id+':'+v.version;
+    const owner=refs.versions.length?versionNode(version):eventId;
+    for(const row of linkedRows) {
+      const revision=owner+':'+row.rid;
+      add(owner,'contains',revision);add(revision,'state_of',row.rid);
+      add(row.source_id,'supports',revision);
+      for(const answer of row.answer_evidence||[])add(answer.id,'informs',revision);
+      if(refs.versions.length&&priorVersion?.requirements.some(r=>r.rid===row.rid))add(revision,'supersedes',versionNode(priorVersion)+':'+row.rid);
+      else if(kind==='requirement.reviewed')add(eventId,'reviews',revision);
+    }
+    newSources.forEach(id=>add(eventId,'observes',id));newAnswers.forEach(id=>add(eventId,'records_answer',id));
+    reviewedAnswers.forEach(id=>add(eventId,'reviews',id));
+    if(refs.versions.length){add(eventId,'records_approval',versionNode(version));if(priorVersion)add(versionNode(version),'supersedes',versionNode(priorVersion));}
+    if(kind==='change.rejected')add(eventId,'records_rejection',eventId+':rejection');
     const payload = {schema: 1, workspace_id: state.identity.workspace_id, seq: events.length + 1,
-      event_id: Round3.freshId('event'), time: new Date().toISOString(), kind, refs, patch,
+      event_id: eventId, time: new Date().toISOString(), kind, refs, patch, links,
       prev: events.at(-1)?.hash || ZERO, state_hash: digest(after)};
     const hash = digest(payload);
     state.integrity = {schema: 1, workspace_id: state.identity.workspace_id, events: [...events, {payload, hash}], head: hash};

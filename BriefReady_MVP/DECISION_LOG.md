@@ -27,3 +27,7 @@ Eight distinct synthetic projects cover declared domain-critical decisions. Comp
 Use stable identities for separate original-to-latest-approved and latest-to-pending views. Show net counts separately from per-version transitions. Repeated/conflicting identities stay Unclear and are blocked from commercial approval. Unresolved states do not imply removal. Explicit page quantities support cumulative totals without price inference; edited wording drops stale quantities.
 
 Snapshot the domain pack with approved versions. Traverse sorted active edges with BFS/visited protection, stopping at excluded or unconfirmed intermediate features. Removed roots use former dependencies. Every path displays source/review provenance and rule basis. Counts are structural and wording-based; no effort or price estimate is derived. See SCOPE_DRIFT_METHOD.md for exact counting and limitations.
+
+## 2026-12-14 — explicit temporal graph edges
+
+Make lineage independently inspectable with typed source-support, answer-inform, review, approval, requirement-state and supersession links inside new event payloads. Preserve hashes of earlier version-1 events without links. Test both ancestor checkpoint extensions and exact first-broken-event reporting, plus approved requirement/version supersession. An optional typed edge does not authenticate the actor or retrospectively verify legacy history.

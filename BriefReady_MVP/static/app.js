@@ -601,6 +601,7 @@ function renderIntegrity() {
       el('p', 'Requirement IDs: ' + (p.refs.requirements.join(', ') || 'Workspace settings'), 'hint'),
       el('p', 'Source IDs: ' + (p.refs.sources.join(', ') || 'None added') + ' · Answer IDs: ' + (p.refs.answers.join(', ') || 'None added'), 'hint'),
       el('p', 'Previous: ' + p.prev, 'hash'), el('p', 'Hash: ' + event.hash, 'hash'));
+    for(const link of Array.isArray(p.links)?p.links:[]) if(link&&typeof link.type==='string') d.append(el('p',link.from+' — '+link.type+' → '+link.to,'hash lineage-link'));
     const data = el('pre', JSON.stringify(p.patch, null, 2)); d.append(data); return d;
   }));
 }

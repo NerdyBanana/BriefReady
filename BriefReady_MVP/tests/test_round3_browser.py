@@ -123,6 +123,8 @@ def test_temporal_ui_export_checkpoint_lineage_and_readonly_verification(page):
     data = state(page)
     kinds = [e['payload']['kind'] for e in data['integrity']['events']]
     assert all(k in kinds for k in ('source.observed', 'answer.recorded', 'requirement.reviewed', 'baseline.recorded'))
+    links=[link for e in data['integrity']['events'] for link in e['payload'].get('links',[])]
+    assert {'observes','supports','records_answer','informs','reviews','records_approval','state_of'} <= {link['type'] for link in links}
     page.locator('#copyHead').click()
     head = page.evaluate('navigator.clipboard.readText()')
     page.locator('#expectedHead').fill(head)
@@ -420,7 +422,24 @@ def test_scope_drift_ui_approval_reversal_readd_and_pending_isolation(page):
     page.reload();nav(page,'history')
     expect(page.locator('#approvedDrift .drift-history > summary')).to_contain_text('3')
     assert len(state(page)['versions'])==4
+    links=[link for e in state(page)['integrity']['events'] for link in e['payload'].get('links',[])]
+    assert any(link['type']=='supersedes' and ':V1.1' in link['from'] and ':V1.0' in link['to'] for link in links)
     assert page.evaluate('(key)=>EvidenceChain.verify(JSON.parse(localStorage.getItem(key))).ok',KEY)
+
+
+def test_ancestor_checkpoint_extensions_and_precise_broken_event_are_reported(page):
+    baseline(page)
+    result=page.evaluate('''key=>{
+      const s=JSON.parse(localStorage.getItem(key)), ancestor=s.integrity.events[1].hash;
+      const anchored=EvidenceChain.verify(s,ancestor),broken=structuredClone(s);broken.integrity.events[2].payload.kind='changed';
+      const legacy=structuredClone(s);for(const event of legacy.integrity.events)delete event.payload.links;
+      // Rehashing an export changes its external checkpoint, even for optional link removal.
+      let prev='0'.repeat(64);for(const event of legacy.integrity.events){event.payload.prev=prev;event.hash=EvidenceChain.digest(event.payload);prev=event.hash;}legacy.integrity.head=prev;
+      return {anchored,broken:EvidenceChain.verify(broken),rewritten:EvidenceChain.verify(legacy,s.integrity.head)};
+    }''',KEY)
+    assert result['anchored']['ok'] and result['anchored']['extends_checkpoint']
+    assert result['broken']['first_broken']==3
+    assert not result['rewritten']['ok']
 
 
 def test_rejected_and_stale_requests_stay_outside_approved_drift(page):
