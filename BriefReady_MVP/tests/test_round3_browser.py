@@ -2,6 +2,8 @@
 import json
 import os
 import hashlib
+import math
+from pathlib import Path
 
 import pytest
 from playwright.sync_api import expect
@@ -181,3 +183,132 @@ def test_failed_persistence_cannot_create_a_baseline_in_memory(page):
     nav(page, 'history')
     expect(page.locator('#versions')).to_contain_text('No approved versions')
     expect(page.locator('#integrityStatus')).to_contain_text('Local chain consistent')
+
+
+def test_information_gain_matches_hand_calculated_partition_and_fallback(page):
+    result = page.evaluate('''() => {
+      const model=Clarifier.models[0];
+      const q=Clarifier.information(model.states,'orders');
+      const unknown=Clarifier.information(model.states,'not_in_model');
+      return {q,unknown,zero:Clarifier.entropy([1,0])};
+    }''')
+    expected = -sum(p*math.log2(p) for p in [.45,.2,.35])
+    assert result['q']['bits'] == pytest.approx(expected)
+    assert sum(p['p'] for p in result['q']['probabilities']) == pytest.approx(1)
+    assert result['q']['before'] - result['q']['expected'] == pytest.approx(expected)
+    assert result['unknown'] is None and result['zero'] == 0
+
+
+def scenario(page, key, choice, review=True):
+    row = page.locator(f'#questions [data-key={key}]')
+    if not row.is_visible():
+        page.locator('#moreQuestions > summary').click()
+    row.get_by_label('Scenario answer for '+key, exact=True).select_option(choice)
+    row.get_by_role('button', name='Record scenario answer', exact=True).click()
+    if review:
+        decision=page.locator('#scenarioDecisions .scenario-decision').filter(has=page.locator('strong',has_text=key.replace('_',' ')))
+        decision.get_by_role('button',name='Review scenario decision',exact=True).click()
+
+
+def test_probabilistic_clarification_review_recomputes_branch_without_approval(page):
+    analyse(page, 'Build a product catalogue.')
+    original = state(page)['analysisSource']
+    nav(page, 'clarify')
+    expect(page.locator('#questions > .edit-row').first).to_have_attribute('data-key','orders')
+    expect(page.locator('#questions').first).to_contain_text('assumed information gain')
+    scenario(page,'orders','checkout',review=False)
+    assert not any(r['key']=='payment' for r in state(page)['requirements'])
+    assert not state(page)['versions'] and state(page)['quote'] is None
+    page.locator('#scenarioDecisions').get_by_role('button',name='Review scenario decision',exact=True).click()
+    data=state(page)
+    assert any(r['key']=='payment' and r['status']=='Missing' for r in data['requirements'])
+    assert next(r for r in data['requirements'] if r['key']=='orders')['status']=='Unclear'
+    assert data['analysisSource']==original and not data['versions'] and data['base']==30000
+    scenario(page,'payment','manual')
+    assert not any(r['key'] in ('payment_provider','refunds') for r in state(page)['requirements'])
+    page.reload()
+    assert state(page)['clarification']['reviewed']['payment']['choice']=='manual'
+    assert not state(page)['versions']
+    assert page.evaluate('(key)=>EvidenceChain.verify(JSON.parse(localStorage.getItem(key))).ok',KEY)
+
+
+def test_undecided_fallback_override_and_answer_history_survive_reload(page):
+    analyse(page,'Build a product catalogue.')
+    nav(page,'clarify')
+    scenario(page,'orders','undecided')
+    expect(page.locator('#questions [data-key=orders]')).to_be_visible()
+    assert not any(r['key']=='payment' for r in state(page)['requirements'])
+    page.locator('#clarificationMode').select_option('deterministic')
+    expect(page.locator('#questions')).not_to_contain_text('bits · assumed information gain')
+    row=page.locator('#questions [data-key=orders]')
+    row.get_by_role('button',name='Defer question',exact=True).click()
+    assert 'orders' in state(page)['clarification']['deferred']
+    row=page.locator('#questions [data-key=orders]')
+    if not row.is_visible(): page.locator('#moreQuestions > summary').click()
+    row.get_by_role('button',name='Ask this next',exact=True).click()
+    expect(page.locator('#questions > .edit-row').first).to_have_attribute('data-key','orders')
+    scenario(page,'orders','browse')
+    data=state(page)
+    answers=next(r for r in data['requirements'] if r['key']=='orders')['answer_evidence']
+    assert [a['text'] for a in answers]==['Other / undecided','Browse only']
+    assert len({a['id'] for a in answers})==2
+    assert not any(r['key'] in ('payment','cart','fulfilment') for r in data['requirements'])
+    page.reload()
+    assert state(page)['clarification']['mode']=='deterministic'
+    assert state(page)['clarification']['reviewed']['orders']['choice']=='browse'
+
+
+def test_invalid_priors_conflicts_and_unknown_domain_have_honest_fallback(page):
+    analyse(page,'Build a product catalogue. No login. Add login.')
+    result=page.evaluate('''key=>{
+      const s=JSON.parse(localStorage.getItem(key));
+      const models=structuredClone(Clarifier.models); models[0].states[0].p=NaN;
+      const plan=Clarifier.plan(s,models);
+      return {q:plan.questions.map(q=>({key:q.key,info:q.information,ranking:q.ranking})),models:plan.models};
+    }''',KEY)
+    assert result['q'][0]['key']=='auth'
+    assert all(q['info'] is None for q in result['q'])
+    assert 'fallback' in result['models'][0]['reason']
+    # Conditional/modal unknown mappings are never resolved by priors.
+    assert all(r['status']=='Unclear' for r in state(page)['requirements'] if r['key']=='auth')
+    page.once('dialog',lambda dialog:dialog.accept())
+    analyse(page,'Maybe build an interstellar music engine.')
+    nav(page,'clarify')
+    expect(page.locator('#priorModels')).to_contain_text('No probability model')
+    assert not state(page)['versions']
+
+
+def test_project_separated_clarification_checklist_evaluation(page):
+    cases=json.loads((Path(__file__).parent/'fixtures/round3_clarification_projects.json').read_text())
+    results=page.evaluate('''cases => cases.map(c=>{
+      const model=Clarifier.models.find(m=>m.root===c.root);
+      const s={requirements:[{key:c.root,title:c.root,status:'Confirmed',excluded:false}],analysis:{questions:[],graph:{nodes:[],edges:[]},knowledge:{}},
+        clarification:{mode:'expert',responses:{},reviewed:{},deferred:[],override:''}};
+      const asked=[];
+      for(let i=0;i<20;i++) {
+        Clarifier.sync(s); const q=Clarifier.plan(s).questions[0]; if(!q)break;
+        asked.push(q.key); s.clarification.reviewed[q.key]={choice:c.answers[q.key]||'resolved'};
+      }
+      return {id:c.id, adaptive:asked, checklist:Object.keys(model.questions), missed:c.critical.filter(k=>!asked.includes(k)),
+        irrelevant:asked.filter(k=>!c.critical.includes(k)), coverage:c.critical.filter(k=>asked.includes(k)).length+'/'+c.critical.length};
+    })''',cases)
+    assert len({r['id'] for r in results})==8
+    assert all(not r['missed'] and not r['irrelevant'] for r in results)
+    assert sum(len(r['adaptive']) for r in results) < sum(len(r['checklist']) for r in results)
+    (Path(__file__).resolve().parents[1]/'test-results/clarification-evaluation.json').write_text(json.dumps(results,indent=2))
+
+
+def test_reopened_parent_archives_child_answers_without_constraining_new_branch(page):
+    analyse(page,'Build a product catalogue.')
+    nav(page,'clarify')
+    scenario(page,'orders','checkout')
+    scenario(page,'payment','manual')
+    parent=page.locator('#scenarioDecisions .scenario-decision').filter(has=page.locator('strong',has_text='orders:'))
+    parent.get_by_role('button',name='Reopen planning decision',exact=True).click()
+    scenario(page,'orders','browse')
+    data=state(page)
+    assert any(r['key']=='payment' and r['answer_evidence'] for r in data['requirements'])
+    assert not page.locator('#questions [data-key=payment]').count()
+    result=page.evaluate('(key)=>Clarifier.plan(JSON.parse(localStorage.getItem(key))).models[0]',KEY)
+    assert result['valid'] and result['states'][0]['id']=='browse' and len(result['states'])==1
+    assert not data['versions']

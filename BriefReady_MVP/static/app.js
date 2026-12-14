@@ -82,6 +82,7 @@ function save(kind) {
       error('This workspace changed in another tab. Reload this tab before editing to avoid overwriting newer work.');
       return false;
     }
+    Clarifier.sync(s);
     Round3.identify(s);
     let previous = storageSnapshot ? JSON.parse(storageSnapshot) : null;
     if (previous?.identity?.workspace_id !== s.identity.workspace_id && previous?.integrity) previous = null;
@@ -201,7 +202,7 @@ document.querySelectorAll('[data-tab],[data-go]').forEach(link => {link.onclick 
 window.addEventListener('popstate', () => go(location.hash.slice(1), false));
 window.addEventListener('hashchange', () => go(location.hash.slice(1), false));
 
-// Immediate domain branching only; advanced optimisation stays reserved for Round 3.
+// Reviewed domain graph; conditional prompts are reconciled by Clarifier at save.
 function rebuildReviewedGraph() {
   const pack = s.analysis?.knowledge;
   if (!pack || !pack.dependencies || !pack.labels) return;
@@ -348,18 +349,36 @@ function render() {
   }));
   if (!graph?.edges?.length) $('dependencyList').append(el('p', 'No dependency connections to display yet.', 'hint'));
   renderInterpretations();
-  const questionCards = (s.analysis?.questions || []).map(q => {
+  const plan = Clarifier.plan(s);
+  renderClarification(plan);
+  const questionCards = plan.questions.map((q, index) => {
     const d = el('div', undefined, 'edit-row');
     d.dataset.key = q.key;
     const row = rows.find(r => r.key === q.key), resolved = row?.status === 'Confirmed';
     const heading = el('div', undefined, 'question-heading');
     const shortQuestion = {budget: 'What’s the budget?', deadline: 'When should it launch?', content: 'Who supplies the content?', acceptance: 'What counts as done?', hosting: 'Who owns hosting?', product_data: 'Who supplies product data?', contact_destination: 'Where do enquiries go?', orders: 'Browse only, or buy online?', payment_provider: 'Which payment provider?', fulfilment: 'Delivery, pickup, or both?', design: 'What should it look like?'};
-    heading.append(el('span', resolved ? '✓' : String((s.analysis.questions || []).indexOf(q) + 1).padStart(2, '0'), 'question-number'), el('strong', shortQuestion[q.key] || q.question));
+    heading.append(el('span', resolved ? '✓' : String(index + 1).padStart(2, '0'), 'question-number'), el('strong', shortQuestion[q.key] || q.question));
     const context = el('details', undefined, 'question-context');
-    context.append(el('summary', resolved ? 'Reviewed' : q.priority >= 80 ? 'High priority' : 'Review next'), el('p', q.question), el('p', 'Priority ' + q.priority + '/100 · ' + (q.reason || 'heuristic'), 'hint'));
+    context.append(el('summary', q.information ? q.information.bits.toFixed(3) + ' bits · assumed information gain' : resolved ? 'Reviewed' : q.priority >= 80 ? 'High priority' : 'Review next'),
+      el('p', q.question), el('p', q.ranking + '. Priority ' + q.priority + '/100 is a separate heuristic.', 'hint'));
+    if (q.information) context.append(el('p', 'Entropy ' + q.information.before.toFixed(3) + ' − expected remaining ' + q.information.expected.toFixed(3) +
+      ' = ' + q.information.bits.toFixed(3) + ' bits. Assumed answer distribution: ' + q.information.probabilities.map(x=>x.answer+' '+(x.p*100).toFixed(1)+'%').join(', ') + '. Other / undecided has no modelled probability.'));
     const answer = textInput(s.answers[q.key], v => {s.answers[q.key] = v; resetReview(); save();}, 'text', 'Answer: ' + q.question);
     answer.placeholder = {design: 'Reference, colours, layout and approval check', deadline: 'Launch date and review dates', budget: 'Agreed total and payment milestones'}[q.key] || 'Record the client’s answer; review before confirming';
     d.append(heading, context, answer);
+    if (q.spec && Object.keys(q.spec.options).length) {
+      const choices=el('select'); choices.setAttribute('aria-label','Scenario answer for ' + q.key);
+      choices.add(new Option('Choose a scenario answer',''));
+      for(const [key,label] of Object.entries(q.spec.options)) choices.add(new Option(label,key));
+      choices.add(new Option('Other / undecided','undecided'));
+      const record=el('button','Record scenario answer','ghost'); record.onclick=()=>recordScenario(q, choices.value);
+      d.append(choices,record);
+    }
+    const actions=el('div',undefined,'actions question-actions'), pin=el('button',q.pinned?'Clear ask-next override':'Ask this next','text-button'),
+      defer=el('button',q.deferred?'Return to queue':'Defer question','text-button');
+    pin.onclick=()=>{if(editable()){planningState().override=q.pinned?'':q.key;save('clarification.override');render();}};
+    defer.onclick=()=>{if(editable()){const config=planningState();config.deferred=q.deferred?config.deferred.filter(k=>k!==q.key):[...config.deferred,q.key];save('clarification.deferred');render();}};
+    actions.append(pin,defer); d.append(actions);
     return d;
   });
   put('questions', ...questionCards.slice(0, 5));
@@ -474,6 +493,44 @@ function render() {
   }));
   renderIntegrity();
 }
+function planningState() {return s.clarification ||= {mode:'expert',responses:{},reviewed:{},deferred:[],override:''};}
+function recordScenario(q, choice) {
+  if (!editable() || !choice || (!Object.hasOwn(q.spec.options, choice) && choice!=='undecided')) return;
+  const row=s.requirements.find(r=>r.key===q.key); if(!row) return;
+  const text=choice==='undecided'?'Other / undecided':q.spec.options[choice];
+  const answer={id:Round3.freshId('answer'),rid:row.rid,text,time:new Date().toISOString()};
+  (row.answer_evidence ||= []).push(answer); row.detail=text; row.status='Unclear'; row.origin='Recorded answer · needs review';
+  s.answers[q.key]=text; s.clarification.responses[q.key]={choice,answer_id:answer.id,text}; delete s.clarification.reviewed[q.key];
+  resetReview(); save('answer.recorded'); render();
+}
+function renderClarification(plan) {
+  $('clarificationMode').value=s.clarification?.mode||'expert';
+  put('priorModels',...plan.models.map(model=>{
+    const d=el('details',undefined,'prior-model'); d.append(el('summary',model.label+' · expert assumptions'),el('p',model.reason,'hint'));
+    for(const scenario of model.states) {
+      const row=el('div',undefined,'scenario-row'),bar=el('progress');bar.max=1;bar.value=scenario.p;bar.setAttribute('aria-label',scenario.label+' assumed conditional probability');
+      row.append(el('span',scenario.label),bar,el('span',(scenario.p*100).toFixed(1)+'%'));d.append(row);
+    }
+    return d;
+  }));
+  if(!plan.models.length) $('priorModels').append(el('p','No probability model for these decisions. The deterministic checklist remains available.','hint'));
+  put('scenarioDecisions',...Object.entries(s.clarification?.responses||{}).map(([key,response])=>{
+    const d=el('div',undefined,'scenario-decision'),reviewed=s.clarification.reviewed[key];
+    d.append(el('strong',key.replaceAll('_',' ')+': '+response.text),el('p',reviewed?'Reviewed for question planning. Scope approval is still separate.':'Recorded answer; not reviewed for planning.','hint'));
+    const review=el('button',reviewed?'Reopen planning decision':'Review scenario decision','ghost');
+    review.onclick=()=>{
+      if(!editable()) return;
+      if(reviewed) delete s.clarification.reviewed[key];
+      else {
+        const row=s.requirements.find(r=>r.key===key);
+        if(!row?.answer_evidence?.some(a=>a.id===response.answer_id) || row.answer_evidence.at(-1).id!==response.answer_id) return error('Record the current scenario answer again before reviewing it.');
+        s.clarification.reviewed[key]={choice:response.choice,answer_id:response.answer_id,time:new Date().toISOString()};
+      }
+      rebuildReviewedGraph();resetReview();save('clarification.reviewed');render();
+    };
+    d.append(review);return d;
+  }));
+}
 function renderIntegrity() {
   const result = s.integrity ? EvidenceChain.verify(s) : {ok: false, reason: 'Start a workspace to create its event chain.'};
   $('integrityStatus').textContent = result.reason;
@@ -508,6 +565,10 @@ for (const [id, k] of Object.entries(fields)) {
   };
 }
 $('requirementFilter').onchange = () => render();
+$('clarificationMode').onchange = () => {
+  if(!editable()||!s.analysis) return;
+  planningState().mode=$('clarificationMode').value;save('clarification.method');render();
+};
 $('useAI').onchange = () => {if (editable()) {s.useAI = $('useAI').checked; save();}};
 $('demo').onclick = () => {
   if (!editable()) return;
@@ -524,6 +585,7 @@ $('analyze').onclick = () => busy('analyze', async () => {
   const source = s.request, result = await api('analyze', {text: source, use_ai: s.useAI});
   if (s.request !== source) throw Error('Request changed while analysing. Analyse the current text again.');
   s.analysis = result; s.analysisSource = source; s.requirements = clone(result.requirements);
+  s.clarification={mode:'expert',responses:{},reviewed:{},deferred:[],override:''};
   const sourceId = Round3.source(s, source, 'original request');
   for (const row of s.requirements) if (row.quote) row.source_id = sourceId;
   s.answers = {}; s.interpretation = null; resetReview(); save(); render();
@@ -537,6 +599,7 @@ $('apply').onclick = () => {
       row.detail = answer.trim(); row.origin = 'Recorded answer · needs review'; row.status = 'Unclear';
       (row.answer_evidence ||= []).push({id: Round3.freshId('answer'), rid: row.rid,
         text: answer.trim(), time: new Date().toISOString()});
+      if(s.clarification) delete s.clarification.reviewed[k];
     }
   }
   resetReview(); save(); go('brief');

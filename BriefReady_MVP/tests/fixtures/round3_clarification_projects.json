@@ -1,0 +1,10 @@
+[
+  {"id":"clothes-browse","root":"catalogue","answers":{"orders":"browse"},"critical":["orders"]},
+  {"id":"cafe-enquiry","root":"catalogue","answers":{"orders":"enquiry"},"critical":["orders"]},
+  {"id":"books-gateway-delivery","root":"catalogue","answers":{"orders":"checkout","payment":"gateway","fulfilment":"delivery"},"critical":["orders","payment","fulfilment","cart","payment_provider","refunds"]},
+  {"id":"crafts-manual-pickup","root":"catalogue","answers":{"orders":"checkout","payment":"manual","fulfilment":"pickup"},"critical":["orders","payment","fulfilment","cart"]},
+  {"id":"salon-enquiry","root":"booking","answers":{"booking_type":"enquiry"},"critical":["booking_type"]},
+  {"id":"clinic-calendar-owner","root":"booking","answers":{"booking_type":"calendar","availability":"owner"},"critical":["booking_type","availability","cancellation"]},
+  {"id":"studio-platform-team","root":"booking","answers":{"booking_type":"platform","availability":"team"},"critical":["booking_type","availability","cancellation"]},
+  {"id":"classes-calendar-team","root":"booking","answers":{"booking_type":"calendar","availability":"team"},"critical":["booking_type","availability","cancellation"]}
+]

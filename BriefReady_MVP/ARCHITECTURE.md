@@ -6,6 +6,8 @@
 
 `static/integrity.js` implements version-1 canonical event hashing, state replay and external-head verification. History exposes the head, checkpoint download, read-only export verification and requirement-filtered event lineage. The guest save boundary appends typed source/answer/review/approval/rejection patches without conflating them. Unknown schema or altered state blocks edits. [INTEGRITY_FORMAT.md](INTEGRITY_FORMAT.md) defines exact bytes, migration and trust limits. Historical statements below about missing hashing describe the Round 2 baseline.
 
+`static/clarification.js` adds versioned expert-assumption catalogue/booking models, deterministic answer partitions, conditional entropy/information gain, reviewed scenario branches and labelled heuristic fallback. `app.js` records separate answer and planning-review events. Conditional graph reconciliation occurs at the save boundary so the replayed state matches the visible queue. Source/answer records survive branch changes. [CLARIFICATION_METHOD.md](CLARIFICATION_METHOD.md) documents assumptions, the eight-project synthetic comparison and its limits. Historical statements below about absent probabilistic planning describe Round 2.
+
 Version 0.4.0, 10 December 2026.
 
 ```mermaid
