@@ -719,6 +719,56 @@ $('verifyFile').onchange = async () => {
     $('verificationResult').textContent = (result.ok ? 'FILE PASS · ' : 'FILE FAIL · ') + result.reason;
   } catch (e) {$('verificationResult').textContent = 'FILE FAIL · ' + e.message;}
 };
+let importText='', importCandidate=null, importBase=null, importSequence=0;
+function previewImport(message) {
+  const result=message?{verification:{ok:false,reason:message},loadable:false}:WorkspaceImport.inspect(importText,$('expectedHead').value,restore);
+  importCandidate=result;
+  const data=result.data;
+  put('importSummary',...[
+    ['Project',typeof data?.project==='string'?data.project:'Unavailable'],
+    ['Approved versions',Array.isArray(data?.versions)?String(data.versions.length):'Unavailable'],
+    ['Events',Array.isArray(data?.integrity?.events)?String(data.integrity.events.length):'0 / unavailable'],
+    ['Head',typeof data?.integrity?.head==='string'?data.integrity.head:'No retained head'],
+    ...(result.legacy?[['Prepared migration head',result.candidate.integrity.head]]:[])
+  ].flatMap(([label,text])=>[el('dt',label),el('dd',text,'hash')]));
+  $('importResult').textContent=(result.legacy?'UNVERIFIED LEGACY · ':result.loadable?'VALID · ':'REFUSED · ')+result.verification.reason;
+  $('legacyImportChoice').hidden=!result.legacy;
+  $('replaceImport').disabled=!result.loadable||!!result.legacy&&!$('allowLegacyImport').checked;
+  $('importPreview').hidden=false;
+}
+$('importFile').onchange=async()=>{
+  const sequence=++importSequence,file=$('importFile').files[0];
+  importText='';importCandidate=null;importBase=storageSnapshot;$('replaceImport').disabled=true;$('allowLegacyImport').checked=false;
+  if(!file){$('importPreview').hidden=true;return;}
+  try {
+    if(file.size>WorkspaceImport.LIMIT)throw Error('File exceeds 10 MiB limit');
+    const bytes=await file.arrayBuffer();if(sequence!==importSequence)return;
+    importText=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    $('importInspection').textContent=importText.slice(0,4000)+(importText.length>4000?'\n[Inspection truncated; file remains unchanged]':'');
+    previewImport();
+  }catch(e){if(sequence===importSequence){$('importInspection').textContent='';previewImport('Invalid payload: '+e.message);}}
+};
+$('expectedHead').oninput=()=>{if(importText){$('allowLegacyImport').checked=false;previewImport();}};
+$('allowLegacyImport').onchange=()=>{$('replaceImport').disabled=!importCandidate?.loadable||!!importCandidate.legacy&&!$('allowLegacyImport').checked;};
+$('backupBeforeImport').onclick=()=>$('export').click();
+$('cancelImport').onclick=()=>{importSequence++;importText='';importCandidate=null;$('importFile').value='';$('importInspection').textContent='';$('importPreview').hidden=true;};
+$('replaceImport').onclick=()=>{
+  if(!editable()||!importCandidate?.loadable||!storageAvailable)return error('Import refused: reload if stale, and enable browser storage before replacement.');
+  if(importCandidate.legacy&&!$('allowLegacyImport').checked)return error('Legacy migration requires explicit opt-in.');
+  try {
+    if(storageSnapshot!==importBase||localStorage.getItem(storageKey)!==importBase)throw Error('Workspace changed since preview. Select the file again before replacement.');
+    const candidate=importCandidate.candidate;
+    WorkspaceImport.validate(candidate,restore);
+    const verified=EvidenceChain.verify(candidate,$('expectedHead').value);if(!verified.ok)throw Error(verified.reason);
+    if(!confirm('Replace the current workspace with '+(candidate.project||'this saved project')+'? Saved approvals and totals are restored, not newly approved. Download your current workspace first if needed.'))return;
+    if(localStorage.getItem(storageKey)!==importBase||storageSnapshot!==importBase)throw Error('Workspace changed during confirmation. Reload before importing.');
+    const serialized=JSON.stringify(candidate);
+    // One atomic write; never call save(), price(), approval handlers or re-hash a verified import.
+    localStorage.setItem(storageKey,serialized);
+    s=candidate;storageSnapshot=serialized;resetReview();hydrate();$('cancelImport').click();go('history');
+    error('Workspace imported. Saved totals and approvals restored exactly; no new charge or approval recorded.');
+  }catch(e){error('Import refused: '+e.message);}
+};
 $('baseline').onclick = () => {
   if (!editable()) return;
   if (!s.analysis || s.analysisSource !== s.request) return error('Analyse the current original request before saving.');

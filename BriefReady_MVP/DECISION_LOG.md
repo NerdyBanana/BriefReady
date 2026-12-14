@@ -54,3 +54,12 @@ Add a test-only verbatim copy of the original rebuild function from commit 1e122
 After the final changes: **211 passed, 0 failures, 0 errors, 0 skipped** (128 backend/configuration/scenario and 83 Chromium cases; JUnit elapsed 237.489s). All **154 original cases** remain present and passing; **57 new cases** were added. Code/tests verified at `bb4765e`; the following delivery commit updates documentation only. JUnit: `test-results/round3-final.xml`. The complete named case ledger is [ROUND3_TEST_CASES.csv](ROUND3_TEST_CASES.csv).
 
 The eight synthetic reference projects reproduce 22 adaptive versus 24 frozen-Round-2 questions (36 exhaustive), with all 22 declared critical decisions covered by both implementations. Keep independent calibration, broader domain validation and browser trust limits explicit. Local preview runs on 127.0.0.1:8011; no public deployment, new infrastructure or credential change was performed.
+
+## Task 3 — verified JSON import within integrity
+
+Verify the untouched file before replacement; use an import-only strict field/type boundary and reject malformed, extra, duplicate/unsafe or non-finite fields, including historic patches. Preserve modern event bytes/heads; never call save(), pricing or approval handlers while replacing. Preview, backup offer, Cancel and explicit confirmation precede one atomic storage write. Check stale state both before and after confirmation. Broken/unknown chains stay read-only.
+
+Use the existing migration functions only for the known unversioned pre-chain format, with explicit legacy opt-in and an unverified-history label; do not treat unknown numbered schemas as migratable. Saved prices/approvals are restored, never newly decided. Add fixed optional-field canonical vectors plus import/adversarial/round-trip tests and evaluation/README.md without expanding the clarification feature. Full results are recorded in WORKSPACE_IMPORT_VALIDATION.md. Do not push, merge or deploy.
+
+
+Task 3 acceptance: Final full suite: **230 passed, 0 failures, 0 errors, 0 skipped** (JUnit 318.174s), including all **211 baseline cases and 19 new import/vector cases**. One existing Starlette/HTTPX deprecation warning remains. JUnit: `test-results/import-final.xml`. All prior cases are present and passing; no existing assertions were removed. Fixed optional-field SHA-256 vectors are recorded in INTEGRITY_FORMAT.md. Baseline 1e122b8 remains intact, API metadata is 0.4.1, and evaluation/README.md now exists. No push, merge or deployment.

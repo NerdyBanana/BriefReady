@@ -12,7 +12,7 @@ An answer, drift count or impact path cannot approve work, select a charge or ch
 
 Use [ROUND3_DEMO.md](ROUND3_DEMO.md) for the repeatable demonstration, TEST_REPORT.md / ROUND3_VALIDATION.md for dated results, and DECISION_LOG.md for implementation decisions. The original commitments and validation goals below are retained for traceability.
 
-Still weak: independent prior calibration/user outcomes, broader domain/semantic coverage, guest durability and production abuse protection. No accounts, cross-device storage, JSON import, payments or comprehensive accessibility/load certification were added. The synthetic evaluation compares the frozen Round 2 rebuild function with controlled manual answer review; it is not a user study or general accuracy claim. Local tests do not establish deployment/CI/container execution of this branch; public hosting was left untouched.
+Still weak: independent prior calibration/user outcomes, broader domain/semantic coverage, guest durability and production abuse protection. No accounts, cross-device storage, payments or comprehensive accessibility/load certification were added. The synthetic evaluation compares the frozen Round 2 rebuild function with controlled manual answer review; it is not a user study or general accuracy claim. Local tests do not establish deployment/CI/container execution of this branch; public hosting was left untouched.
 
 ## 1. Advanced probabilistic clarification optimisation
 
@@ -37,3 +37,6 @@ Compute original-to-current approved and current-to-pending deltas using stable 
 User benefit: see how small changes accumulate and which approved features may be affected before agreeing to further work.
 
 Validation: multi-version projects with reversals, re-additions, paraphrases, pending conflicts and cycles. Verify unique counts, reproducible paths, original/latest comparisons and no duplicate commercial application. Effort percentages require reviewed positive original estimates.
+
+
+Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](INTEGRITY_FORMAT.md) and [import validation](WORKSPACE_IMPORT_VALIDATION.md). This is local integrity work; no public deployment was changed.

@@ -60,7 +60,7 @@ See [status](BriefReady_MVP/ROUND2_STATUS.md), [test report](BriefReady_MVP/TEST
 
 See [the complete 24-area feature audit](BriefReady_MVP/FEATURE_AUDIT.md) and [every collected test's expected/actual result](BriefReady_MVP/TEST_CASE_RESULTS.md). The core MVP is working locally, but the entire original proposal is not implemented.
 
-Browser-local guest storage has no accounts, cross-device sync, authenticated sign-off, JSON import or payments. Round 3 adds expert-assumption information gain, a replay-bound temporal hash chain with external-head checks, and cumulative scope/impact views. These do not approve work or change pricing. Priors are not independently calibrated; source substring checks establish traceability, not entailment. Canonical/curated matching stays limited, with no embeddings/NLI or general accuracy benchmark. A fully rewritten local chain needs an externally retained head to detect; hashing is not client authentication or legal proof. Structural counts/paths never infer effort or money. Readiness and the separate 0–100 priority remain heuristics. Significant AI assistance is disclosed in CONTRIBUTIONS.md.
+Browser-local guest storage has no accounts, cross-device sync, authenticated sign-off or payments. Round 3 adds expert-assumption information gain, a replay-bound temporal hash chain with external-head checks, and cumulative scope/impact views. These do not approve work or change pricing. Priors are not independently calibrated; source substring checks establish traceability, not entailment. Canonical/curated matching stays limited, with no embeddings/NLI or general accuracy benchmark. A fully rewritten local chain needs an externally retained head to detect; hashing is not client authentication or legal proof. Structural counts/paths never infer effort or money. Readiness and the separate 0–100 priority remain heuristics. Significant AI assistance is disclosed in CONTRIBUTIONS.md.
 
 ## Interface preferences and reviewed graph updates
 
@@ -73,3 +73,6 @@ See [the upgrade plan](BriefReady_MVP/PREDEPLOYMENT_PLAN.md) and [the upgrade ev
 ## Current design
 
 Open http://127.0.0.1:8010/?design=editorial#overview. Black/gold is the default. Footer Appearance offers petrol/copper, oxblood/parchment and a reduced-motion option. The header contains only the three modules and theme control; Request/Decisions/Brief are contextual workspace steps. Headings/body use locally served Newsreader and Instrument Sans. See [DESIGN_REVISION.md](BriefReady_MVP/DESIGN_REVISION.md) for details. Earlier purple-theme notes describe the previous design.
+
+
+Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is local integrity work; no public deployment was changed.

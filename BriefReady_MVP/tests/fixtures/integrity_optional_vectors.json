@@ -1,0 +1,24 @@
+[
+  {
+    "name": "absent",
+    "value": {},
+    "canonical": "{}",
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "name": "present",
+    "value": {
+      "note": "reviewed"
+    },
+    "canonical": "{\"note\":\"reviewed\"}",
+    "sha256": "3a85ba8120f50af40a5e47707f6cbf2724751f2c967863d6bf7a63c0f4e40846"
+  },
+  {
+    "name": "null",
+    "value": {
+      "note": null
+    },
+    "canonical": "{\"note\":null}",
+    "sha256": "0cd4101d3beb3cdd08a62cb8508f2a2a0942b290a02d6ba252d5fb481d3ce054"
+  }
+]

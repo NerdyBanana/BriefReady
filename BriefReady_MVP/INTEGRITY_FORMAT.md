@@ -23,3 +23,26 @@ An exported JSON file can be verified read-only in History without importing it 
 Export before downgrading to a client that cannot append this chain format. Such a client must not edit migrated data: old writes can invalidate the retained state commitment. Unknown future schema versions fail verification rather than being silently rewritten. If migration cannot be persisted because storage is full, the UI labels it temporary and retains the original stored value.
 
 Independent Python hashlib vectors cover ASCII, emoji, combining marks and multi-block inputs. Adversarial tests cover altered/deleted/reordered events, schema errors, malformed events, workspace edits, suffix truncation and full rewrite with/without an external head.
+
+
+## Explicit optional-field canonical vectors
+
+Absent, present and null are distinct. Undefined is rejected, never silently omitted. SHA-256 hashes the exact UTF-8 canonical text below (no trailing newline). These vectors were calculated with Python hashlib; tests compare the browser canonicaliser/hash against these fixed values.
+
+`note` is an illustrative canonicalisation key, not a new workspace field. Import still rejects unknown fields; each real schema field retains its own nullability/type rules.
+
+| Optional note | Canonical JSON | SHA-256 |
+| --- | --- | --- |
+| absent | `{}` | `44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a` |
+| present | `{"note":"reviewed"}` | `3a85ba8120f50af40a5e47707f6cbf2724751f2c967863d6bf7a63c0f4e40846` |
+| null | `{"note":null}` | `0cd4101d3beb3cdd08a62cb8508f2a2a0942b290a02d6ba252d5fb481d3ce054` |
+
+## Verified workspace import
+
+History has separate read-only verification and Import controls. Import checks UTF-8 JSON, then invokes the existing verifier on the untouched input before preparing any replacement. The preview shows project, approved-version/event counts, retained head and verification failure (including the first broken event where available). A valid import requires Replace and an explicit confirmation; Cancel and Download current workspace first are available. Replacement is a single localStorage write, guarded against both same-tab edits since preview and stale tabs. Failed persistence leaves the current in-memory/stored workspace intact. Import never calls pricing or approval handlers, appends a new approval, or changes saved totals. Restoring another workspace displays that export's existing prices/approvals; it does not create a new commercial agreement.
+
+Modern schema-1 chains and their head hashes are preserved exactly. Unknown/broken chains are read-only and are never repaired, reordered or re-hashed. A remembered external head is checked before replacement; without it consistent truncation/rewrite can pass, and a remembered ancestor anchors only its prefix. No client identity, trusted time or legal proof is established.
+
+The supported older format is the unversioned pre-chain guest export, not an unknown numbered chain schema. Its staging copy runs the existing Clarifier.sync / Round3.identify / EvidenceChain.append legacy migration, starting one explicitly unverified legacy.imported event. It requires a separate migration opt-in plus replacement confirmation. Earlier approvals/prices remain historical snapshots; no approval event is fabricated. Legacy proposals without a usable quote fingerprint are refused rather than silently changing a proposal. Keep the migrated export for future same-head round trips.
+
+Files above 10 MiB, invalid UTF-8/JSON, duplicate/unsafe keys, nesting above 80, non-finite numeric values and extra fields in known records (including historic event patches) are refused. Dynamic dictionaries such as requirement-key maps still accept supported user keys and values. Raw file inspection is text-only and capped to the first 4,000 characters; the original file remains unchanged. `static/workspace-import.js` owns the import-only schema/parser boundary; ordinary saved-workspace compatibility is retained. Tests: `tests/test_workspace_import.py`; acceptance results: WORKSPACE_IMPORT_VALIDATION.md.

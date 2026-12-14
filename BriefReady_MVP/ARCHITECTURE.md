@@ -10,6 +10,8 @@
 
 `static/drift.js` computes unique stable-ID deltas and read-only pending projections, per-version transitions and deterministic cycle-safe dependency paths. Versions retain their domain pack. Explicit page quantities are structural metadata, invalidated by manual detail edits; the Decimal engine remains unchanged. History and ScopeGuard display distinct approved/pending results, source-backed expandable paths and stale/Unclear states. [SCOPE_DRIFT_METHOD.md](SCOPE_DRIFT_METHOD.md) defines net counting and its limits. Historical statements below about absent cumulative drift describe Round 2.
 
+`static/workspace-import.js` is the import-only strict parser/schema boundary. History stages and verifies a file, requires explicit confirmed replacement, and writes it atomically without calling commercial handlers or appending to verified chains. Modern heads survive round trips; supported pre-chain exports require explicit legacy migration opt-in. See INTEGRITY_FORMAT.md and WORKSPACE_IMPORT_VALIDATION.md.
+
 ## Round 2 architecture — historical baseline
 
 Version 0.4.0, 10 December 2026. The Round 3 additions above supersede statements below about unimplemented advanced features.

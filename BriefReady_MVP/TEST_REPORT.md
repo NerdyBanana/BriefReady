@@ -1,3 +1,11 @@
+# Task 3 — verified workspace import
+
+Final full suite: **230 passed, 0 failures, 0 errors, 0 skipped** (JUnit 318.174s), including all **211 baseline cases and 19 new import/vector cases**. One existing Starlette/HTTPX deprecation warning remains. JUnit: `test-results/import-final.xml`. All prior cases are present and passing; no existing assertions were removed.
+
+See [WORKSPACE_IMPORT_VALIDATION.md](WORKSPACE_IMPORT_VALIDATION.md) for the exact acceptance scope, refusal paths and limitations. No pricing engine, infrastructure, deployment or credentials changed. The earlier Round 3 results below remain historical snapshots.
+
+---
+
 # Round 3 local verification — 14 December 2026
 
 After the final changes: **211 passed, 0 failures, 0 errors, 0 skipped** (128 backend/configuration/scenario and 83 Chromium cases; JUnit elapsed 237.489s). All **154 original cases** remain present and passing; **57 new cases** were added. Code/tests verified at `bb4765e`; the following delivery commit updates documentation only. JUnit: `test-results/round3-final.xml`. The complete named case ledger is [ROUND3_TEST_CASES.csv](ROUND3_TEST_CASES.csv).
