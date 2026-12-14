@@ -244,6 +244,7 @@ class AnalyzeInput(InputModel):
 class BaselineRow(InputModel):
     rid: str = Field(default='', max_length=100)
     source_id: str = Field(default='', max_length=100)
+    quantity: int | None = Field(default=None, ge=0, le=100000, strict=True)
     key: str = Field(min_length=1, max_length=100)
     title: str = Field(default='', max_length=200)
     detail: str = Field(default='', max_length=10000)
@@ -457,6 +458,10 @@ def build_analysis(text, use_ai=False):
                              evidence=[], status='Missing', excluded=False))
     for index, row in enumerate(rows, 1):
         row['id'] = f'REQ-{index:03d}'
+        if row['key'] == 'pages' and row['status'] == 'Confirmed' and not row['excluded']:
+            quantity = page_quantity(row['detail'])
+            if quantity and quantity['value'] <= 100000:
+                row['quantity'] = quantity['value']
         # Unicode code-point offsets; only original source quotes belong here.
         row['spans'] = []
         for quote in dict.fromkeys([row['quote']] + row.get('evidence', [])):
@@ -490,7 +495,7 @@ def build_analysis(text, use_ai=False):
                 graph=dict(nodes=[dict(id=k, **v) for k, v in graph.nodes(data=True)],
                            edges=[dict(source=a, target=b) for a, b in graph.edges()]),
                 interpretations=interpretations,
-                knowledge=dict(dependencies=DEPENDENCIES, labels=LABELS, impact=IMPACT,
+                knowledge=dict(version='web-domain-v1', dependencies=DEPENDENCIES, labels=LABELS, impact=IMPACT,
                                clarifications={key: clarification_question(key, title) for key, title in LABELS.items()}))
 
 

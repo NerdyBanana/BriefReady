@@ -8,6 +8,8 @@
 
 `static/clarification.js` adds versioned expert-assumption catalogue/booking models, deterministic answer partitions, conditional entropy/information gain, reviewed scenario branches and labelled heuristic fallback. `app.js` records separate answer and planning-review events. Conditional graph reconciliation occurs at the save boundary so the replayed state matches the visible queue. Source/answer records survive branch changes. [CLARIFICATION_METHOD.md](CLARIFICATION_METHOD.md) documents assumptions, the eight-project synthetic comparison and its limits. Historical statements below about absent probabilistic planning describe Round 2.
 
+`static/drift.js` computes unique stable-ID deltas and read-only pending projections, per-version transitions and deterministic cycle-safe dependency paths. Versions retain their domain pack. Explicit page quantities are structural metadata, invalidated by manual detail edits; the Decimal engine remains unchanged. History and ScopeGuard display distinct approved/pending results, source-backed expandable paths and stale/Unclear states. [SCOPE_DRIFT_METHOD.md](SCOPE_DRIFT_METHOD.md) defines net counting and its limits. Historical statements below about absent cumulative drift describe Round 2.
+
 Version 0.4.0, 10 December 2026.
 
 ```mermaid

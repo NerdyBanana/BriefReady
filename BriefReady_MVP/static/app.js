@@ -392,7 +392,7 @@ function render() {
     const d = el('div', undefined, 'edit-row'); d.dataset.key = row.key;
     d.append(el('strong', row.id + ' · ' + row.title), evidence(row));
     const f = el('div', undefined, 'edit-fields');
-    f.append(textInput(row.detail, v => {row.detail = v; row.origin = 'Edited · source preserved'; resetReview(); save();}, 'text', row.title + ' detail'),
+    f.append(textInput(row.detail, v => {row.detail = v; delete row.quantity; row.origin = 'Edited · source preserved'; resetReview(); save();}, 'text', row.title + ' detail'),
       select(['Confirmed', 'Unclear', 'Missing'], row.status, v => {row.status = v; reviewUpdated();}, row.title + ' status'));
     const acceptance = el('textarea'); acceptance.rows = 2; acceptance.value = row.acceptance || '';
     acceptance.placeholder = 'Define how the client will verify this deliverable';
@@ -492,6 +492,58 @@ function render() {
     return label;
   }));
   renderIntegrity();
+  renderDrift();
+}
+function renderDrift() {
+  const result=ScopeDrift.evaluate(s);
+  $('pendingDrift').hidden=!s.changes.length;
+  if(!result) {
+    put('approvedDrift',el('p','Save an approved baseline to compare scope over time.','hint'));
+    put('pendingDrift',el('p','An approved baseline anchors pending comparisons.','hint'));return;
+  }
+  driftPanel('approvedDrift', result.approved,result.approvedImpact,'Approved net scope · '+result.original+' → '+result.latest);
+  if(result.pending_stale) put('pendingDrift',el('h2','Pending comparison is stale'),el('p','The request changed. Analyse it again before inspecting proposed drift.','hint'));
+  else driftPanel('pendingDrift',result.pending,result.pendingImpact,'Pending proposal · outside the agreement');
+  if(result.legacy_impact_basis) $('approvedDrift').append(el('p','Legacy impact basis: these versions predate stored rule packs; the available saved analysis is used.','hint'));
+  const history=el('details',undefined,'drift-history');
+  history.append(el('summary','Recorded transitions · '+result.history.length+' (separate from net scope)'));
+  for(const step of result.history) history.append(el('p',step.from+' → '+step.to+': '+step.delta.counts.added+' added, '+step.delta.counts.removed+' removed, '+step.delta.counts.modified+' modified wording / criteria.'));
+  $('approvedDrift').append(history);
+}
+function driftPanel(id, delta, impact, title) {
+  const host=$(id);host.replaceChildren(el('p','CUMULATIVE SCOPE','eyebrow'),el('h2',title));
+  const stats=el('div',undefined,'stats drift-stats');
+  for(const [key,label]of [['added','Added'],['removed','Removed'],['modified','Modified'],['unresolved','Unclear']]) {
+    const item=el('div',undefined,'stat'); item.dataset.count=key; item.append(el('strong',String(delta.counts[key])),el('span',label));stats.append(item);
+  }
+  host.append(stats,el('p','Unique requirement identities. Modified means changed wording / criteria, not measured effort. No count or path approves work, creates charges or changes price.','hint'));
+  const list=el('div',undefined,'drift-deltas');
+  for(const change of [...delta.added,...delta.removed,...delta.modified,...delta.exclusions]) {
+    const row=el('details',undefined,'drift-delta');row.dataset.rid=change.rid;
+    const q=change.quantity;
+    row.append(el('summary',change.kind+' · '+change.title+(q?' · '+q.before+' → '+q.after+' pages ('+(q.change>0?'+':'')+q.change+')':'')),
+      el('p','Before: '+(change.before?.detail||'No active requirement'),'hint'),el('p','After: '+(change.after?.detail||'Absent'),'hint'),el('small',change.rid));
+    const src=change.after||change.before;
+    if(src?.quote)row.append(el('p','Observed quote: '+src.quote,'evidence'));
+    if(src?.source_id)row.append(el('small','Source: '+src.source_id));
+    list.append(row);
+  }
+  for(const row of delta.unresolved) list.append(el('p',(row.title||row.key)+': '+row.reason,'drift-unresolved'));
+  if(!list.childNodes.length)list.append(el('p','No net scope changes.','hint'));
+  host.append(list,el('p',delta.explicit_exclusions.length+' explicit exclusions in the comparison target. Excluded/uncertain nodes do not activate downstream work.','hint'));
+  const paths=el('details',undefined,'impact-paths');paths.append(el('summary','Potential downstream effects · '+impact.unique_targets+' unique decisions'));
+  paths.append(el('p','Domain dependencies are review prompts. Paths stop at excluded or unresolved intermediate features; a removed root uses its former active dependencies.','hint'));
+  for(const effect of impact.effects) {
+    const button=el('button',effect.path.map(key=>s.analysis?.knowledge?.labels?.[key]||key.replaceAll('_',' ')).join(' → '),'impact-path');
+    button.setAttribute('aria-expanded','false');
+    const detail=el('div',undefined,'impact-evidence');detail.hidden=true;
+    detail.append(el('p',effect.operation+' · '+effect.state),el('p','Source basis: '+effect.source_evidence,'evidence'),el('small','Requirement: '+effect.rid+' · Source: '+(effect.source_id||'Reviewed record')+' · Rules: '+effect.rule_version));
+    effect.basis.forEach((basis,i)=>detail.append(el('p',(i+1)+'. '+basis,'hint')));
+    button.onclick=()=>{detail.hidden=!detail.hidden;button.setAttribute('aria-expanded',String(!detail.hidden));};
+    paths.append(button,detail);
+  }
+  if(!impact.effects.length)paths.append(el('p',impact.available?'No active downstream paths for these net changes.':'Dependency model unavailable; no impact conclusion can be drawn.','hint'));
+  host.append(paths);
 }
 function planningState() {return s.clarification ||= {mode:'expert',responses:{},reviewed:{},deferred:[],override:''};}
 function recordScenario(q, choice) {
@@ -596,7 +648,7 @@ $('apply').onclick = () => {
     if (!answer.trim()) continue;
     const row = s.requirements.find(r => r.key === k);
     if (row && row.answer_evidence?.at(-1)?.text !== answer.trim()) {
-      row.detail = answer.trim(); row.origin = 'Recorded answer · needs review'; row.status = 'Unclear';
+      row.detail = answer.trim(); delete row.quantity; row.origin = 'Recorded answer · needs review'; row.status = 'Unclear';
       (row.answer_evidence ||= []).push({id: Round3.freshId('answer'), rid: row.rid,
         text: answer.trim(), time: new Date().toISOString()});
       if(s.clarification) delete s.clarification.reviewed[k];
@@ -660,6 +712,7 @@ $('baseline').onclick = () => {
   if (!Number.isFinite(s.base) || s.base < 0 || s.base > 100000000 || !Number.isInteger(s.allowance) || s.allowance < 0 || s.allowance > 100000 || !Number.isFinite(s.revisionRate) || s.revisionRate < 0 || s.revisionRate > 100000000 || !Number.isFinite(s.hourlyRate) || s.hourlyRate < 0 || s.hourlyRate > 100000000) return error('Check commercial terms.');
   const before = clone(s);
   s.versions.push({version: 'V1.0', time: new Date().toISOString(), price: s.base,
+    knowledge: clone(s.analysis.knowledge || {}),
     requirements: clone(s.requirements), request: s.analysisSource,
     approvalNote: s.approvalNote, unresolved: s.requirements.filter(r => r.status !== 'Confirmed').map(r => r.key),
     terms: {allowance: s.allowance, revisionRate: s.revisionRate, hourlyRate: s.hourlyRate}});
@@ -705,6 +758,7 @@ $('approveChange').onclick = () => {
   if (!s.quote || !current() || s.quoteSource !== quoteFingerprint()) return error('Calculate the current quotation first.');
   if (s.comparedSource !== s.change) return error('Analyse the edited change request first.');
   if (s.changes.some(r => tentative.has(r.classification))) return error('Resolve all tentative classifications before recording approval.');
+  if (new Set(s.changes.map(r=>r.rid)).size!==s.changes.length || new Set(s.changes.map(r=>r.key)).size!==s.changes.length) return error('Resolve repeated or conflicting requirement identities before approval.');
   if (s.changes.some(r => billable.has(r.classification) && !r.selected)) return error('Select every approved billable item or classify agreed free work as Included revision or Clarification.');
   if (s.changes.some(r => r.operation === 'remove' && billable.has(r.classification))) return error('Review removals as non-billable changes. Credits require a separate commercial agreement.');
   if (!confirm('Record that the client approved this revised scope and price?')) return;
@@ -717,11 +771,13 @@ $('approveChange').onclick = () => {
         source_id: row.source_id,
         title: row.title, detail: row.quantity_delta ? row.quantity_delta.after + ' pages (reviewed total)' : row.detail, quote: row.quote, evidence: row.evidence,
         status: 'Confirmed', excluded: row.operation === 'remove' || !!row.excluded,
+        ...(row.quantity_delta && row.operation!=='remove' ? {quantity: row.quantity_delta.after} : {}),
         acceptance: row.operation === 'remove' ? '' : row.acceptance ?? existing?.acceptance ?? ''});
     }
   }
   if (s.changes.some(r => ['Included revision', 'Extra revision'].includes(r.classification))) s.revisionUsed++;
   s.versions.push({version: 'V1.' + s.versions.length, time: new Date().toISOString(),
+    knowledge: clone(previous.knowledge || s.analysis?.knowledge || {}),
     price: Number(s.quote.proposed), requirements, change: s.comparedSource,
     originalRequest: s.versions[0].request, changes: clone(s.changes), quote: clone(s.quote),
     approvalNote: s.approvalNote,

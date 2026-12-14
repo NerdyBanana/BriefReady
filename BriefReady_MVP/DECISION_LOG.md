@@ -21,3 +21,9 @@ Keep the external checkpoint out of persisted guest state; copy/download it and 
 Use small explicit catalogue/booking scenario models and deterministic answer partitions. Expected information gain is displayed in bits, separate from the existing 0–100 heuristic. Priors are assumptions; unsupported/invalid models fall back. Keep Other / undecided, manual ordering and deferral. A scenario answer and its separate planning review are distinct events; neither confirms scope. Inactive branch answers remain history and stop constraining the active model. Existing manual feature status/exclusion review continues to activate domain decisions.
 
 Eight distinct synthetic projects cover declared domain-critical decisions. Compare against an exhaustive domain pool with transparent counting, not a fabricated Round 2 interaction benchmark or accuracy claim. See CLARIFICATION_METHOD.md. Independent outcomes/calibration remain weak and explicitly unmeasured.
+
+## 2026-12-14 — cumulative drift and downstream paths
+
+Use stable identities for separate original-to-latest-approved and latest-to-pending views. Show net counts separately from per-version transitions. Repeated/conflicting identities stay Unclear and are blocked from commercial approval. Unresolved states do not imply removal. Explicit page quantities support cumulative totals without price inference; edited wording drops stale quantities.
+
+Snapshot the domain pack with approved versions. Traverse sorted active edges with BFS/visited protection, stopping at excluded or unconfirmed intermediate features. Removed roots use former dependencies. Every path displays source/review provenance and rule basis. Counts are structural and wording-based; no effort or price estimate is derived. See SCOPE_DRIFT_METHOD.md for exact counting and limitations.

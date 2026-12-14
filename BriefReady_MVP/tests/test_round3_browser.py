@@ -312,3 +312,129 @@ def test_reopened_parent_archives_child_answers_without_constraining_new_branch(
     result=page.evaluate('(key)=>Clarifier.plan(JSON.parse(localStorage.getItem(key))).models[0]',KEY)
     assert result['valid'] and result['states'][0]['id']=='browse' and len(result['states'])==1
     assert not data['versions']
+
+
+@pytest.mark.parametrize('case', ['reversal','readd','rename','duplicate','conflict','uncertain','missing','different_ids'])
+def test_cumulative_identity_cases_are_unique_and_conservative(page,case):
+    result=page.evaluate('''kind=>{
+      const r=(rid,key,detail='Original')=>({rid,key,title:key,detail,status:'Confirmed',excluded:false});
+      let before=[r('a','auth')],after=structuredClone(before);
+      if(kind==='reversal'){before=[];after=[{...r('a','auth'),excluded:true}];}
+      if(kind==='readd'){before=[{...r('a','auth'),excluded:true}];}
+      if(kind==='rename')after[0].detail='Reviewed paraphrase';
+      if(kind==='duplicate')after.push(structuredClone(after[0]));
+      if(kind==='conflict')after.push({...after[0],excluded:true});
+      if(kind==='uncertain')after[0].status='Unclear';
+      if(kind==='missing')delete after[0].rid;
+      if(kind==='different_ids')after[0].rid='b';
+      const original=JSON.stringify({before,after});const delta=ScopeDrift.diff(before,after);
+      return {delta,unchanged:original===JSON.stringify({before,after})};
+    }''',case)
+    counts=result['delta']['counts']
+    assert result['unchanged']
+    if case=='readd': assert counts['added']==1
+    elif case=='rename': assert counts['modified']==1 and counts['added']==0
+    elif case in ('conflict','uncertain','missing','different_ids'): assert counts['unresolved']>=1 and counts['added']==0 and counts['removed']==0
+    else: assert sum(counts.values())==0
+
+
+def test_pending_conflicts_defects_and_repeated_changes_do_not_mutate_approved_scope(page):
+    result=page.evaluate('''()=>{
+      const r={rid:'a',key:'auth',title:'Login',detail:'Login',status:'Confirmed',excluded:false};
+      const base=[r],changes=[{...r,id:'c',classification:'Unclear',operation:'add'}];
+      const unknown=ScopeDrift.project(base,changes);
+      const defect=ScopeDrift.project(base,[{...changes[0],classification:'Defect correction',detail:'Broken login'}]);
+      const repeated=ScopeDrift.project(base,[{...changes[0],classification:'Scope expansion'},{...changes[0],id:'d',classification:'Included revision'}]);
+      return {unknown,defect,repeated,base};
+    }''')
+    for key in ('unknown','defect','repeated'):
+        assert result[key]['requirements']==result['base']
+    assert len(result['unknown']['unresolved'])==1 and len(result['repeated']['unresolved'])==1
+    assert not result['defect']['unresolved']
+
+
+def test_impact_paths_are_reproducible_cycle_safe_and_stop_at_exclusions(page):
+    result=page.evaluate('''()=>{
+      const row=(key,status='Confirmed',excluded=false)=>({rid:key,key,title:key,detail:key,status,excluded});
+      const rows=[row('a'),row('b'),row('c'),row('d'),row('x','Confirmed',true),row('y','Missing')];
+      const pack={dependencies:{a:[['c','a-c'],['b','a-b'],['x','a-x'],['y','a-y']],b:[['a','cycle'],['d','b-d']],c:[['d','c-d']],x:[['secret','excluded']],y:[['unknown','unresolved']]}};
+      const edges=ScopeDrift.edgesFor(rows,pack),paths=ScopeDrift.paths('a',edges);
+      return {paths,same:JSON.stringify(paths)===JSON.stringify(ScopeDrift.paths('a',[...edges].reverse()))};
+    }''')
+    assert result['same']
+    paths=result['paths']
+    assert {r['target'] for r in paths}=={'b','c','d','y'}
+    assert next(r for r in paths if r['target']=='d')['path']==['a','b','d']
+    assert all(len(r['path'])==len(set(r['path'])) for r in paths)
+    assert next(r for r in paths if r['target']=='d')['basis']==['a-b','b-d']
+
+
+def test_removed_dependency_uses_the_original_versioned_rule_pack(page):
+    result=page.evaluate('''()=>{
+      const row={rid:'a',key:'auth',title:'Login',detail:'Login',status:'Confirmed',excluded:false};
+      const old={version:'old',dependencies:{auth:[['access','Old access decision']]}},next={version:'new',dependencies:{auth:[['wrong','New unrelated rule']]}};
+      return ScopeDrift.evaluate({versions:[{version:'V1.0',requirements:[row],knowledge:old},
+        {version:'V1.1',requirements:[{...row,excluded:true}],knowledge:next}],analysis:{knowledge:next},changes:[],change:'',comparedSource:''}).approvedImpact;
+    }''')
+    assert [e['target'] for e in result['effects']]==['access']
+    assert result['effects'][0]['rule_version']=='old'
+
+
+def test_approved_net_quantities_and_event_history_reconcile_without_effort_or_money(page):
+    result=page.evaluate('''()=>{
+      const row=n=>({rid:'pages',key:'pages',title:'Pages',detail:n+' pages',quantity:n,status:'Confirmed',excluded:false});
+      const state={versions:[5,8,10].map((n,i)=>({version:'V1.'+i,price:30000,requirements:[row(n)],knowledge:{dependencies:{}}})),changes:[],change:'',comparedSource:''};
+      const before=JSON.stringify(state),result=ScopeDrift.evaluate(state);return {result,unchanged:before===JSON.stringify(state)};
+    }''')
+    assert result['unchanged']
+    result=result['result']
+    assert result['approved']['counts']['modified']==1
+    assert result['approved']['modified'][0]['quantity']==dict(before=5,after=10,change=5,unit='pages')
+    assert [s['delta']['modified'][0]['quantity']['change'] for s in result['history']]==[3,2]
+    assert result['pending']['counts']['modified']==0
+    assert not any(k in json.dumps(result) for k in ['price','effort','amount'])
+
+
+def test_scope_drift_ui_approval_reversal_readd_and_pending_isolation(page):
+    baseline(page)
+    initial_price=state(page)['versions'][0]['price']
+    rid=None
+    for i,(text,classification) in enumerate([('Add customer login.','Clarification'),('Remove customer login.','Included revision'),('Add customer login.','Clarification')]):
+        nav(page,'scope');page.locator('#change').fill(text);page.locator('#compare').click()
+        expect(page.locator('#changes .req')).to_have_count(1)
+        page.locator('#changes select').select_option(classification)
+        change=state(page)['changes'][0]
+        rid=rid or change['rid'];assert change['rid']==rid
+        before=state(page)['versions']
+        expected='removed' if i==1 else 'added'
+        expect(page.locator(f'#pendingDrift [data-count={expected}] strong')).to_have_text('1')
+        page.locator('#pendingDrift .impact-paths > summary').click()
+        effect=page.locator('#pendingDrift .impact-path').first
+        effect.click();expect(effect).to_have_attribute('aria-expanded','true')
+        expect(page.locator('#pendingDrift .impact-evidence').first).to_be_visible()
+        assert state(page)['versions']==before and state(page)['quote'] is None
+        nav(page,'price');page.locator('#calculate').click();expect(page.locator('#quote .quote')).to_be_visible();approve(page)
+        assert state(page)['versions'][-1]['price']==initial_price
+        expected_added='0' if i==1 else '1'
+        expect(page.locator('#approvedDrift [data-count=added] strong')).to_have_text(expected_added)
+    page.reload();nav(page,'history')
+    expect(page.locator('#approvedDrift .drift-history > summary')).to_contain_text('3')
+    assert len(state(page)['versions'])==4
+    assert page.evaluate('(key)=>EvidenceChain.verify(JSON.parse(localStorage.getItem(key))).ok',KEY)
+
+
+def test_rejected_and_stale_requests_stay_outside_approved_drift(page):
+    baseline(page)
+    page.locator('#change').fill('Add customer login.');page.locator('#compare').click()
+    expect(page.locator('#changes .req')).to_have_count(1)
+    before=state(page)['versions']
+    page.locator('#change').fill('Add customer login and an admin dashboard.')
+    nav(page,'history');nav(page,'scope')
+    expect(page.locator('#pendingDrift')).to_contain_text('stale')
+    page.once('dialog',lambda dialog:dialog.accept())
+    page.locator('#compare').click();expect(page.locator('#changes .req')).to_have_count(2)
+    page.locator('#scope details').last.locator('summary').click()
+    page.locator('#rejectionReason').fill('Deferred in this synthetic review.')
+    page.once('dialog',lambda dialog:dialog.accept());page.locator('#rejectChange').click()
+    assert state(page)['versions']==before
+    expect(page.locator('#approvedDrift [data-count=added] strong')).to_have_text('0')
