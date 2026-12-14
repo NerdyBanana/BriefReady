@@ -14,8 +14,8 @@ window.Clarifier = (() => {
         payment:{text:'How will customers pay?', when:{orders:['checkout']}, options:{gateway:'Online payment gateway',manual:'Offline / manual payment'}},
         fulfilment:{text:'How will orders be fulfilled: delivery, pickup or another method?', when:{orders:['checkout']}, options:{delivery:'Delivery',pickup:'Pickup'}},
         cart:{text:'Is a shopping cart required?',when:{orders:['checkout']},options:{}},
-        payment_provider:{text:'Which payment provider and payment methods are required?',when:{orders:['checkout'],payment:['gateway']},options:{}},
-        refunds:{text:'What is the refund and cancellation policy?',when:{orders:['checkout'],payment:['gateway']},options:{}}}},
+        payment_provider:{text:'Which payment provider and payment methods are required?',when:{payment:['gateway']},options:{}},
+        refunds:{text:'What is the refund and cancellation policy?',when:{payment:['gateway']},options:{}}}},
     {id:'booking-expert-v1', root:'booking', label:'Booking journey', states:[
       {id:'enquiry',label:'Booking enquiry',p:.5,answers:{booking_type:'enquiry',availability:'na'}},
       {id:'calendar_owner',label:'Calendar / owner-managed',p:.18,answers:{booking_type:'calendar',availability:'owner'}},
@@ -44,8 +44,10 @@ window.Clarifier = (() => {
     for (const [key, decision] of Object.entries(reviewed)) if (decision.choice !== 'undecided' && model.states.some(s=>Object.hasOwn(s.answers,key))) conditions[key] = decision.choice;
     const orders = state.requirements.filter(r => r.key==='orders');
     if (!conditions.orders && orders.some(r => r.status==='Confirmed' && !r.excluded)) conditions.orders='checkout';
+    const observed = new Set(state.requirements.filter(r=>r.quote&&r.status==='Confirmed'&&!r.excluded).map(r=>r.key));
+    if(!conditions.payment&&observed.has('payment'))conditions.payment='gateway';
     // A historical answer on an inactive branch must not constrain another journey.
-    for (const [key,spec] of Object.entries(model.questions)) if(spec.when && !Object.entries(spec.when).every(([parent,choices])=>choices.includes(conditions[parent]))) delete conditions[key];
+    for (const [key,spec] of Object.entries(model.questions)) if(spec.when && !observed.has(key) && !Object.entries(spec.when).every(([parent,choices])=>choices.includes(conditions[parent]))) delete conditions[key];
     const excluded = new Set(state.requirements.filter(r=>r.excluded && r.status==='Confirmed').map(r=>r.key));
     const valid = model.states.length && new Set(model.states.map(s=>s.id)).size===model.states.length &&
       model.states.every(s=>Number.isFinite(s.p)&&s.p>0) && Math.abs(model.states.reduce((n,s)=>n+s.p,0)-1)<1e-9;
@@ -59,12 +61,14 @@ window.Clarifier = (() => {
     if (!state.analysis) return;
     state.clarification ||= {mode:'expert', responses:{}, reviewed:{}, deferred:[], override:''};
     const questions = new Map(state.analysis.questions.map(q=>[q.key,q]));
-    const remove = new Set();
+    const remove = new Set(), inactive = new Set();
     for (const model of models.filter(m=>active(state,m))) {
       const ctx=context(state,model);
       for (const [key,spec] of Object.entries(model.questions)) {
         const rows=state.requirements.filter(r=>r.key===key), retained=rows.some(r=>r.quote||r.answer_evidence?.length||r.acceptance||r.origin);
         if (!relevant(spec,ctx) && spec.when) {
+          if(rows.some(r=>r.quote))continue; // Observed source is independent of a hypothetical branch.
+          inactive.add(key);
           if ((questions.get(key)?.priority||0)<98) questions.delete(key);
           if(!retained) remove.add(key);
           continue;
@@ -79,12 +83,16 @@ window.Clarifier = (() => {
     }
     state.requirements=state.requirements.filter(r=>!remove.has(r.key));
     state.analysis.questions=[...questions.values()];
-    if (remove.size) {
-      state.analysis.graph.nodes=state.analysis.graph.nodes.filter(n=>!remove.has(n.id));
-      state.analysis.graph.edges=state.analysis.graph.edges.filter(e=>!remove.has(e.source)&&!remove.has(e.target));
+    if (inactive.size) {
+      state.analysis.graph.nodes=state.analysis.graph.nodes.filter(n=>!inactive.has(n.id));
+      state.analysis.graph.edges=state.analysis.graph.edges.filter(e=>!inactive.has(e.source)&&!inactive.has(e.target));
     }
     // Newly relevant prompts are visible in the graph, never approved deliverables.
-    for(const r of state.requirements) if(!state.analysis.graph.nodes.some(n=>n.id===r.key)) state.analysis.graph.nodes.push({id:r.key,label:r.title,status:r.status,excluded:!!r.excluded});
+    for(const r of state.requirements) if(!inactive.has(r.key)) {
+      const node=state.analysis.graph.nodes.find(n=>n.id===r.key);
+      if(!node)state.analysis.graph.nodes.push({id:r.key,label:r.title,status:r.status,excluded:!!r.excluded});
+      else if(!node.conflict){node.status=r.status;node.excluded=!!r.excluded;}
+    }
     for(const model of models.filter(m=>active(state,m))) for(const [key,spec] of Object.entries(model.questions)) {
       if(!spec.when || !relevant(spec,context(state,model)) || !state.requirements.some(r=>r.key===key&&!r.excluded)) continue;
       const parent=Object.keys(spec.when)[0];

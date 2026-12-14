@@ -35,3 +35,7 @@ Make lineage independently inspectable with typed source-support, answer-inform,
 ## 2026-12-14 — restoration and recovery hardening
 
 Validate nested Round 3 sources, identities, planner state, spans, saved rule packs and match candidates before using restored data. Retain the exact unreadable/corrupt localStorage value for recovery export instead of exporting an empty substitute. Malformed temporal fields remain readable as verification failures without breaking the screen. Bound page-number parsing and cumulative structural totals to avoid oversized-integer crashes or unsupported metadata. Verify mobile/keyboard/reduced-motion flows; these checks are not a comprehensive accessibility certification.
+
+## 2026-12-14 — active graph versus archived branch evidence
+
+Visual review found retained child answers could remain connected after their scenario branch became inactive. Keep those records in the brief/temporal history, remove their inactive graph nodes/edges, and retain independent observed-source requirements/questions. In particular, explicit online payments must still raise provider/refund decisions even before catalogue ordering is settled. Added assertions for both sides of this boundary; restart the full regression suite after the correction.

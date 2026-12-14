@@ -219,6 +219,7 @@ def test_probabilistic_clarification_review_recomputes_branch_without_approval(p
     expect(page.locator('#questions > .edit-row').first).to_have_attribute('data-key','orders')
     expect(page.locator('#questions').first).to_contain_text('assumed information gain')
     scenario(page,'orders','checkout',review=False)
+    assert next(n for n in state(page)['analysis']['graph']['nodes'] if n['id']=='orders')['status']=='Unclear'
     assert not any(r['key']=='payment' for r in state(page)['requirements'])
     assert not state(page)['versions'] and state(page)['quote'] is None
     page.locator('#scenarioDecisions').get_by_role('button',name='Review scenario decision',exact=True).click()
@@ -311,9 +312,22 @@ def test_reopened_parent_archives_child_answers_without_constraining_new_branch(
     data=state(page)
     assert any(r['key']=='payment' and r['answer_evidence'] for r in data['requirements'])
     assert not page.locator('#questions [data-key=payment]').count()
+    assert not any(n['id']=='payment' for n in data['analysis']['graph']['nodes'])
+    assert not any(e['source']=='payment' or e['target']=='payment' for e in data['analysis']['graph']['edges'])
     result=page.evaluate('(key)=>Clarifier.plan(JSON.parse(localStorage.getItem(key))).models[0]',KEY)
     assert result['valid'] and result['states'][0]['id']=='browse' and len(result['states'])==1
     assert not data['versions']
+
+
+def test_conditional_planner_preserves_explicit_source_payment_decisions(page):
+    analyse(page,'Build a product catalogue with online payments.')
+    data=state(page)
+    keys={q['key'] for q in data['analysis']['questions']}
+    assert {'orders','payment_provider','refunds'}<=keys
+    assert next(r for r in data['requirements'] if r['key']=='orders')['status']=='Missing'
+    assert any(r['key']=='payment' and r['quote'] for r in data['requirements'])
+    assert any(e['source']=='payment' and e['target']=='payment_provider' for e in data['analysis']['graph']['edges'])
+    assert not data['versions'] and data['quote'] is None
 
 
 @pytest.mark.parametrize('case', ['reversal','readd','rename','duplicate','conflict','uncertain','missing','different_ids'])
