@@ -4,7 +4,7 @@ import json
 import sys
 from urllib import error, parse, request
 
-VERSION='0.5.1'
+VERSION='0.5.2'
 TEXT='Build a website with a contact form.'
 
 

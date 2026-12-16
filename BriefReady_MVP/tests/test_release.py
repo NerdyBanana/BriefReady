@@ -56,7 +56,7 @@ def test_status_cli_reports_fail_without_echoing_credentials(capsys):
 
 
 def test_release_metadata_dependency_pins_and_deployment_paths():
-    assert TestClient(app).get('/openapi.json').json()['info']['version']=='0.5.1'
+    assert TestClient(app).get('/openapi.json').json()['info']['version']=='0.5.2'
     app_root=ROOT/'BriefReady_MVP'
     for filename in ['requirements.txt','requirements-dev.txt']:
         for line in (app_root/filename).read_text().splitlines():

@@ -24,7 +24,7 @@
     ['Inspect evidence','Open a source quote or select a graph node to inspect the evidence behind it.','analysis','#requirements .req summary'],
     ['Questions','Open why this question is next, record an answer, and notice Defer plus the labelled prior assumptions.','clarify','#questions .question-context summary'],
     ['Baseline','Review the brief and terms, tick the agreement box, then explicitly save baseline V1.0.','brief','#reviewed'],
-    ['ScopeGuard','Load the example change request, compare it, then review each suggested classification.','scope','#loadExampleChange'],
+    ['ScopeGuard','Load the example change request, compare it, then review each suggested classification. The app suggests cautiously. You decide: for this example, review login, cart and card payments and the three extra pages as Scope expansion, and the colour change as Included revision. Then continue to ScopePrice.','scope','#loadExampleChange'],
     ['ScopePrice','Review each line and amount, calculate from your rates, then explicitly record a demonstration approval for V1.1.','price','#calculate'],
     ['History','Verify the chain, copy its head outside this browser, and open all three Drift tabs.','history','#verifyChain']
   ];
@@ -164,6 +164,7 @@
   explainAfter('apply','Answers never change approved scope or price; review them separately.');
   explainAfter('baseline','Records your reviewed agreement; unanswered decisions remain pending.');
   explainAfter('compare','Suggests differences from the baseline; nothing is approved.');
+  explainAfter('changes',"An extra generic 'Additional request' row can appear for wording the rules do not recognise. Review it or leave it Unclear; Unclear items are never charged.");
   explainAfter('calculate','Estimates come from your rates, never AI; calculation does not approve work.');
   explainAfter('approveChange','Records an explicit agreement; no payment is collected.');
   explainAfter('verifyChain','Hashing shows local consistency only, not who agreed.');

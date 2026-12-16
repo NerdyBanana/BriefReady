@@ -1,18 +1,21 @@
-# BriefReady 0.5.1
+# BriefReady 0.5.2
 
 > **Review in 3 minutes**
 >
-> Live: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Click **Start guided example** and follow the seven-step **Guided walkthrough**. **Use Gemini** starts OFF; click **Analyse request** yourself.
+> Live URL: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Click **Start guided example** and follow the walkthrough; click Analyse yourself with Gemini OFF.
 >
-> - **Questions -> why this is next:** in Decisions, open the question's information-gain/priority explanation and record an answer separately from agreement.
-> - **History -> Verify chain:** click **Verify workspace**, copy the head and retain it outside the browser.
+> - **History -> Verify chain:** click Verify workspace and keep the copied head outside this browser.
 > - **History -> Drift tabs:** inspect Original -> Latest approved, Latest approved -> Pending, and History.
+> - Exact clicks and limits: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+> - Local fallback: `.\start.ps1 -Port 8011`, then http://127.0.0.1:8011.
 >
-> Exact clicks, observed results and limits: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Local fallback: `.\start.ps1 -Port 8011`, then http://127.0.0.1:8011.
+> If the page is slow, free hosting is waking up (~60 seconds).
 
-0.5.1 adds UI-only judge guidance and clearer next steps. Loading an example creates an **unsaved working draft**, with no analysis, baseline, approval or quotation until the corresponding action is clicked. Walkthrough progress uses a separate browser key and never enters the workspace or evidence chain. Export existing work before replacing it. Reload before the first analysis can lose an unsaved draft; start the example again to restore its text.
+Source version: **0.5.2**. Live URL: https://briefready-mvp.onrender.com. Hosted deployment for this project is manual on its free-tier Render service. At review time open [/openapi.json](https://briefready-mvp.onrender.com/openapi.json) and read **info.version**; do not infer the hosted version from source, a push, or an earlier observation. This task does not contact or poll the live site. **CI not checked by this task; result TO BE CONFIRMED.**
 
-Last full local run for this change: **272/272 passed, zero failures/errors/skips (JUnit 690.04s; BRIEFREADY_E2E=1)**. The preceding unchanged baseline passed **258/258** (485.11s). **CI not checked by this task.** The last recorded hosted smoke check observed **0.5.0** on 16 December 2026, with health/version/rules-only analysis PASS. It is prior-release evidence, not a claim that hosted 0.5.1 or the hosted UI has been verified; the post-push release watch checks OpenAPI before reporting the new version.
+Latest local full suite: **273/273 passed, zero failures/errors/skips (JUnit 597.38s)** with BRIEFREADY_E2E=1. The preceding unchanged 0.5.1 baseline passed **272/272**; that is historical local evidence, not CI or a hosted check.
+
+The guided example loads an **unsaved working draft** with no analysis, baseline, approval or quotation until its action is clicked. Progress uses a separate key, outside the workspace and chain. Export existing work before replacing it. Reload before the first explicit analysis/save can lose a draft; start the example again to restore its text.
 
 - **Probabilistic clarification:** explains next questions using labelled expert assumptions, separate answer review and deterministic fallback; enquiry availability remains open until its own answer is reviewed.
 - **Temporal evidence integrity:** preserves stable identities and source/answer/review lineage, verifies the SHA-256 event/state chain, and previews/verifies JSON import before explicit replacement.
@@ -24,7 +27,7 @@ BriefReady helps freelance web developers turn client messages into reviewed bri
 
 The app uses HTML/CSS/JavaScript, FastAPI, Pydantic, NetworkX and optional server-side Gemini. No registration or database is needed for the guest demo.
 
-Previous 0.5.0 release evidence: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Source: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Live URL: https://briefready-mvp.onrender.com. The user confirmed hosted OpenAPI info.version **0.5.0** on **16 December 2026**. The fresh automated check at **2026-12-16T14:51:14.079067+00:00** also observed exact version **0.5.0**: health **PASS**; version 0.5.0 **PASS**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This is a rules-only HTTP smoke check, not Gemini inference, a hosted UI audit or independent human validation. Older hosting evidence in DEPLOYMENT.md is historical. Free hosting can take about a minute to wake; this is not a latency guarantee.
+Source: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). [Release checklist](docs/RELEASE_CHECKLIST.md) describes the owner's manual Render deployment and review; no hosted version is asserted here.
 
 ## Start on this computer
 
@@ -61,7 +64,7 @@ For AI, configure `GEMINI_API_KEY` in the server environment using your local se
 
 Observed rules-only output for the exact detailed request: **3 Confirmed / 5 Unclear / 7 Missing**, with scenario comparison available. Top questions: online purchase versus browsing; agreed budget; exact launch date/review milestones. Approximate budget and festive-season timing do not settle precise terms.
 
-The exact change produces **six unresolved proposals**: Additional request = Unclear; authentication, cart, payments, design and pages = Potential scope expansion. Before manual review: pending 0 additions/removals/modifications/exclusions and 6 unresolved; approved net 0. The generic acknowledgement row and conservative design suggestion need manual review; they are not hardcoded away. The page amount is a fixed reviewed line item, not a per-page automatic calculation.
+The exact change produces **six unresolved proposals**: Additional request = Unclear; authentication, cart, payments, design and pages = Potential scope expansion. Before manual review: pending 0 additions/removals/modifications/exclusions and 6 unresolved; approved net 0. The ScopeGuard guide offers example choices as plain text only: login/cart/card payments/extra pages as Scope expansion, colour as Included revision. A generic Additional request may remain Unclear and uncharged; unresolved items still block approval. No classification or charge is auto-selected. The generic acknowledgement row and conservative design suggestion need manual review; they are not hardcoded away. The page amount is a fixed reviewed line item, not a per-page automatic calculation.
 
 The **original** secondary sample, original text and original rates remain unchanged. Its auth/cart/payment example still totals **INR 46,000**, or **INR 44,400** with a 10% discount on additional work. This differs from the detailed example with extra page work. See the demo script for explicit fictional review choices; no result is forced by the guide.
 
@@ -98,14 +101,14 @@ The root opens Overview; workspace links have shareable hash routes and native h
 
 After applying an answer, review it in Brief. Mark it Confirmed and explicitly excluded if the client said no. Immediate generated dependencies and questions update; dependent features remain unconfirmed. Older saved analyses without a rule pack show a re-analysis notice. Export before replacing analysis.
 
-See the historical [upgrade plan](BriefReady_MVP/PREDEPLOYMENT_PLAN.md) and [upgrade assessment](BriefReady_MVP/UPGRADE_REPORT.md). General semantic accuracy remains unproven. [DEPLOYMENT.md](BriefReady_MVP/DEPLOYMENT.md) records historical hosting evidence; the previous 0.5.0 live check is recorded above; CI remains **not checked by this task**.
+See the historical [upgrade plan](BriefReady_MVP/PREDEPLOYMENT_PLAN.md) and [upgrade assessment](BriefReady_MVP/UPGRADE_REPORT.md). General semantic accuracy remains unproven. [DEPLOYMENT.md](BriefReady_MVP/DEPLOYMENT.md) records historical hosting evidence; check current hosted **info.version** at review time after manual deployment; CI remains **not checked by this task**.
 
 ## Current design
 
 Open http://127.0.0.1:8010/?design=editorial#overview. Black/gold is the default. Footer Appearance offers petrol/copper, oxblood/parchment and a reduced-motion option. The header contains only the three modules and theme control; Request/Decisions/Brief are contextual workspace steps. Headings/body use locally served Newsreader and Instrument Sans. See [DESIGN_REVISION.md](BriefReady_MVP/DESIGN_REVISION.md) for details. Earlier purple-theme notes describe the previous design.
 
 
-Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is implemented local integrity work; the fresh live check now observes **0.5.0**. Import behaviour is covered by the local tests; this HTTP smoke check did not exercise the hosted import UI.
+Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is implemented local integrity work. Import behaviour is covered by local tests; hosted behavior and version require review after manual deployment, not inference from source.
 
 
 The [offline evaluation](evaluation/RESULTS.md) uses 32 AI-labelled synthetic projects with unchanged original 16/16 split membership and labels. The former held-out set informed **one later enquiry-availability policy fix**, so it is **no longer a clean test**. New-arm held-out **questions / missed decisions / labelled errors: 46 / 23 / 8 before -> 48 / 22 / 9 after**; development **57 / 12 / 0 -> 58 / 12 / 1**. One miss was corrected at the cost of extra questions and labelled errors. Original raw results remain preserved; three new regression projects are outside both splits. Priors and ranking formulas were not changed. Run `.\.venv2\Scripts\python.exe evaluation\run_eval.py` for a diagnostic rerun, not independent validation.

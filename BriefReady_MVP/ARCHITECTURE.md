@@ -1,6 +1,10 @@
-# Implemented architecture - 0.5.1
+# Implemented architecture - 0.5.2
 
-Local release metadata is **0.5.1** on main as of 16 December 2026. Runtime/development pins and hosting/container/CI configuration remain unchanged; see [release validation](RELEASE_VALIDATION.md) and [owner checklist](../docs/RELEASE_CHECKLIST.md). Earlier 0.4.x descriptions are preserved in the linked historical archive, not asserted as the prepared version or live hosting.
+Local release metadata is **0.5.2** on main as of 16 December 2026. Runtime/development pins and hosting/container/CI configuration remain unchanged; see [release validation](RELEASE_VALIDATION.md) and [owner checklist](../docs/RELEASE_CHECKLIST.md). Earlier 0.4.x descriptions are preserved in the linked historical archive, not asserted as the prepared version or live hosting.
+
+## 0.5.2 text and documentation freeze
+
+ScopeGuard's walkthrough description and one paragraph after comparison results explain cautious suggestions and manual example review. These are strings/DOM text only: no classification, selection or business handler is added. The new browser regression compares UI values against the real API response and checks byte-equivalent workspace state after guide navigation/reload. Version-only metadata/fingerprints advance to 0.5.2. Hosted deployment is owner-operated manually; check /openapi.json info.version at review time. No live probe or CI result is claimed by this task.
 
 ## 0.5.1 judge presentation boundary (16 December 2026)
 

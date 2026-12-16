@@ -111,3 +111,10 @@ Make the supplied detailed Boutique Website text the landing example while retai
 Real rules-only execution is deliberately not tuned: 3 Confirmed / 5 Unclear / 7 Missing, scenario alternatives present; six tentative change rows include a generic Additional request and conservative design expansion suggestion. Document these weaknesses rather than removing rows or manufacturing approval. Demonstration classification/amount choices are explicit presenter decisions, not extraction results. Keep assumptions, synthetic evaluation/reused held-out limits, external checkpoint/trust limits, legacy uncertainty, curated matching, Docker and scripted-Chromium limits, and missing independent human validation.
 
 Acceptance: 272/272 passed, zero failures/errors/skips (JUnit 690.04s; BRIEFREADY_E2E=1); all 258 baseline IDs retained plus 14 new UI cases. See JUDGE_JOURNEY_VALIDATION.md. No independent validation or CI result is inferred.
+
+
+## 0.5.2 - text-only walkthrough and release-truth freeze
+
+Add the exact requested manual ScopeGuard review hint and generic Additional request explanation without setting any classification, selection or workspace field. Preserve all analysis, ranking, priors, integrity, drift, commercial and stale-quote behavior. Add one browser check against real API suggestions and version-only release metadata checks. Use source/hosted separation: owner deploys manually in Render and reads current info.version at review time; this task never polls production. Missing team, roadmap, label review, tester and CI facts stay TO BE CONFIRMED; no independent human validation exists yet. Preserve the eight limits and diagnostic evaluation caveats. Archive the previous detailed test report rather than reusing old hosted snapshots as current truth.
+
+Acceptance: 273/273 passed, zero failures/errors/skips (JUnit 597.38s) with BRIEFREADY_E2E=1; all 272 preceding cases retained plus one new exact-hint/no-auto-classification browser regression. CI not checked by this task. No production contact or deployment poll.

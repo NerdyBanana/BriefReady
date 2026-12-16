@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+
+- Add manual ScopeGuard walkthrough/classification hints and freeze release documentation with source/hosted version separation; preserve all analysis, ranking, integrity, drift and pricing logic.
+
 ## 0.5.1 — 16 December 2026
 
 - Add the exact detailed judge example, separate seven-step walkthrough progress and helpful action/empty-state copy; preserve all analysis, ranking, integrity, drift and pricing logic.

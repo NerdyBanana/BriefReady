@@ -173,6 +173,36 @@ def test_empty_states_and_prerequisites_offer_real_next_steps(page):
     assert state(page)['versions'] == [] and state(page)['quote'] is None
 
 
+def test_scopeguard_hint_is_text_only_and_preserves_suggested_classifications(page):
+    hint = 'The app suggests cautiously. You decide: for this example, review login, cart and card payments and the three extra pages as Scope expansion, and the colour change as Included revision. Then continue to ScopePrice.'
+    explanation = "An extra generic 'Additional request' row can appear for wording the rules do not recognise. Review it or leave it Unclear; Unclear items are never charged."
+    start(page); page.locator('#analyze').click()
+    expect(page.locator('#requirements .req').first).to_be_visible()
+    nav(page, 'brief'); page.locator('#reviewed').check(); page.locator('#baseline').click()
+    expect(page.locator('#scope')).to_be_visible()
+    page.locator('#loadExampleChange').click()
+    with page.expect_response('**/api/compare') as response:
+        page.locator('#compare').click()
+    suggested = response.value.json()['changes']
+    expect(page.locator('#changes .req')).to_have_count(len(suggested))
+    before = state(page)
+    expected = [(row['key'], row['classification']) for row in suggested]
+    assert [(row['key'], row['classification']) for row in before['changes']] == expected
+    assert all(not row['selected'] for row in before['changes'])
+    assert before['quote'] is None and len(before['versions']) == 1
+    assert next(row for row in before['changes'] if row['title'] == 'Additional request')['classification'] == 'Unclear'
+    page.locator('#expandWalkthrough').click(); visit(page, 'ScopeGuard')
+    expect(page.locator('#judgeGuideSteps [data-step="4"]')).to_contain_text(hint)
+    expect(page.locator('[data-explains=changes]')).to_have_text(explanation)
+    visit(page, 'ScopePrice'); visit(page, 'ScopeGuard')
+    assert state(page) == before
+    assert page.locator('#changes select').evaluate_all('(nodes)=>nodes.map(n=>n.value)') == [label for _, label in expected]
+    page.reload()
+    expect(page.locator('[data-explains=changes]')).to_have_text(explanation)
+    assert state(page) == before
+    assert page.evaluate('EvidenceChain.verify(s).ok')
+
+
 def test_real_detailed_example_full_explicit_journey_and_observed_output(page):
     requests = []
     page.on('request', lambda req: requests.append(json.loads(req.post_data)) if '/api/' in req.url else None)

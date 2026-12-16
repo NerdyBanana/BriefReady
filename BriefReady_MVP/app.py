@@ -18,7 +18,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict, field_validator
 
-app = FastAPI(title='BriefReady', version='0.5.1')
+app = FastAPI(title='BriefReady', version='0.5.2')
 ROOT = Path(__file__).parent
 
 NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,

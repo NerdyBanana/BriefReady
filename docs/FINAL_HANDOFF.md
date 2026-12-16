@@ -1,18 +1,18 @@
-# BriefReady 0.5.0 - Final handoff
+# BriefReady 0.5.2 - Final handoff
 
-Live URL: https://briefready-mvp.onrender.com. The user confirmed hosted OpenAPI info.version **0.5.0** on **16 December 2026**. The fresh automated check at **2026-12-16T14:51:14.079067+00:00** also observed exact version **0.5.0**: health **PASS**; version 0.5.0 **PASS**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This is a rules-only HTTP smoke check, not Gemini inference, a hosted UI audit or independent human validation.
+Source version: **0.5.2**. Live URL: https://briefready-mvp.onrender.com. Hosted deployment for this project is manual on its free-tier Render service. At review time open [/openapi.json](https://briefready-mvp.onrender.com/openapi.json) and read **info.version**; do not infer the hosted version from source, a push, or an earlier observation. This task does not contact or poll the live site. **CI not checked by this task; result TO BE CONFIRMED.**
 
-Last complete local preflight: **258/258 passed**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). That is retained evidence from the preceding release task; the full suite was not rerun for this documentation-only update. Application and test files remain unchanged. No push, deployment or merge is performed to change application code in this documentation-only task.
+Latest local full suite: **273/273 passed, zero failures/errors/skips (JUnit 597.38s)** with BRIEFREADY_E2E=1. The preceding unchanged 0.5.1 baseline passed **272/272**; that is historical local evidence, not CI or a hosted check.
 
 ## Product and user journey
 
 BriefReady helps freelance developers preserve a client's request, clarify decisions, record reviewed scope, compare later changes and explain a manually reviewed quotation. It combines a FastAPI API with vanilla JavaScript, local CSS/SVG and a browser-local guest workspace. It has no project database, account requirement, shared storage or payment processor. It is English-first with INR pricing.
 
-1. Give the project a name, paste an anonymised request and analyse it. Browser Gemini consent is off by default; direct API callers must send use_ai=false for rules-only extraction.
+1. Click **Start guided example** and follow the seven-step walkthrough, or give your own project a name and paste an anonymised request. Click Analyse yourself; loading the example is an unsaved draft, not a baseline or quotation. Browser Gemini consent is off by default; direct API callers must send use_ai=false for rules-only extraction.
 2. Inspect exact source quotations, Confirmed/Unclear/Missing records, exclusions and graph connections. Source offsets count Unicode code points; highlighting safely handles JavaScript UTF-16.
 3. Explore hypothetical interpretations and record clarification answers. Review answers separately. Planning review changes the next-question queue, not agreed scope or price.
 4. Review the brief, acceptance criteria and commercial terms. Explicitly record the user's account of agreement to save a baseline. Unresolved decisions can remain pending; this is not independently authenticated client approval.
-5. Compare a new request in ScopeGuard. Review operations, possible matches, classification, source basis and pending drift. Uncertain matches stay Unclear.
+5. Compare a new request in ScopeGuard. Review operations, possible matches, classification, source basis and pending drift. The plain-text guide suggests login/cart/card payments/extra pages as Scope expansion and colour as Included revision for the fictional example; the app does not select them. An extra generic Additional request may stay Unclear and uncharged. Uncertain matches stay Unclear; unresolved classifications still block approval.
 6. Use ScopePrice to select reviewed extras and calculate a quotation from configured amounts/hours/rates using Decimal. Record an explicit approval or rejection. Relevant edits invalidate stale quotations; rejected/pending proposals stay outside approved totals.
 7. In History, inspect lineage, verify the chain, copy/download its head outside this browser, review scope tabs, and export or explicitly import a verified workspace. Export before clearing browser data or downgrading.
 
@@ -51,7 +51,7 @@ The offline package has 32 AI-labelled synthetic projects with unchanged 16/16 o
 
 The named-slot availability miss was corrected, with extra questions and labelled errors on other original enquiry labels. No further tuning or relabelling followed that inspection. Probability scores apply only to modelled forecasts actually used; small synthetic, correlated samples do not establish population calibration. Equal/worse categories in the detailed report compare with the frozen old checklist, not necessarily with the before-fix planner.
 
-Last complete suite: 258 passed with BRIEFREADY_E2E=1, including the original 242 cases plus 16 new checks for availability review, release checking, secret-scan behaviour and newline portability. Tests include tampering, checkpoint limits, verified import/refusal/migration, Unicode spans, stale writes, commercial isolation, drift reversals/reload, and visible Round 3 keyboard/contrast/touch/reduced-motion states. This is local regression evidence, not a judge-score guarantee. The complete current case ledger and fresh documentation-only rerun are linked from TEST_REPORT.md.
+Latest local full suite: **273/273 passed, zero failures/errors/skips (JUnit 597.38s)** with BRIEFREADY_E2E=1. The preceding unchanged 0.5.1 baseline passed **272/272**; that is historical local evidence, not CI or a hosted check. Tests cover tampering, checkpoint limits, verified import/refusal/migration, Unicode spans, stale writes, commercial isolation, drift reversals/reload, guide state/action isolation and scripted keyboard/contrast/touch/reduced-motion states. Local tests do not establish hosted behavior, independent accuracy or a judge score. See BriefReady_MVP/TEST_REPORT.md for the current run and explicitly archived historical counts.
 
 ## Consolidated limits
 
@@ -86,21 +86,21 @@ Items: **TO BE CONFIRMED**. Owners: **TO BE CONFIRMED**. Target dates: **TO BE C
 
 ## Release truth and operations
 
-Live URL: https://briefready-mvp.onrender.com. The user confirmed hosted OpenAPI info.version **0.5.0** on **16 December 2026**. The fresh automated check at **2026-12-16T14:51:14.079067+00:00** also observed exact version **0.5.0**: health **PASS**; version 0.5.0 **PASS**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This is a rules-only HTTP smoke check, not Gemini inference, a hosted UI audit or independent human validation.
+Source version: **0.5.2**. Live URL: https://briefready-mvp.onrender.com. Hosted deployment for this project is manual on its free-tier Render service. At review time open [/openapi.json](https://briefready-mvp.onrender.com/openapi.json) and read **info.version**; do not infer the hosted version from source, a push, or an earlier observation. This task does not contact or poll the live site. **CI not checked by this task; result TO BE CONFIRMED.**
 
-Historical release watch: the earlier 15-minute watch observed a healthy 0.4.0 service and no rollback was used. The fresh 0.5.0 observation above supersedes that earlier pending/unverified hosted-version status; it does not rewrite the earlier observation. The exact deployed Git commit and CI result were not inspected; no green CI result is claimed.
+After publishing source, the owner triggers deployment manually in Render, waits for its build, then checks /openapi.json info.version and optionally runs the existing smoke checker. A repository version or passing local test is not deployment proof. No current hosted version, deployed Git SHA, live AI inference or green CI is claimed here.
 
-The existing Render native service uses BriefReady_MVP, pinned requirements, Uvicorn and /health. Docker and CI definitions still target the same files/pins; their live execution is not inferred. The release checklist records the source pushes, current confirmed 0.5.0 HTTP checks, earlier watch as history, and unused rollback procedure. Export guest data and keep the head outside the browser before release or downgrade. No new infrastructure, account or database is required.
+The existing native service uses BriefReady_MVP, pinned requirements, Uvicorn and /health. Docker and CI definitions still target the same files/pins; actual execution is not inferred. Export guest data and retain its head outside the browser before release or downgrade. A deployment rollback does not restore browser-local data. No new infrastructure, account or database is required. The release checklist provides manual deployment/review and cautious historical rollback instructions.
 
 ## Reading and proof index
 
 - [README.md](../README.md): current version, features, limits and open confirmation fields.
 - [ARCHITECTURE.md](../BriefReady_MVP/ARCHITECTURE.md): implemented ownership and boundaries.
-- BriefReady_MVP/TEST_REPORT.md and TEST_CASE_RESULTS.md: latest local run and complete case ledger; old 154/130-case figures are historical.
+- BriefReady_MVP/TEST_REPORT.md: latest local run and new-test proof; TEST_CASE_RESULTS.md retains the earlier case ledger, with 154/130-case figures explicitly historical.
 - evaluation/RESULTS.md and after_fix/results.json: preserved before/after diagnostic evidence; run python evaluation/run_eval.py with existing development dependencies for a rerun.
 - CLARIFICATION_METHOD.md, INTEGRITY_FORMAT.md and SCOPE_DRIFT_METHOD.md: probability, byte-format, trust, counting and dependency limits.
 - [DEMO_SCRIPT.md](DEMO_SCRIPT.md): three-minute fictional-data demonstration with a limit per improvement.
-- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md): recorded release observations and owner commands; CI was not checked by this task.
+- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md): manual deployment/review and rollback commands; CI was not checked by this task.
 - evaluation/LABEL_REVIEW.md and docs/TESTER_NOTES.md: review/testing records awaiting real facts.
 - [DOCS_TRUTH_PASS.md](DOCS_TRUTH_PASS.md): disposition of all 17 audited stale claim groups.
 - [Historical handoff source](history/HANDOFF_2026-12-14.txt): original source retained beneath a dated historical banner. It must not be used as current feature status.
