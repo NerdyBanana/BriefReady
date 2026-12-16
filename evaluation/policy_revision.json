@@ -4,6 +4,6 @@
   "reason": "Task 6 authorised enquiry availability retention; held-out informed this fix and is no longer a clean test. Only policy and release version metadata may differ.",
   "overrides": {
     "BriefReady_MVP/static/clarification.js": "ce85ae258d1480b2a8887da9b2c2c3b56fbb4d01e1cf92fbedd39521a5d3a4e8",
-    "BriefReady_MVP/app.py": "78606e7f6002ee671c6ee2189bea0fd2c720d35170077d96d4d0c18197477503"
+    "BriefReady_MVP/app.py": "68ce1ad47dacd8f234c84024c7fe0a6a65b976f9180688121454e9ea1d128502"
   }
 }

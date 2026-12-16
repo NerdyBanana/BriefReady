@@ -1,3 +1,17 @@
+# Judge journey 0.5.1 — 16 December 2026
+
+Fresh full local run: **272/272 passed, zero failures/errors/skips (JUnit 690.04s; BRIEFREADY_E2E=1)**. The unchanged baseline was **258/258** (pytest 485.11s). All 258 baseline test IDs remain present and pass; 14 new Playwright cases cover exact intake, seven-step navigation, action isolation, progress persistence without workspace writes, hide/restart, replacement cancellation, stale-quote protection, storage failure, actionable empty states, keyboard focus, mobile touch/overflow, all six theme contrasts and reduced motion. One existing Starlette/HTTPX deprecation warning remains. JUnit: `test-results/judge-final.xml`; baseline: `test-results/judge-baseline.xml`. **CI not checked by this task.**
+
+`tests/test_judge_journey.py::test_real_detailed_example_full_explicit_journey_and_observed_output` runs the exact original/change messages through the real local app with use_ai=false, and walks explicit baseline, classification, quotation, approval, verification, copy-head and drift-tab actions. It observes 3 Confirmed / 5 Unclear / 7 Missing, scenario alternatives, and six initially unresolved proposals. Saved/exported chain heads agree and guide progress never enters the workspace. The synthetic manual review choices and their limits are in [the demo](../docs/DEMO_SCRIPT.md) and [validation](JUDGE_JOURNEY_VALIDATION.md).
+
+Six core JavaScript files were compared with 59ff2ba and remain unchanged, including the original sample handler/text/rates. app.py differs only in version metadata; the frozen evaluation metadata fingerprint is updated accordingly without changing any case, label, rule, prior or historical result. The existing release checker now expects 0.5.1. Pattern-based secret scan passed; it is not an exhaustive guarantee. The post-push OpenAPI watch reports deployment separately; preceding hosted 0.5.0 evidence below is historical, not a claim that hosted 0.5.1 or its UI has been checked.
+
+No independent human validation has been supplied. Team contributions, owned/dated roadmap, label review and outside testers remain TO BE CONFIRMED. Every existing trust, calibration, coverage, Docker and scripted-Chromium limit remains applicable.
+
+---
+
+**Historical 0.5.0 release evidence below.**
+
 # Latest hosted 0.5.0 release truth
 
 Live URL: https://briefready-mvp.onrender.com. The user confirmed hosted OpenAPI info.version **0.5.0** on **16 December 2026**. The fresh automated check at **2026-12-16T14:51:14.079067+00:00** also observed exact version **0.5.0**: health **PASS**; version 0.5.0 **PASS**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This is a rules-only HTTP smoke check, not Gemini inference, a hosted UI audit or independent human validation.

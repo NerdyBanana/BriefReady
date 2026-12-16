@@ -1,6 +1,12 @@
-# Implemented architecture - 0.5.0
+# Implemented architecture - 0.5.1
 
-Local release metadata is **0.5.0** on main as of 16 December 2026. Runtime/development pins and hosting/container/CI configuration remain unchanged; see [release validation](RELEASE_VALIDATION.md) and [owner checklist](../docs/RELEASE_CHECKLIST.md). Earlier 0.4.x descriptions are preserved in the linked historical archive, not asserted as the prepared version or live hosting.
+Local release metadata is **0.5.1** on main as of 16 December 2026. Runtime/development pins and hosting/container/CI configuration remain unchanged; see [release validation](RELEASE_VALIDATION.md) and [owner checklist](../docs/RELEASE_CHECKLIST.md). Earlier 0.4.x descriptions are preserved in the linked historical archive, not asserted as the prepared version or live hosting.
+
+## 0.5.1 judge presentation boundary (16 December 2026)
+
+`static/judge-journey.js` loads after existing UI wrappers. Its exact synthetic intake replaces only the in-memory draft after the user's explicit click/confirmation; its change loader stages only textarea text. It delegates the existing input boundary on a subsequent explicit Compare/Calculate/Approve click, so existing stale-input/quote checks still run. It never calls analysis, save, calculation, baseline or approval handlers during guide navigation. The original sample handler, text, rates and engines remain byte-identical to the preceding release.
+
+Seven accessible step cards use separate `briefready-judge-walkthrough-v1` storage for visibility/current/completed progress. Actual UI actions, not navigation, mark completion. Progress is neither exported workspace data nor evidence. Unsaved intake/change drafts can be lost on reload; reload after saving analysis reconstructs the workspace and retains guide progress. Storage failures degrade to a notice. CSS reuses all six theme palettes, 44px controls, visible focus and reduced-motion settings. Empty-state additions explain existing results without generating any. API and smoke-check version metadata alone advance to 0.5.1; the evaluation source override records that metadata-only fingerprint change, with cases, ranking and priors frozen.
 
 ## Task 6 enquiry availability review (16 December 2026)
 

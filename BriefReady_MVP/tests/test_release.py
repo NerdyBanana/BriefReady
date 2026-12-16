@@ -33,7 +33,7 @@ def test_status_checker_failure_exit_and_explicit_provider_off(failure,monkeypat
         assert timeout==75
         if failure=='unavailable':raise OSError('Do not echo raw connection details')
         if req.full_url.endswith('/health'):data={'status':'broken' if failure=='health' else 'ok'}
-        elif req.full_url.endswith('/openapi.json'):data={'info':{'version':'0.4.0' if failure=='version' else '0.5.0'}}
+        elif req.full_url.endswith('/openapi.json'):data={'info':{'version':'0.4.0' if failure=='version' else status.VERSION}}
         else:
             assert json.loads(req.data)=={'text':status.TEXT,'use_ai':False}
             data={'ai':{'status':'success' if failure=='provider' else 'not_requested'},'requirements':[
@@ -56,7 +56,7 @@ def test_status_cli_reports_fail_without_echoing_credentials(capsys):
 
 
 def test_release_metadata_dependency_pins_and_deployment_paths():
-    assert TestClient(app).get('/openapi.json').json()['info']['version']=='0.5.0'
+    assert TestClient(app).get('/openapi.json').json()['info']['version']=='0.5.1'
     app_root=ROOT/'BriefReady_MVP'
     for filename in ['requirements.txt','requirements-dev.txt']:
         for line in (app_root/filename).read_text().splitlines():

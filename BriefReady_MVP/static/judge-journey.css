@@ -1,0 +1,31 @@
+/* Presentation only: progress is separate from the workspace. */
+.hero-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px;}
+.hero-actions .hero-cta {margin:0;}
+.hero-secondary {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:8px;}
+.hero-secondary a {min-height:44px;display:inline-flex;align-items:center;color:var(--muted);text-underline-offset:4px;}
+.judge-guide {margin-bottom:24px;}
+.judge-guide[hidden],.judge-guide [hidden] {display:none!important;}
+.judge-guide-header {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.judge-guide-header h2 {margin:0;font-size:26px;}
+.judge-guide-header .actions {margin:0 0 0 auto;gap:8px;}
+.judge-guide-header>.hint {margin:0;}
+.judge-steps {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:0;list-style:none;margin-top:16px;}
+.judge-current {margin-top:16px;}
+.judge-step {padding:16px;background:var(--input);border:1px solid var(--border);border-radius:10px;min-width:0;}
+.judge-step[aria-current=step] {border:2px solid var(--accent);}
+.judge-step h3 {font-family:Instrument Sans,system-ui,sans-serif;font-size:17px;font-weight:600;margin:6px 0;letter-spacing:0;}
+.judge-step p {font-size:14px;line-height:1.6;max-width:75ch;}
+.judge-step-state {font-size:12px;font-weight:600;color:var(--text);}
+.judge-guide button,.hero-actions a,.hero-secondary a,#loadExampleChange {min-height:44px;min-width:44px;}
+.judge-guide :is(button,[tabindex]):focus-visible,.hero-actions a:focus-visible,.hero-secondary a:focus-visible,#loadExampleChange:focus-visible {outline:3px solid var(--focus);outline-offset:4px;}
+#loadExampleChange {margin:0 0 12px;}
+.action-explainer {font-size:13px;line-height:1.6;margin:8px 0 16px;overflow-wrap:anywhere;}
+.actions>.action-explainer {flex-basis:100%;min-width:0;}
+@media(max-width:600px){
+ .judge-guide-header {align-items:flex-start;}
+ .judge-guide-header .actions {margin:0;width:100%;}
+ .judge-guide .actions button {padding:10px;font-size:13px;}
+ .judge-steps {grid-template-columns:1fr;}
+ .hero-actions {align-items:stretch;}
+}
+@media(prefers-reduced-motion:reduce){.judge-guide * {animation:none!important;transition:none!important;scroll-behavior:auto!important;}}

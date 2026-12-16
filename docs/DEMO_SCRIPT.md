@@ -1,40 +1,45 @@
-# BriefReady — three-minute Round 3 demonstration
+# BriefReady 0.5.1 — guided judge demonstration
 
-Presenter budget: 3 minutes, not a measured response-time promise. Use fictional approvals and anonymised synthetic text. Keep **Use Gemini** unchecked for repeatable local rules. Export any real workspace before the demo; never clear someone else's unsaved work.
+Budget: about three minutes of presenter actions, not a measured latency promise. Use fictional approvals only. Export existing work first. Open [the live app](https://briefready-mvp.onrender.com), or run `.\start.ps1 -Port 8011` and open http://127.0.0.1:8011. Existing free-hosting/waking notices apply; the app cannot show a notice before its scripts arrive.
 
-Preparation: from the repository root run `./start.ps1 -Port 8011` in PowerShell and open http://127.0.0.1:8011/#analysis. Start a disposable guest workspace. Prepare a damaged JSON copy using a rehearsal export: change only `integrity.events[0].payload.kind` to `demo.tampered`, preserving every hash and all other fields. Keep the original export. The verifier accepts a different workspace for read-only inspection. Open the app before presenting; the waking notice cannot appear before its HTML/JavaScript arrives.
+## 0:00–0:35 — Analyse and inspect evidence
 
-## 0:00–0:45 — useful next question, separate from agreement
+1. On Overview click **Start guided example**. Confirm replacement only if intentionally discarding the working draft. Project is **Boutique Website**, with the exact detailed Bengaluru boutique message. **Use Gemini** is OFF. Loading it has not analysed, saved or approved anything.
+2. Click **Analyse request** yourself. Observed rules-only output: **3 Confirmed / 5 Unclear / 7 Missing**. Approximate budget, quick launch and premium styling still need review. Scenario comparison is available in Decisions; no scenario is selected automatically.
+3. The guide advances to **Inspect evidence**. Click **Take me there**, then open **Evidence** under a requirement to inspect its actual quotation. Alternatively select a graph node in Decisions. Guide completion is an interaction reminder, not client agreement.
 
-1. In **Request**, name the project **Round 3 demonstration**, enter **Build a product catalogue.**, then click **Analyse request** → **Continue to clarification**.
-2. Under **Resolve the gaps**, open the ordering question's **bits · assumed information gain** disclosure. Point to the calculation and separate `/100` heuristic. Open **Catalogue journey · expert assumptions** to show its assumed scenario weights.
-3. In **Scenario answer for orders**, choose **Browse only**, then **Record scenario answer**. The answer is recorded but still Unclear. Click **Review scenario decision** in the recorded scenario card. Untouched checkout questions become irrelevant; no baseline, approval or charge is created.
+## 0:35–1:00 — Clarification win
 
-Win: a reviewed scenario narrows the next questions while evidence and commercial agreement remain separate.
+4. Click **Take me there** for **Questions**. Open the first question's **bits · assumed information gain** explanation. Point to assumed answer weights and the separate `/100` heuristic; show **Catalogue journey · expert assumptions** and **Defer question**.
+5. The first three questions from the untouched detailed message are: **Will customers buy online or only browse the catalogue?**, **What is the agreed budget?**, **What exact launch date and review milestones should we agree?**
+6. In **Scenario answer for orders**, choose **Other / undecided**, then click **Record scenario answer**. This records an unresolved answer. The separate **Review scenario decision** action exists for reviewed decisions; do not claim undecided resolved scope. No baseline or price changes.
 
-Limit: expert priors are assumptions; the availability policy fix used knowledge of the synthetic held-out result, so those reruns are no longer a clean test. Fresh independent labels and broader validation are still needed; see evaluation/RESULTS.md.
+Win: the next question has an inspectable reason and answer record, separate from agreement. Limit: priors are expert assumptions, not calibrated confidence; synthetic AI-labelled evaluation and the reused held-out set do not establish general accuracy.
 
-## 0:45–1:25 — detect a changed record
+## 1:00–1:45 — Baseline and pending drift win
 
-1. Click the footer **History** link (not the scope-comparison History tab). Point to **Local chain consistent** and the displayed hash. Click **Copy chain head** and paste it into **External checkpoint (SHA-256 head)**; also retain it in a separate text file outside browser storage.
-2. Click **Verify workspace**: expect **PASS** against that checkpoint. Open **Requirement lineage and event payloads**; select the ordering requirement in **Filter lineage** to show recorded source, answer and planning-review records separately.
-3. Under **Verify an exported workspace (read only)**, select the prepared damaged file. Expect **FILE FAIL**, identifying the first broken event. The current workspace stays intact. Do not use the replacement-import control for this step.
+7. Click **Take me there** for **Baseline**. Review brief and commercial terms. For this fictional exercise keep price **30000** and included revision events **2**, tick **I recorded the client's agreement**, then click **Save approved baseline**. Only this action records V1.0; unresolved requirements remain unresolved.
+8. In ScopeGuard click **Load example change request**, then **Analyse changes**. The loader stages the exact supplied login/favourites, cart/card payments, deep-green colour and three-extra-pages message; it does not save or compare it by itself.
+9. Before review, actual suggestions are **Additional request: Unclear**, and **Customer authentication / Shopping cart / Online payments / Design / Pages: Potential scope expansion**. Pending drift: **0 added, 0 removed, 0 modified, 0 exclusion changes, 6 unresolved**; approved net stays **0**. These are conservative suggestions. Inspect the generic Additional request's source: acknowledgement wording can produce an extra unresolved row and needs careful review.
+10. Open footer **History**, then **Latest approved → Pending** to show unresolved matching outside the agreement. Expand the guide's **Show all steps** to return to ScopeGuard. Review every row yourself. For this synthetic rehearsal only: classify the generic row **Clarification**, Design **Included revision**, and auth/cart/payment/pages **Scope expansion**. Record reasons. A clarification is retained in approved records if later approved; it is not automatically discarded as a non-deliverable. Real work requires its own agreement.
 
-Win: changing a retained event breaks verification without changing the working project.
+Win: pending/unresolved work stays outside approved scope and price, with source-backed downstream review after classification. Limit: coverage is curated; uncertainty is not a cost estimate, and graph size never sets price or effort.
 
-Limit: local hashes prove consistency only; an externally retained head can expose missing/rewritten history, but provides no client authentication, trusted timestamp or legal admissibility.
+## 1:45–2:20 — Explicit quote and approval
 
-## 1:25–3:00 — zero net change can still mean two events
+11. Click **Take me there** for **ScopePrice**. Review all amounts. Explicitly select auth **5000**, cart **4000**, payment **7000**, pages **1500**. Page pricing is one fixed reviewed line item, not automatically 1500 per page. A selected row without an amount correctly blocks calculation until a reviewed amount or classification is supplied.
+12. Click **Calculate quotation**. These fictional choices with no discount produce **47500** (30000 + 17500). It is a proposal only. Click **Record approved changes** and accept confirmation only for the demonstration. This creates V1.1; no payment is collected.
 
-1. Go to **BriefReady** → **Brief**. Leave unresolved requirements unresolved. Set **Agreed project price** to **30000**, **Included revision events** to **2**, and the approval note to **Fictional demonstration agreement: two no-charge revision events**. Check **I recorded the client's agreement** and click **Save approved baseline**.
-2. In **ScopeGuard**, enter **Add customer login.** → **Analyse changes**. Before classification, point to the unresolved pending match. For this fictional agreement explicitly choose **Included revision** in the change row. This is a presenter-recorded decision, not an AI approval.
-3. Click footer **History** → **Latest approved → Pending**. Expect one pending addition and a dashed **Pending proposal** badge. Open **Potential downstream effects**, then **Customer authentication → Access**. Show its double-border **Hypothetical downstream review** badge, **Source basis** and rule explanation. Approved net counts and agreement remain unchanged.
-4. Go to **ScopePrice** → **Calculate quotation**. Verify the total remains **₹30,000**, then **Record approved changes** and accept the explicit confirmation. Now the approved net count is **1**, recorded events **1**.
-5. In **ScopeGuard**, enter **Remove customer login.** → **Analyse changes** → explicitly choose **Included revision**. Go to **ScopePrice**, calculate, verify **₹30,000**, then explicitly record/confirm approval.
-6. In footer **History**, **Original → Latest approved** now shows **0 net requirement changes**, **2 recorded change events**, **2 approval transitions**. Open the scope **History** tab and expand both transitions to show their basis lines. Reload: counts and recorded prices stay the same. Use Left/Right, Home/End on the tab strip to switch with the keyboard.
+The secondary **Or load the original sample** remains unchanged. Its original auth/cart/payment demonstration totals 46000, or 44400 with a 10% discount on additional work. The detailed example adds a separate page line.
 
-Win: a reversal disappears from the net result but both reviewed events remain inspectable; pending proposals never enter approved totals.
+## 2:20–3:00 — Integrity win and history
 
-Limit: counts and downstream paths describe structural review effects, not effort, automatic work, charges or refunds; uncertain matches remain Unclear until separately reviewed.
+13. In History click **Verify workspace**: expect **PASS** for the unchanged chain. Click **Copy chain head** and retain it outside this browser. An external head is required to detect a later consistent rewrite or missing suffix; an ancestor anchors only its prefix.
+14. Open all three Scope comparison tabs: **Original → Latest approved**, **Latest approved → Pending**, **History**. Show separate net requirement counts, recorded event counts and approval transitions. Open an effect to read source/rule basis. The explicit synthetic review above yields **6 additions** in approved records, including the generic clarification row; these are structural records, not six automatic charges.
+15. Reload to show saved versions and guide progress. **Hide**, **Show walkthrough**, **Show all steps / Show current step only**, and **Restart walkthrough** affect only the separate guide key. Restart does not clear the project or re-run actions. An unsaved draft can be lost on reload before analysis/save; demonstrate reload after saving.
 
-If a first health/workspace request takes over five seconds after the page loads, the plain **Service may be waking up** notice appears without taking focus and clears when the operation finishes. It is a delay notice, not a diagnosis or uptime guarantee. Do not deliberately wait during the three-minute presentation; automated tests hold requests to demonstrate it deterministically.
+Win: source, answer, reviewed agreement and change history can be checked separately. Limit: hashes show local consistency only; they do not authenticate a client, provide trusted time or establish legal admissibility. Pre-chain history stays unverified.
+
+Optional tamper rehearsal: export JSON, copy it, and change only `integrity.events[0].payload.kind` to `demo.tampered`, preserving hashes. In **Verify an exported workspace (read only)** select that copy: expect **FILE FAIL** naming the first broken event; the workspace stays intact. Replacement import separately previews/verifies and requires confirmation. For add/remove reversal and broader rehearsal see [ROUND3_DEMO.md](../BriefReady_MVP/ROUND3_DEMO.md).
+
+No independent human validation is recorded yet. Scripted Chromium checks do not certify all accessibility or browsers. Docker execution and green CI are not established by this walkthrough. No new hosting, accounts or database are required.

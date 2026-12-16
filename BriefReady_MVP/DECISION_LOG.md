@@ -102,3 +102,12 @@ First held-out outcome: old/new questions 50/46, missed critical decisions 22/23
 
 
 Task 4 full suite: **231 passed, 0 failures, 0 errors, 0 skipped** (JUnit 341.104s). All 230 baseline cases remain present and passing, plus one subprocess evaluation/split-isolation test. Baseline before the task: 230 passed in 301.34s. One existing Starlette/HTTPX deprecation warning remains. Source/case freeze verified after the suite. The raw first held-out artefact is unchanged; no tuning or relabelling followed inspection. Package test details are in evaluation/VALIDATION.md.
+
+
+## Judge journey — 0.5.1 (16 December 2026)
+
+Make the supplied detailed Boutique Website text the landing example while retaining the original sample and price catalogue as a secondary choice. A separate DOM-only module owns exact example constants, seven-step guidance and its own progress key; no guide navigation saves or invokes business actions. The change loader stages DOM text, then explicitly requested business actions pass it through the existing input/save/stale-quote boundary. Engine files remain unchanged; app.py differs only in API version. The evaluation fingerprint override follows that metadata change without editing cases, original outcomes, priors or ranking.
+
+Real rules-only execution is deliberately not tuned: 3 Confirmed / 5 Unclear / 7 Missing, scenario alternatives present; six tentative change rows include a generic Additional request and conservative design expansion suggestion. Document these weaknesses rather than removing rows or manufacturing approval. Demonstration classification/amount choices are explicit presenter decisions, not extraction results. Keep assumptions, synthetic evaluation/reused held-out limits, external checkpoint/trust limits, legacy uncertainty, curated matching, Docker and scripted-Chromium limits, and missing independent human validation.
+
+Acceptance: 272/272 passed, zero failures/errors/skips (JUnit 690.04s; BRIEFREADY_E2E=1); all 258 baseline IDs retained plus 14 new UI cases. See JUDGE_JOURNEY_VALIDATION.md. No independent validation or CI result is inferred.

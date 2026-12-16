@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 — 16 December 2026
+
+- Add the exact detailed judge example, separate seven-step walkthrough progress and helpful action/empty-state copy; preserve all analysis, ranking, integrity, drift and pricing logic.
+
 ## 0.5.0 — 16 December 2026 (prepared locally, unpublished)
 
 - Deliver expert-assumption clarification, verified temporal evidence/import and cumulative scope drift with accessible comparison tabs.
