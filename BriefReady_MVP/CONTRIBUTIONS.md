@@ -1,3 +1,29 @@
+# Team and AI Assistance - 0.5.0
+
+16 December 2026 documentation update. Current facts below use only the supplied Task 7 disclosure. Historical planned roles below do not establish actual contributions.
+
+## Team contributions
+
+Team member names: **TO BE CONFIRMED**. Actual contribution per member: **TO BE CONFIRMED**. No completed human work, review, testing, presentation or deployment is attributed from a planned role or commit identity alone.
+
+## AI assistance supplied by the user
+
+- Claude (Anthropic): prompt-writing and review assistant for planning and auditing.
+- Codex: implementation, tests and documentation.
+- Gemini: optional extraction at runtime. It does not set prices or approve work.
+
+## Confirmations still required
+
+Label reviewer, cases actually reviewed, yes/no agreement per case, changes suggested and dates: **TO BE CONFIRMED**. Outside tester count, identity/role, confusion, likes, use intent and dates: **TO BE CONFIRMED**. CI result for 0.5.0: **TO BE CONFIRMED**. Live URL check: **TO BE CONFIRMED**.
+
+## Roadmap
+
+Post-Round-3 items, owners and target dates: **TO BE CONFIRMED**. See [ROADMAP.md](../docs/ROADMAP.md).
+
+---
+
+16 December 2026 - **Historical: superseded by 0.5.0, see README** (../README.md). Original dated claims below are retained as historical evidence, not current version, feature, test-count, CI or live-release status.
+
 # Contributions and AI assistance
 
 10 December 2026.

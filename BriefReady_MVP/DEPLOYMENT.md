@@ -1,3 +1,5 @@
+16 December 2026 - **Historical: superseded by 0.5.0, see README** (../README.md). Original dated claims below are retained as historical evidence, not current version, feature, test-count, CI or live-release status.
+
 # GitHub and Render deployment
 
 Deployed 10 December 2026. Live guest app: https://briefready-mvp.onrender.com. Public source: https://github.com/NerdyBanana/BriefReady. Free Python web service in Singapore, service ID `srv-dcctp6om7kps738dp2fg`, initial runtime source `3a82e359b13c067a99d6f28e41f115a0fa019eed`. No paid instance, disk or database was created.

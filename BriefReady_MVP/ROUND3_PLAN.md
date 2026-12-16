@@ -1,47 +1,25 @@
-# Round 3 commitments — implemented locally
+# Round 3 commitments - implemented in 0.5.0
 
-16 December 2026 update: the branch is merged into local **main** and version **0.5.0** is prepared, without push or deployment. [Release checklist](../docs/RELEASE_CHECKLIST.md) and [validation](RELEASE_VALIDATION.md) supersede the earlier local 0.4.1 delivery snapshot below. Enquiry availability now requires its own answer review; [evaluation](../evaluation/RESULTS.md) retains original labels/results and reports the informed before/after rerun without claiming clean holdout status.
+16 December 2026 documentation update. Local main contains all three commitments; application metadata is 0.5.0. The latest complete local suite has 258 passing cases; the documentation-only rerun is recorded in TEST_REPORT.md. Current remote CI result and live URL check: **TO BE CONFIRMED**. This pass does not push, merge or deploy.
 
-14 December 2026. Branch `codex/round3-commitments`, based on the tested 0.4.1 evaluation candidate. This is an unreleased local build; FastAPI version metadata remains 0.4.1. No public deployment, runtime dependency, account, database or hosting configuration was changed. The handoff's earlier open decisions are resolved by the user's implementation instructions.
-
-| Commitment | Delivered workflow | Contract / evidence |
+| Commitment | Implemented workflow | Evidence and limits |
 | --- | --- | --- |
-| Probabilistic clarification | Catalogue/booking scenarios, labelled expert priors, entropy/information gain, separate answer/planning review, conditional questions, undecided, overrides, deferral and deterministic fallback | [Method](CLARIFICATION_METHOD.md), eight synthetic project fixtures, browser tests |
-| Temporal evidence integrity | Stable IDs, typed state/review/approval/supersession links, canonical SHA-256 chain bound to workspace state, external-head checkpoints, read-only file verification, exact recovery export | [Format/trust model](INTEGRITY_FORMAT.md), hashlib vectors and adversarial tests |
-| Cumulative drift and downstream impact | Original-to-approved and approved-to-pending views, unique IDs, reversals/re-additions, page totals, transition history and source-backed cycle-safe paths | [Counting/path method](SCOPE_DRIFT_METHOD.md), multi-version/browser and ambiguity tests |
+| Probabilistic clarification | Labelled expert assumptions, conditional information gain, separate answer/planning review, override/defer, deterministic fallback; enquiry availability requires its own answer review | CLARIFICATION_METHOD.md; tests/test_round3_browser.py and tests/test_availability_regression.py; assumptions are uncalibrated |
+| Temporal evidence integrity | Stable IDs, source/answer/review/approval lineage, canonical SHA-256 event/state verification, external checkpoints, verified import with confirmation and legacy opt-in | INTEGRITY_FORMAT.md; tests/test_round3_browser.py and tests/test_workspace_import.py; no authentication/legal proof; legacy past unverified |
+| Cumulative drift and downstream paths | Original/latest/pending comparisons, separate net/events, three accessible tabs, version reconciliation, unresolved states and source/rule basis | SCOPE_DRIFT_METHOD.md; tests/test_visible_round3.py; curated structural prompts, no effort/price inference |
 
-An answer, drift count or impact path cannot approve work, select a charge or change an agreed price. Evidence, answers and reviews stay separate. Decimal pricing is unchanged; uncertain identity/classification stays Unclear. Hashing provides no client authentication or legal admissibility. Source highlighting converts Unicode code-point offsets.
+An answer, drift view or impact path never approves work, creates a charge or changes price. Source evidence, recorded answers and reviewed decisions remain separate. Pricing remains in the existing Decimal engine. Unicode code-point offsets are preserved and JS highlighting handles UTF-16.
 
-Use [ROUND3_DEMO.md](ROUND3_DEMO.md) for the repeatable demonstration, TEST_REPORT.md / ROUND3_VALIDATION.md for dated results, and DECISION_LOG.md for implementation decisions. The original commitments and validation goals below are retained for traceability.
+## Evaluation and evidence
 
-Still weak: independent prior calibration/user outcomes, broader domain/semantic coverage, guest durability and production abuse protection. No accounts, cross-device storage, payments or comprehensive accessibility/load certification were added. The synthetic evaluation compares the frozen Round 2 rebuild function with controlled manual answer review; it is not a user study or general accuracy claim. Local tests do not establish deployment/CI/container execution of this branch; public hosting was left untouched.
+There are 32 AI-labelled projects with unchanged 16/16 original split membership, plus three regression projects outside both splits. The former held-out set informed one later availability fix and is no longer clean. Held-out new-arm questions / missed / errors: **46 / 23 / 8 before -> 48 / 22 / 9 after**; development **57 / 12 / 0 -> 58 / 12 / 1**. Original labels/results remain intact. Priors and ranking formulas were not tuned. These are diagnostic counts, not a general accuracy claim.
 
-## 1. Advanced probabilistic clarification optimisation
+The older eight-project fixture comparison is historical development evidence, not the full evaluation package. The earlier claim that all product rules remained frozen applies only to Task 4; Task 6 explicitly changed the enquiry availability gate. See [the detailed evaluation](../evaluation/RESULTS.md).
 
-Replace fixed-priority ordering with explicit alternative states, conditional decisions and defensible answer probabilities. Use information gain only with stated probability sources; retain an undecided path, human override and deterministic fallback. Recompute relevant branches after reviewed answers.
+## Roadmap after Round 3
 
-User benefit: ask useful next questions and avoid irrelevant follow-ups while retaining critical decision coverage.
+Items, owners and target dates: **TO BE CONFIRMED**. No roadmap commitment was supplied. See [the confirmation template](../docs/ROADMAP.md). Independent review/testing, CI and live confirmation remain open fields, not completed results.
 
-Validation: project-separated labelled cases; compare questions asked at equal critical coverage with the Round 2 checklist; record calibration where probabilities are used. Report actual results rather than treating proposed targets as achievements.
+Use [the final handoff](../docs/FINAL_HANDOFF.md), [three-minute demo](../docs/DEMO_SCRIPT.md), [release checklist](../docs/RELEASE_CHECKLIST.md) and TEST_REPORT.md. Docker image build/run is unverified locally; accessibility checks are scripted Chromium only. All eight consolidated limits are in README.md.
 
-## 2. Temporal Requirement Evidence Graph with SHA-256 integrity verification
-
-Add typed/versioned requirements, source and answer evidence, approvals and supersession links. Canonicalise append-only events with schema version, previous hash and SHA-256 digest. Verify the chain and report altered/missing/reordered records, with appropriate privacy/redaction behaviour.
-
-User benefit: inspect requirement lineage, supporting evidence and decisions, with detectable accidental/local tampering.
-
-Validation: stable canonicalisation vectors, lineage reconstruction and deliberate event alteration/deletion/reordering. A fully rewritten and rehashed local chain is not independently authenticated. Do not promise legal admissibility or tamper-proof storage.
-
-## 3. Cumulative scope drift and downstream dependency impact
-
-Compute original-to-current approved and current-to-pending deltas using stable requirement identities. Deduplicate additions/removals/modifications; traverse active downstream paths with cycle protection and explain potential effects. Keep developer-reviewed effort and commercial decisions separate from graph counts.
-
-User benefit: see how small changes accumulate and which approved features may be affected before agreeing to further work.
-
-Validation: multi-version projects with reversals, re-additions, paraphrases, pending conflicts and cycles. Verify unique counts, reproducible paths, original/latest comparisons and no duplicate commercial application. Effort percentages require reviewed positive original estimates.
-
-
-Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](INTEGRITY_FORMAT.md) and [import validation](WORKSPACE_IMPORT_VALIDATION.md). This is local integrity work; no public deployment was changed.
-
-
-Task 4 adds the [frozen offline evaluation package](../evaluation/RESULTS.md): 32 synthetic AI-labelled projects, separate 16/16 development/held-out results, one-command runner and split-isolation test. This closes the missing evaluation-package artefacts; it does not establish independent calibration or broad NLP accuracy. Product ranking, priors, rules and UI remain frozen.
+16 December 2026 - **Historical: superseded by 0.5.0, see README** (../README.md). The complete earlier 0.4.1 branch snapshot, proposals and frozen-rules statement are retained in [the plan archive](../docs/history/ROUND3_PLAN_BEFORE_0_5_DOCS.md), not as current commitments.

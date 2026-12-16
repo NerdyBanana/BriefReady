@@ -1,3 +1,17 @@
+# Task 7 - documentation and release-truth verification
+
+16 December 2026: **258 passed, 0 failures, 0 errors, 0 skipped**, with BRIEFREADY_E2E=1. Pytest **364.20s**; JUnit **364.019s**, test-results/docs-truth-final.xml. All 258 test names/variants match the preceding release run. One existing Starlette/HTTPX deprecation warning remains. No application, ranking, prior, chain, drift, pricing, evaluation-case, deployment configuration or test file changed.
+
+[TEST_CASE_RESULTS.md](TEST_CASE_RESULTS.md) now lists all 258 actual cases and source contracts. Its old 154-case ledger is preserved under a historical banner; the 130-case records below are historical. Neither is presented as the current total. The [17-item disposition](../docs/DOCS_TRUTH_PASS.md) distinguishes corrected living claims from preserved historical sources.
+
+Team names/actual contributions, roadmap items/owners/dates, label review details, outside tester details, **CI result for 0.5.0** and **live URL check** remain **TO BE CONFIRMED** because no completed values were supplied. Local tests do not fill those human or remote fields. The user-supplied Claude/Codex/Gemini assistance disclosure is in CONTRIBUTIONS.md and README.md. No production probe, push, merge or deploy occurred in this task.
+
+The [updated handoff](../docs/FINAL_HANDOFF.md) and [PDF](../docs/FINAL_HANDOFF.pdf) describe all three improvements as implemented with the eight limits. The PDF was exported using the already installed hidden Word workflow, rendered with Poppler and visually inspected on all four pages. Text checks confirm the key version/counts, before/after figures, AI disclosure and TO BE CONFIRMED fields. Inherited personal author metadata is omitted. No new tooling was installed.
+
+---
+
+16 December 2026 - **Historical: superseded by 0.5.0, see README**. The dated earlier reports below are preserved as historical evidence, not current remote CI, hosted version or human validation.
+
 # Task 6 — 0.5.0 local release preparation
 
 16 December 2026: **258 passed, 0 failures, 0 errors, 0 skipped** with `BRIEFREADY_E2E=1` (pytest **336.59s**, JUnit **336.393s**, `test-results/release-final.xml`). All **242 baseline cases** remain present and passing, plus **16 new checks**. One existing Starlette/HTTPX deprecation warning remains. Focused policy and release checks also passed; the incomplete first full release run was stopped for the checksum newline fix and is not counted as acceptance.

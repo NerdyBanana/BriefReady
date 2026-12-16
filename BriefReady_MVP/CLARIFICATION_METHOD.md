@@ -1,5 +1,10 @@
 # Clarification planning v1
 
+Current 0.5.0 note (16 December 2026): the former held-out set informed one later availability fix and is no longer clean. The off-model retained availability prompt uses deterministic fallback. Current diagnostic held-out counts are 46 / 23 / 8 before -> 48 / 22 / 9 after; see ../evaluation/RESULTS.md. The eight-project table and no-tuning wording below are historical before-fix evidence, not current full-package counts.
+
+16 December 2026 - **Historical: superseded by 0.5.0, see README** (../README.md). Original dated claims below are retained as historical evidence, not current version, feature, test-count, CI or live-release status.
+
+
 The browser supports catalogue and booking models. Priors in `static/clarification.js` are **expert-set assumptions**, versioned commerce-expert-v1 and booking-expert-v1. They are not model confidence, historical frequencies, measured accuracy or calibrated probabilities. The commerce model distinguishes browse, enquiry, gateway/manual checkout and delivery/pickup. Booking distinguishes enquiry, calendar/platform and owner/team availability. Other / undecided is an unmodelled outcome with no fabricated probability.
 
 For each applicable question, deterministic answer partitions define `IG = H(states) - sum P(answer) H(states | answer)` in bits. Assumed answer distributions are sums of scenario weights; conditional weights renormalise after explicit planning review. The UI exposes the distributions, entropy and remaining expected entropy. The old 0–100 impact value remains a separate heuristic. Conflicts have a critical ordering override; explicit Ask this next and Defer remain available without dropping questions. Unknown domains, unsupported question partitions, invalid priors and incompatible decisions use labelled deterministic fallback. The user can choose the deterministic checklist directly.

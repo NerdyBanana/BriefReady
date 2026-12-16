@@ -1,3 +1,5 @@
+16 December 2026 - **Historical: superseded by 0.5.0, see README** (../README.md). Original dated claims below are retained as historical evidence, not current version, feature, test-count, CI or live-release status.
+
 # Evaluation upgrade - local release candidate 0.4.1
 
 Prepared 10 December 2026 on `improve/evaluation`. The deployed release and public `main` branch have not been changed by this upgrade. Preview: http://127.0.0.1:8011. This document describes a local candidate, not features already published at the Render link.

@@ -1,3 +1,5 @@
+16 December 2026 - **Historical: superseded by 0.5.0, see README**. Current summary: [README](../README.md). The original dated text is retained below and is not current feature, version, test-count, CI or live-release status.
+
 # Checklist audit: what is actually built
 
 Local candidate update: 0.4.1 adds reviewed custom-wording suggestions, explicit page-count deltas, polarity/fault fixes, progressive questions and immediate source readability. All 154 local checks pass. These changes have not been published; the audit's hosted 0.4.0 evidence below remains separate. See EVALUATION_UPGRADE.md and TEST_REPORT.md.

@@ -1,3 +1,5 @@
+16 December 2026 - **Historical: superseded by 0.5.0, see README**. Current summary: [README](../README.md). The original dated text is retained below and is not current feature, version, test-count, CI or live-release status.
+
 # Upgrade gate: target 8/10 before deployment
 
 The target is a defensible assessment of a local Round 2 MVP, not a guaranteed competition score. Public deployment remains on hold at the user's request. The supplied sexy_UI.txt is the visual brief; adapt its generic page/content examples to BriefReady rather than inventing predictions or measurements.

@@ -1,5 +1,7 @@
 # BriefReady 0.5.0 — local release checklist
 
+Current Task 7 confirmations - CI result for 0.5.0: **TO BE CONFIRMED**. Live URL check: **TO BE CONFIRMED**. No user-supplied result or deployment confirmation was provided; local tests and historical checks do not fill these fields.
+
 Prepared on 16 December 2026. No push, remote merge, Render setting change, production request or deployment was performed. This file describes steps for the owner to run later. Local `main` includes a clean fast-forward of `codex/round3-commitments`; no conflicts. Both `1e122b8` (evaluation baseline) and `1fdb6bf` (previous published commit per retained repository/handoff) are ancestors. The current Render dashboard/live commit was not rechecked; confirm the actual previous deployed SHA before release.
 
 ## Local acceptance

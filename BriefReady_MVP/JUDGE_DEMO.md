@@ -1,3 +1,5 @@
+16 December 2026 - **Historical: superseded by 0.5.0, see README**. Current summary: [README](../README.md). The original dated text is retained below and is not current feature, version, test-count, CI or live-release status.
+
 # BriefReady - two-minute demonstration
 
 For the implemented local Round 3 features use [ROUND3_DEMO.md](ROUND3_DEMO.md). The published-release walkthrough below is a historical Round 2 flow; local work has not changed public hosting.

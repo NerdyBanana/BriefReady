@@ -1,3 +1,5 @@
+16 December 2026 - **Historical: superseded by 0.5.0, see README**. Current summary: [README](../README.md). The original dated text is retained below and is not current feature, version, test-count, CI or live-release status.
+
 # Round 3 validation — 14 December 2026
 
 Local branch: `codex/round3-commitments`. Base: `1e122b8`. This report covers an unreleased local guest build, not deployment, hosted AI availability, CI/container execution or a guaranteed judge score. No new infrastructure, account, database, runtime dependency or pricing engine was introduced.

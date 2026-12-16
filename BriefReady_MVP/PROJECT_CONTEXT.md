@@ -1,3 +1,5 @@
+16 December 2026 - **Historical: superseded by 0.5.0, see README**. Current summary: [README](../README.md). The original dated text is retained below and is not current feature, version, test-count, CI or live-release status.
+
 # Project context
 
 Updated 10 December 2026. BriefReady targets freelance web developers and small agencies facing ambiguous briefs, scope expansion disguised as revisions, and extra-work pricing disputes. Its modules are BriefReady, ScopeGuard and ScopePrice.

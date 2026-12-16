@@ -1,3 +1,5 @@
+16 December 2026 - **Historical: superseded by 0.5.0, see README**. Current summary: [README](../README.md). The original dated text is retained below and is not current feature, version, test-count, CI or live-release status.
+
 # Round 2 status
 
 10 December 2026: published 0.4.0 guest MVP is verified at https://briefready-mvp.onrender.com, with public source and hosted Gemini. Local 0.4.1 on `improve/evaluation` has 154 passing tests and further scope/clarification fixes; it is not yet published. Preview: http://127.0.0.1:8011. See EVALUATION_UPGRADE.md. Earlier audit states below are retained as history.

@@ -1,12 +1,18 @@
-# BriefReady — guest MVP and Round 3 commitments
+# BriefReady 0.5.0
 
-Local **main** now includes `codex/round3-commitments` and the **0.5.0** release preparation. Start `./start.ps1 -Port 8011` and open http://127.0.0.1:8011. Follow [the three-minute demo](docs/DEMO_SCRIPT.md), [release checklist](docs/RELEASE_CHECKLIST.md) and [release validation](BriefReady_MVP/RELEASE_VALIDATION.md). The longer [Round 3 demo](BriefReady_MVP/ROUND3_DEMO.md) retains additional examples. This release is prepared locally; nothing has been pushed or deployed. API/OpenAPI metadata is 0.5.0. The availability fix used the former held-out result, so [before/after evaluation](evaluation/RESULTS.md) is diagnostic, not a clean held-out test.
+Local main contains the implemented Round 3 build with API/OpenAPI version **0.5.0**. Last complete local run: **258/258 passed**, zero failures/errors/skips; see [test report](BriefReady_MVP/TEST_REPORT.md) and [current case ledger](BriefReady_MVP/TEST_CASE_RESULTS.md). This documentation pass does not push, merge or deploy anything. Current remote CI and live release status are **TO BE CONFIRMED**; local tests do not establish either.
+
+- **Probabilistic clarification:** explains next questions using labelled expert assumptions, separate answer review and deterministic fallback; enquiry availability remains open until its own answer is reviewed.
+- **Temporal evidence integrity:** preserves stable identities and source/answer/review lineage, verifies the SHA-256 event/state chain, and previews/verifies JSON import before explicit replacement.
+- **Cumulative scope drift:** separates original-to-approved, approved-to-pending and history, with net/event counts and source-backed downstream review paths.
+
+Start `./start.ps1 -Port 8011` and open http://127.0.0.1:8011. Follow [the final handoff](docs/FINAL_HANDOFF.md), [three-minute demo](docs/DEMO_SCRIPT.md), [release checklist](docs/RELEASE_CHECKLIST.md) and [release validation](BriefReady_MVP/RELEASE_VALIDATION.md). The longer [Round 3 demo](BriefReady_MVP/ROUND3_DEMO.md) retains additional examples.
 
 BriefReady helps freelance web developers turn client messages into reviewed briefs, compare later requests with agreed scope, and propose itemised prices for additional work.
 
 The app uses HTML/CSS/JavaScript, FastAPI, Pydantic, NetworkX and optional server-side Gemini. No registration or database is needed for the guest demo.
 
-Live guest demo: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Public source: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Hosted guest, API, mobile, pricing and actual Gemini inference checks passed on 10 December 2026. Gemini is configured server-side; the consent switch enables it, and rules mode remains available. The free instance can take about a minute to wake after inactivity.
+Public URL reference: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Source reference: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Live URL check: **TO BE CONFIRMED**. CI result for 0.5.0: **TO BE CONFIRMED**. No current hosted-version, successful Gemini inference or green CI claim is inferred from these links. Older hosting evidence is retained as historical in [DEPLOYMENT.md](BriefReady_MVP/DEPLOYMENT.md). Free hosting can take about a minute to wake; this is not a latency guarantee.
 
 ## Start on this computer
 
@@ -56,11 +62,18 @@ If a sandbox redirects Playwright's cache, set `PLAYWRIGHT_BROWSERS_PATH` to the
 
 See [status](BriefReady_MVP/ROUND2_STATUS.md), [test report](BriefReady_MVP/TEST_REPORT.md), [architecture](BriefReady_MVP/ARCHITECTURE.md), [deployment](BriefReady_MVP/DEPLOYMENT.md), [Round 3 plan](BriefReady_MVP/ROUND3_PLAN.md), and [contributions](BriefReady_MVP/CONTRIBUTIONS.md).
 
-## Limits
+## Known Limits
 
-See [the complete 24-area feature audit](BriefReady_MVP/FEATURE_AUDIT.md) and [every collected test's expected/actual result](BriefReady_MVP/TEST_CASE_RESULTS.md). The core MVP is working locally, but the entire original proposal is not implemented.
+1. Priors are expert-set assumptions, not learned confidence or independently calibrated probabilities. The separate 0-100 heuristic is never a probability.
+2. Evaluation cases are AI-labelled synthetic projects without independent human review. The held-out set informed one later availability fix and is no longer clean; reruns do not establish general accuracy or real-user savings.
+3. Hashing checks local consistency; it does not authenticate a client, supply trusted time or establish legal admissibility.
+4. Consistent suffix truncation and full rewrite/re-hash require a previously retained external checkpoint to detect. An ancestor anchors only its prefix; later events remain local.
+5. Pre-chain legacy history is explicitly unverified. Migration cannot retrospectively authenticate earlier records.
+6. Matching and dependency coverage are curated and incomplete. Uncertain matches stay Unclear; structural counts and paths do not estimate effort or money.
+7. The 0.5.0 Docker image build/run is unverified locally because the engine was unavailable. Static configuration/pin checks do not prove container execution or green CI.
+8. Accessibility checks are scripted Chromium checks of exercised states, not comprehensive WCAG, screen-reader or cross-browser certification.
 
-Browser-local guest storage has no accounts, cross-device sync, authenticated sign-off or payments. Round 3 adds expert-assumption information gain, a replay-bound temporal hash chain with external-head checks, and cumulative scope/impact views. These do not approve work or change pricing. Priors are not independently calibrated; source substring checks establish traceability, not entailment. Canonical/curated matching stays limited, with no embeddings/NLI or general accuracy benchmark. A fully rewritten local chain needs an externally retained head to detect; hashing is not client authentication or legal proof. Structural counts/paths never infer effort or money. Readiness and the separate 0–100 priority remain heuristics. Significant AI assistance is disclosed in CONTRIBUTIONS.md.
+Storage remains browser-local guest: no accounts, cross-device sync, independently authenticated sign-off or payment collection. An answer, drift view or impact path never approves work, creates charges or changes price; the existing Decimal engine remains separate. The [feature audit](BriefReady_MVP/FEATURE_AUDIT.md) contains additional historical scope notes. The [case ledger](BriefReady_MVP/TEST_CASE_RESULTS.md) identifies the current 258-case run separately from preserved 154/130-case historical records.
 
 ## Interface preferences and reviewed graph updates
 
@@ -68,14 +81,30 @@ The root opens Overview; workspace links have shareable hash routes and native h
 
 After applying an answer, review it in Brief. Mark it Confirmed and explicitly excluded if the client said no. Immediate generated dependencies and questions update; dependent features remain unconfirmed. Older saved analyses without a rule pack show a re-analysis notice. Export before replacing analysis.
 
-See [the upgrade plan](BriefReady_MVP/PREDEPLOYMENT_PLAN.md) and [the upgrade evidence/assessment](BriefReady_MVP/UPGRADE_REPORT.md). The known neutral-negation failure was fixed, but general semantic accuracy remains unproven. Current hosting evidence is in [DEPLOYMENT.md](BriefReady_MVP/DEPLOYMENT.md).
+See the historical [upgrade plan](BriefReady_MVP/PREDEPLOYMENT_PLAN.md) and [upgrade assessment](BriefReady_MVP/UPGRADE_REPORT.md). General semantic accuracy remains unproven. [DEPLOYMENT.md](BriefReady_MVP/DEPLOYMENT.md) records historical hosting evidence; current live URL check and CI result remain **TO BE CONFIRMED**.
 
 ## Current design
 
 Open http://127.0.0.1:8010/?design=editorial#overview. Black/gold is the default. Footer Appearance offers petrol/copper, oxblood/parchment and a reduced-motion option. The header contains only the three modules and theme control; Request/Decisions/Brief are contextual workspace steps. Headings/body use locally served Newsreader and Instrument Sans. See [DESIGN_REVISION.md](BriefReady_MVP/DESIGN_REVISION.md) for details. Earlier purple-theme notes describe the previous design.
 
 
-Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is local integrity work; no public deployment was changed.
+Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is implemented local integrity work; current live publication remains **TO BE CONFIRMED**.
 
 
-The [offline clarification evaluation](evaluation/RESULTS.md) now covers 32 AI-labelled synthetic projects with a frozen 16/16 development/held-out split. Run `.\.venv2\Scripts\python.exe evaluation\run_eval.py` from this checkout. It reports misses and regressions, not a general accuracy claim; product rules, priors, ranking and UI were unchanged.
+The [offline evaluation](evaluation/RESULTS.md) uses 32 AI-labelled synthetic projects with unchanged original 16/16 split membership and labels. The former held-out set informed **one later enquiry-availability policy fix**, so it is **no longer a clean test**. New-arm held-out **questions / missed decisions / labelled errors: 46 / 23 / 8 before -> 48 / 22 / 9 after**; development **57 / 12 / 0 -> 58 / 12 / 1**. One miss was corrected at the cost of extra questions and labelled errors. Original raw results remain preserved; three new regression projects are outside both splits. Priors and ranking formulas were not changed. Run `.\.venv2\Scripts\python.exe evaluation\run_eval.py` for a diagnostic rerun, not independent validation.
+
+## Team and AI Assistance
+
+Team member names and actual contributions: **TO BE CONFIRMED**. No completed human work is attributed from planned roles or commit identity alone.
+
+- Claude (Anthropic): prompt-writing and review assistant for planning and auditing.
+- Codex: implementation, tests and documentation.
+- Gemini: optional extraction at runtime; it does not set prices or approve work.
+
+Label reviewer, cases actually reviewed, agreement per case, suggestions and review dates: **TO BE CONFIRMED** in [LABEL_REVIEW.md](evaluation/LABEL_REVIEW.md).
+Outside tester count, identity/role, confusion, likes, use intent and dates: **TO BE CONFIRMED** in [TESTER_NOTES.md](docs/TESTER_NOTES.md).
+See [contribution disclosure](BriefReady_MVP/CONTRIBUTIONS.md); earlier planned responsibilities remain historical, not verified contributions.
+
+## Roadmap
+
+Post-Round-3 items: **TO BE CONFIRMED**. Owners: **TO BE CONFIRMED**. Target dates: **TO BE CONFIRMED**. No new roadmap commitment was supplied.

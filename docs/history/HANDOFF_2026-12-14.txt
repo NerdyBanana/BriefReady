@@ -1,0 +1,276 @@
+16 December 2026 - Historical: superseded by 0.5.0, see README (../../README.md).
+Original source below is retained verbatim as historical content; current implementation is docs/FINAL_HANDOFF.md.
+
+BriefReady Final-Phase Handoff
+Team Murphy
+Product, user journey, technical baseline and final-phase commitments
+Prepared 14 December 2026
+Purpose and current position
+BriefReady is a working guest MVP for freelance web developers who need clearer client requirements, evidence for scope decisions and transparent prices for additional work. Read this handoff before choosing the final-phase scope. It records the existing product and proposes acceptance criteria for the three improvements committed during Round 2.
+Those three commitments are final-phase / Round 3 work: advanced probabilistic clarification, temporal evidence integrity, and cumulative scope drift with downstream impact. They are distinct from the smaller 0.4.1 local upgrade already implemented. No final-phase feature, deployment or infrastructure change is authorized or performed by this document.
+Baseline
+Current state
+Evidence
+Published 0.4.0
+Public guest app and Gemini are available.
+Rechecked 14 December: API version 0.4.0, health ok and successful synthetic Gemini inference.
+Local 0.4.1
+Implemented on improve/evaluation; not pushed or deployed.
+Commit 1e122b8; 154 tests passed on 10 December. Public main remains 1fdb6bf.
+Final phase
+Three substantial improvements are not yet implemented.
+Definitions retained in ROUND3_PLAN.md; proposed behaviour and decision points appear in this handoff.
+Live product: 
+briefready-mvp.onrender.com
+Public repository: 
+NerdyBanana/BriefReady
+Reading route: sections 1-3 explain the product and journey; 4-9 describe the build and its limits; 10-12 define the three final-phase improvements; 13-14 collect decisions, operating commands and source references.
+1. Product idea, users and scope
+A short client message often mixes explicit deliverables with subjective wording and unstated decisions. Later, the client may call new functionality a small revision. BriefReady connects the original wording, reviewed requirements, recorded agreement, requested change and proposed quotation so the freelancer can explain a decision.
+The three modules
+BriefReady: turn a pasted message into a reviewable brief, clarification questions, a deliverables checklist and a recorded baseline.
+ScopeGuard: compare a new request with the latest approved scope, show the evidence and let the user review the change category.
+ScopePrice: calculate additional charges from configured rates, hours and revision terms. A proposal changes the agreement only after explicit approval is recorded.
+Users and their jobs
+User
+Job the product supports
+Freelance developer
+Clarify expectations before quoting; protect agreed scope; explain additional work without relying on memory.
+Small agency or coordinator
+Use a consistent review process and inspect recorded project decisions. Shared collaboration is a future capability.
+Non-technical client
+Understand alternative interpretations, answer concrete questions and review the proposed commercial change through the freelancer.
+Boundaries of the current MVP
+The interface is English-first and pricing is INR-only. Starter domain rules cover business websites, catalogues/e-commerce, booking and some custom web concepts. This is one guest workspace per browser origin, not an authenticated multi-project service. The browser user records an account of approval; the product does not independently authenticate the client or create a verified signature.
+The product distinction is the connected evidence-and-review workflow. It does not claim a new ML algorithm, first-to-market status, measured reduction in disputes, or an independently verified accuracy percentage. The original Round 1 targets remain targets unless backed by new evidence.
+2. User journey before development
+Step 1: preserve the client request
+The freelancer opens the guest app, gives the project a name and pastes the original message. The request is retained exactly. The synthetic sample can be loaded for demonstration. Gemini processing is off by default in the browser; enabling it explicitly sends the text to Google. Direct API callers must pass use_ai=false when they require rules-only processing.
+Step 2: analyse and inspect evidence
+Analysis returns Confirmed, Unclear and Missing items. Known explicit exclusions remain separate from included deliverables. Concise quotations and Unicode source offsets connect extracted statements to the original text; full evidence clauses retain context. Missing decisions have no fabricated quotation. The result shows the actual processing mode and provider outcome.
+The user filters requirements and inspects the graph. Selecting a node exposes its source and status. Drag, pan, zoom, reset, filtering and keyboard controls support exploration; a readable connection list supplements the visual. The graph contains relevant decisions, not automatically approved future features.
+Step 3: explore interpretations and resolve gaps
+Catalogue and booking scenarios show different possible scopes. Selecting a simulation changes the illustration of possibilities, not the agreed deliverables or price. Other / undecided clears the simulation. The freelancer copies questions into their existing communication channel, records client answers and reviews the resulting requirements. No message is sent automatically.
+Recorded answers are separate, timestamped evidence. Applying them leaves the affected item Unclear until the user reviews it. Confirmed status and exclusion changes rebuild immediate domain branches. An untouched generated Missing item can be pruned when irrelevant; source, manual and answer evidence are retained.
+Step 4: save a reviewed baseline
+The freelancer edits requirement details, acceptance criteria, exclusions and terms: original price, included revisions, extra revision rate and hourly rate. A review checkbox and approval reference record the user’s account of agreement. The baseline captures the original request, reviewed records and terms as V1.0. Unresolved decisions can remain pending; the current product does not enforce a complete critical-decision exception policy.
+Application releases such as 0.4.1 are different from project versions such as V1.0 and V1.1. A baseline is a browser-local snapshot, not a cryptographically protected or independently authenticated contract.
+3. User journey during changes and handover
+Step 5: compare a new request
+The freelancer pastes the later request into ScopeGuard. The comparison uses the latest recorded approved requirements. Each change displays old and new wording, a suggested classification, an operation and an explanation. Canonical feature identities and curated aliases provide current matching; an unmentioned feature is not automatically an explicit exclusion.
+The user may review an item as Clarification, Included revision, Extra revision, Major modification, Scope expansion, Defect correction or an unresolved category. Negative/removal requests and mixed repair/new-work evidence require care. The user can change the suggestion and record a reason. Tentative categories cannot be approved as a resolved change.
+Step 6: review the proposal
+In ScopePrice, only eligible reviewed extras can be selected for charging. The user reviews the fixed amount or estimated hours and agreed hourly rate. Included revisions and defects stay nonbillable. The quotation shows the current agreement, additional work, discount and proposed total. No invoice, card payment, tax calculation or market-rate estimate occurs.
+Step 7: record approval or rejection
+Approval requires a current calculated quote, unchanged input fingerprint, resolved classifications and explicit confirmation. It appends a successor version such as V1.1, retaining earlier snapshots. A reviewed removal is retained as an exclusion; existing acceptance criteria are preserved when appropriate. A rejection stores the request and reason without changing agreed scope or price.
+Relevant edits invalidate the quote. Replay and duplicate-charge guards prevent accidental repeat application within the guest workflow. These controls are not a trusted multi-user financial ledger: a direct API caller can supply classifications and rates, and the browser data remains editable outside the UI.
+Step 8: inspect, reload and export
+History shows approved snapshots and rejected requests. Reload restores the workspace where browser storage is available. JSON export preserves the current workspace for inspection or backup; JSON import is not implemented. Clearing storage or changing browser/device can remove access to the workspace. Tabs on the same origin share state and stale writes are blocked with a reload warning.
+Two-minute demonstration
+Load the sample; show a source quote and graph decision; record the INR 30,000 baseline; compare the sample request; review authentication, cart and payment as expansions and colour as an included revision; calculate INR 46,000; record a demonstration approval; reload and inspect history. Actual classification review is part of the demonstration.
+4. Technical architecture and file ownership
+FastAPI serves both static assets and the API from the same origin. The browser owns the guest workspace and recorded versions. The server analyses supplied text and calculates quotes, retaining no project database. Optional Gemini inference is requested from the backend with a server-held credential.
+Component
+Owning source
+Responsibility
+API and domain logic
+BriefReady_MVP/app.py
+Pydantic schemas, rules, grounding, graph, comparison, rate limiting and Decimal prices.
+Guest state and workflow
+static/app.js
+Restore/save, answers, brief editing, baseline, review, quotations, approval/rejection, history and export.
+Graph interaction
+static/graph.js
+SVG layout, camera controls, selection, source inspector connections and accessible interactions.
+Layout and design
+static/index.html, style.css, editorial.css
+Routes, responsive views, progressive disclosure and current palette/type overrides.
+Preferences and UI
+static/preferences.js and ui.js
+Theme, palette, reduced motion, native help dialog, mobile menu and pre-paint preference application.
+Release and QA
+render.yaml, Dockerfile, .github/workflows/ci.yml, tests/
+Hosting configuration, container and automated verification.
+Request flow
+The browser posts text and processing choice to FastAPI. Rules create grounded candidates; optional Gemini adds schema-validated candidates; source checks and known-domain polarity constrain accepted output. NetworkX adds immediate decisions and heuristic question order. The browser then presents and stores the result. Comparison receives a supplied baseline rather than loading a server project. Pricing receives selected classified lines rather than deriving a cost from model output.
+Actual dependency baseline
+Runtime pins are FastAPI 0.166.0, Uvicorn 0.56.0, NetworkX 3.6.1 and Pydantic 2.14.4. QA uses pytest, HTTPX, Playwright and PyYAML. The configured model is gemini-3.1-flash-lite. Newsreader and Instrument Sans are served locally with their original OFL licences. No frontend build system, runtime font CDN, database or large local ML model is required.
+5. Data model and API contracts
+Record
+Important fields and meaning
+Requirement
+key, id, title, detail, status, excluded, quote, evidence and spans. Optional acceptance, origin and answer_evidence distinguish review from source.
+Analysis
+requirements, graph nodes/edges, questions, interpretations, actual mode/ai result and a knowledge rule pack for reviewed branch rebuilding.
+Version
+version, time, price, requirements, request or change, approvalNote and commercial terms. Later versions retain change/quote snapshots.
+Change
+Incoming detail/evidence, baseline_evidence, suggested and reviewed classifications, operation, reason, match method and optional local-candidate deltas/candidates.
+Quote and decision
+Decimal-string totals and charged lines; selected-item identity and pricing basis. Rejections retain the request, reason, referenced version and reviewed changes.
+Current API surface
+Route
+Inputs and result
+GET /health
+Reports service status, model and whether a key is configured. inference_verified=false is intentional: this endpoint does not perform inference.
+POST /api/analyze
+text and use_ai; returns requirements, exact spans, questions, graph, interpretations and actual provider status.
+POST /api/compare
+text, use_ai and baseline records; returns change evidence, classifications, operations and matching explanations.
+POST /api/price
+base, items, discount and remaining_revisions; returns base, additional, discount, proposed and charge records as decimal strings.
+Inputs use typed Pydantic validation, extra fields are rejected, and non-finite monetary values are prohibited. Text is limited to 10,000 characters; comparison baselines to 150 records; quote items to 100. API request bodies are limited to 256 KiB. Supported monetary inputs and proposed project totals are bounded at INR 100,000,000. The browser request timeout is 30 seconds; the provider call uses a 22-second timeout.
+Workspace storage uses briefready-mvp-v1; preferences use a separate key. Storage contains project text and review data, not an encrypted server account. Source offsets count Unicode code points. Any future highlighting must account for JavaScript UTF-16 indexing when processing emoji or other non-BMP characters.
+6. Requirement analysis and graph reasoning
+Grounded extraction pipeline
+Rules split clauses, recognise supported features and exclusions, and preserve unfamiliar text as an Unclear additional request. Rows are consolidated while retaining evidence. Conflicting inclusion/exclusion for one feature remains Unclear. Gemini is optional: the backend requests a constrained JSON response, validates it with Pydantic and accepts only quotations present verbatim in the supplied source. Known keys must also have supporting aliases in the quote.
+Rules anchor polarity for already recognised features so model suggestions do not reverse their exclusions. Unknown semantic mappings stay Unclear. Accepted provider-row counts need not equal new distinct output requirements because rules and provider results can overlap. Exact source matching establishes traceability, not a proof of entailment or complete extraction.
+Immediate dependency reasoning
+The domain pack maps features to decisions. A catalogue raises product-data ownership and whether purchase is needed; online ordering raises cart, payment and fulfilment; payment raises provider and refund decisions. These are prompts for agreement, not implied approved deliverables. Known exclusions suppress relevant branches; immediate decisions appear as Missing when unstated.
+The current heuristic priority is a fixed impact value plus a small descendant bonus, capped at 100; conflicts receive a high base priority. In code, priority = min(100, base impact + min(8, 2 x descendant count)), with conflict base 98. This number is an ordering heuristic, not a probability, calibrated confidence or measured information gain.
+Reviewed answers and interface
+Recorded answers keep their own text and timestamp. A manual status/exclusion review rebuilds immediate graph branches from the returned rule pack. Retained source, answer and edited records are preserved; only untouched generated Missing rows may disappear when irrelevant. Approved versions remain separate from the working draft.
+The interface uses charcoal/brass by default, with petrol/copper and oxblood/parchment alternatives and light/dark themes. The main header contains three modules; Request, Decisions and Brief are contextual steps. Source details, acceptance criteria and method information use disclosures. Reduced motion respects the operating-system preference. Advanced probabilistic clarification and temporal integrity are not implemented by these UI or graph features.
+7. ScopeGuard and the local 0.4.1 candidate
+Published comparison baseline
+ScopeGuard compares incoming recognised feature keys with Confirmed baseline records. Exact repeated evidence may be a clarification; an included broken feature may be a defect; a newly requested explicitly excluded feature may be expansion. Different wording on an included feature remains for revision review. An unmatched known feature is only potential expansion; an unknown custom statement remains Unclear. An absence is not an exclusion.
+Broad redesign is treated as a major-modification suggestion. Removal is reviewed separately and is not automatically charged or credited. Mixed repair and additional-work evidence remains unresolved. The user can override suggestions with a recorded reason. General embeddings, NLI and robust split/merge matching are not present.
+Implemented locally, not yet deployed
+Polarity and phrasing fixes: negative add/build/offer requests stay excluded with no positive add operation; supported member-login, card-payment and expanded page-count wording retain source evidence.
+Structured page changes: five agreed pages plus three more shows 5 agreed to 8 proposed, +3 pages. Explicit growth suggests expansion; reductions require review; conditional/range counts are not guessed. No per-page price is inferred.
+Reviewed totals persist: after approval the agreed page total becomes eight; a later addition of two compares against eight and proposes ten. The original request evidence remains distinct from the reviewed total.
+Custom wording candidates: shared lexical terms suggest an earlier custom deliverable. The key is unchanged until the user explicitly links it. Linking still leaves classification Unclear, clears the quote and never approves or bills work.
+Clarification and readability: concrete design/date/budget questions; first five priority questions visible with the rest expandable; source comparison is immediately readable without a fade.
+The candidate is commit 1e122b8 on improve/evaluation, with 154 passing local checks recorded on 10 December. It remains unpublished as of the 14 December repository check. It improves a narrow, testable set of behaviours; it does not complete any of the three advanced final-phase commitments.
+8. ScopePrice rules and worked examples
+The engine applies user-reviewed commercial terms. It does not infer effort from graph size, select market prices, negotiate a contract or take payment. Amounts use Decimal with ROUND_HALF_UP to paise; API totals are decimal strings.
+Rule
+Current behaviour
+Billable categories
+Only selected Scope expansion, Major modification or Extra revision lines can charge. Defects, included work and tentative categories contribute zero.
+Fixed / hourly
+Fixed uses the reviewed amount. Hourly uses positive developer-entered hours and an agreed rate. Missing/invalid hourly values are rejected.
+Revision event
+Remaining included allowance blocks extra-revision fees. Multiple features in one extra revision event share one agreed fee; inconsistent event rates are rejected.
+Discount and identity
+Discount applies to eligible additional work, not the original baseline. Duplicate charged item IDs or feature keys are rejected.
+Approval protection
+Relevant edits invalidate quotes. Stale inputs, unresolved classifications, replay and charging removals are blocked in the guest UI.
+Main sample
+Line
+INR
+Approved baseline
+30,000
+Authentication
+5,000
+Shopping cart
+4,000
+Payment integration
+7,000
+Additional work
+16,000
+Proposed total
+46,000
+10% discount on extras
+1,600
+Discounted proposed total
+44,400
+The original sample does not establish that every unmentioned feature was excluded. The user reviews the requested additions as expansions. A colour change may use an included revision. The amount remains a proposal until the user records agreement.
+Another tested case uses 2.5 hours x INR 1,500 = INR 3,750, plus INR 4,000 fixed work. Additional work is INR 7,750; a 10% discount is INR 775; the proposed total on INR 30,000 is INR 36,975. One extra revision event affecting two features at INR 1,000 produces one INR 1,000 charge, not two.
+9. Validation, privacy and operational limits
+Evidence and its limits
+Evidence
+What is established
+Published release, 10 December
+130 automated cases passed: 101 backend/configuration/scenario and 29 Chromium cases. GitHub Linux and Docker build/start/health checks passed.
+Local candidate, 10 December
+154 cases passed: 121 backend/configuration/scenario and 33 Chromium cases, with zero failures/errors/skips in the final run. These have not been run as published candidate CI.
+Selected comparison
+14 developer-selected exploratory regressions/controls improved from 2 passing on the deployed source to 14 on the candidate. This is not blind or independent accuracy validation.
+Fresh public check, 14 December
+API 0.4.0 and health ok; Gemini + rules succeeded with 3 accepted requirements, valid source quotes and payment exclusion preserved. Public main remains 1fdb6bf.
+Tests cover supported polarity, evidence, graph controls, quotations, discounts, hourly/revision rules, approval/rejection, reload, stale/corrupt storage, rendering and hosting configuration. Curated scenarios were used during development. No general accuracy/F1 score, dispute reduction, production latency percentile or independent user-study result is established. Earlier self-assessment scores are subjective, not judge predictions.
+Privacy and security
+The backend keeps no project database; browser localStorage retains raw text, answers, versions and quotations. Use anonymised or synthetic client content. Optional Gemini processing sends text to Google after browser consent. Server credentials must remain outside frontend code, Git and diagnostic output. The current safeguards do not make browser records confidential from people or scripts with access to that origin/profile.
+Text-safe DOM rendering, source validation, request limits, no-store API responses and CSP/frame/no-sniff/referrer headers reduce specific risks. Provider error bodies and secrets are not returned. Basic AI limiting allows eight requests per client address per minute per process; there is no global daily usage cap, distributed abuse protection or authenticated entitlement.
+Free hosting can sleep and take about a minute to wake. Model quota/network failures use visible fallback. JSON import, accounts, shared persistence, cross-device sync, client authentication, invoicing, payments, taxes and comprehensive accessibility/load testing remain outside the current build. These are decisions for the next phase, not completed safeguards.
+10. Final improvement 1: better clarification
+Commitment and user outcome
+Advanced probabilistic clarification optimisation should help the freelancer ask the next useful question without prematurely treating a possible interpretation as fact. For a catalogue request, whether customers buy online should be settled before detailed payment/refund questions. Existing fixed ranking and immediate branch updates are the starting point, not completion of this commitment.
+Proposed behaviour for discussion
+Represent alternative states explicitly, including catalogue/enquiry/checkout and Other / undecided. Keep observed evidence, reviewed decisions and inferred possibilities separate.
+Maintain active conditional branches after a reviewed answer. Preserve historical questions and answers, while removing irrelevant untouched prompts from the current queue.
+Where answer probabilities have a stated basis, estimate expected information gain: IG(Q) = H(X) - E[H(X given the answer to Q)]. Criticality and user burden may also affect ranking, but must be explained separately.
+Use deterministic ranking when probabilities are unavailable or unreliable. An existing 0-100 heuristic must not be relabelled as probability or model confidence. Retain human override and a route to skip or defer a question.
+Technical foundation and proposed additions
+Reuse the knowledge pack, domain graph and reviewed answer evidence. New work would add explicit scenario/decision state, conditional relevance rules, a ranking explanation and an answer-probability source. Probability sources, priors and abstention thresholds remain design decisions. Uniform or expert priors, if used, must be labelled assumptions rather than empirical calibration.
+Acceptance criteria
+An answer never automatically approves dependent deliverables or changes the price. Excluded or undecided paths remain respected after reload.
+The queue explains why a question is next and shows a functioning fallback without probabilities. Repeated answers do not lose earlier evidence.
+Evaluate on project-separated labelled cases against the current checklist at comparable critical-decision coverage. Measure questions asked, missed decisions and clarification errors; report calibration only where probabilities are used.
+Open decisions: which domains to validate first, who labels cases, whether probability estimates are defensible, and which definition of critical coverage the team will accept. The original aspiration of fewer questions is not an achieved percentage.
+11. Final improvement 2: temporal evidence integrity
+Commitment and user outcome
+A Temporal Requirement Evidence Graph should let the user inspect where a requirement came from, which answer changed it, and which recorded approval created a later version. A SHA-256 event chain can expose inconsistencies or altered retained records under a stated trust model. Existing local version snapshots alone provide neither such a chain nor independent authentication.
+Proposed record design
+Give requirements and events stable identities that survive wording changes. Source messages, exact source spans, answers, reviewed states and approval references should be linked rather than overwritten. Current generated REQ numbers and hashes of custom wording are insufficient as universal permanent identities.
+A proposed event contains schema version, event ID, timestamp, event type, affected requirement IDs, source/answer references, review data and previous-event hash. Store the event hash separately from the canonical payload used to calculate it. Candidate event types include answer recorded, status reviewed, baseline recorded, change approved and change rejected. These are proposed schema elements, not existing APIs.
+Canonicalisation and verification
+Specify deterministic UTF-8 JSON encoding, key ordering, allowed value types, decimal representation and timestamp rules. Preserve original source text exactly; normalisation must not silently change quotes or their Unicode offsets. Reject non-finite values. Hash the defined payload including its previous-event reference; do not include the new hash in its own input.
+Verification should reconstruct lineage and identify the first broken link or invalid payload. Export must retain enough schema/version information to repeat verification. Deletion/truncation and a fully rewritten/rehashed local chain require a trusted expected head, checkpoint or external anchor to detect reliably. Hashing does not authenticate the client or establish legal admissibility.
+Acceptance criteria
+The same canonical event yields the same hash after export/reload; non-ASCII text, emoji, decimal values and optional fields have explicit test vectors.
+Altering a retained event or reordering links is detected. Tests state what deletion, suffix truncation and full-rewrite attacks can and cannot be detected under the selected trust model.
+Earlier evidence remains inspectable after an approved change, rejection or correction. A new schema version has a migration policy.
+Open decisions: browser-only versus server event storage, whether a trusted checkpoint is needed, how privacy/deletion interacts with append-only records, and whether actor identity is simply user-recorded or authenticated. No new storage service or trust mechanism is selected by this handoff.
+12. Final improvement 3: cumulative drift and impact
+Commitment and user outcome
+The user should see how today’s approved project differs from the original agreement, how pending work would change it, and which dependent decisions may be affected. A sequence of small changes should not hide cumulative growth. The local 0.4.1 page-count example is a useful building block, not the complete drift engine.
+Separate comparisons
+Original to latest approved: net additions, removals, modifications, exclusions and unresolved decisions using stable requirement identities.
+Latest approved to pending: proposed changes kept outside approved totals and prices. Rejected proposals remain history, not drift in the agreement.
+Per-event history: preserve the sequence, including reversals and re-additions. Distinguish net current scope from the number of historical events.
+Technical approach for discussion
+Reuse recorded versions, originalRequest, successor requirements and the dependency pack. Identity and match review must be resolved before comparing text. Deduplicate feature changes, handle explicit exclusions and avoid counting a repeated request as another addition. A feature added and later removed can have zero net addition while still having two historical events.
+Traverse only active, relevant downstream edges with a visited set and cycle protection. Show a reproducible path and evidence explaining each possible effect; a dependency is a review prompt, not an automatically approved requirement. Approved, pending and hypothetical effects need visibly different states.
+Report structural counts as counts. Do not infer effort, duration, billability or price from graph size or the number of changes. If a later design supports an effort percentage, it needs reviewed positive original effort estimates, compatible units and an explicit denominator. Pricing continues through the existing reviewed quotation engine.
+Acceptance criteria
+Original/latest/pending views reconcile with actual version records after reload. Pending and rejected changes never mutate approved totals.
+Tests cover repeated requests, add/remove reversals, re-additions, changed wording, conflicting matches, exclusions and graph cycles, without duplicate commercial application.
+The same input versions produce the same unique counts and downstream paths. Every displayed effect has a stated basis; uncertain matching stays unresolved.
+Open decisions: stable identity/migration rules, treatment of reviewed same-feature modifications, the graph view and units worth showing, and whether any effort estimates belong in this phase.
+13. Decisions before final-phase implementation
+The user will choose the final scope after reading this document. The following is a proposed discussion order, not a new implementation instruction or promised schedule.
+Decision
+Why it matters
+Starting release
+Choose whether to publish the tested local 0.4.1 baseline first or keep it local while final work proceeds. Revalidate the live flow after any approved release.
+Storage and identity
+Choose whether the final product remains guest/browser-local. Shared accounts and trusted server approvals materially expand scope and affect all three improvements.
+Clarification evidence
+Define initial domains, labelled evaluation cases, critical-decision coverage and a defensible source for probabilities or deterministic fallback.
+Integrity trust model
+Choose stable IDs, canonical event rules, export/migration policy and whether external checkpointing or authenticated actors are required.
+Drift presentation
+Choose original/latest/pending views, supported change categories and explanatory graph output before selecting optional percentages.
+Quality and operation
+Agree on accessibility/touch checks, independent user feedback, AI usage controls and release/rollback evidence. Do not set unsupported accuracy or performance guarantees.
+Proposed implementation sequence
+First freeze a tested baseline and evaluation cases. Then establish stable requirement identity and event/provenance contracts. Build and verify the temporal record foundation; implement conditional clarification and cumulative comparisons against it; add the final views. Close with regression, migration, accessibility and live guest verification. Adjust the order only after the team resolves dependencies.
+Keep existing behaviour intact
+The single-request guest workflow, exact source/answer separation, honest processing status, manual review and approval, deterministic pricing and preserved snapshots remain core acceptance requirements. New visualisations must not approve work, create charges, conceal uncertainty or erase project data. No final-phase changes were made while preparing this document.
+14. Handover commands, sources and responsibilities
+Run and verify from the workspace root
+Workspace: C:\Users\lenovo\Downloads\BriefReady_Round2_MVP. Current local branch: improve/evaluation. Candidate commit: 1e122b8. Public main head checked on 14 December: 1fdb6bf9b99ac4778edbfc18904ccc4fd0f3bf46. The candidate remains local.
+For the candidate preview, use .\start.ps1 -Port 8011. This uses .venv2 and starts Uvicorn from BriefReady_MVP. The localhost address is not a public submission link. A process may need to be started again after restarting the computer.
+To run the full suite in PowerShell: set $env:BRIEFREADY_E2E = '1'; change into BriefReady_MVP; run ..\.venv2\Scripts\python.exe -m pytest -q --junitxml=test-results/junit.xml. Install the pinned development dependencies and Playwright Chromium if setting up a fresh checkout. Use an existing configured browser cache where required by the environment.
+Reproduce the selected comparison from the Git checkout root with .\.venv2\Scripts\python.exe BriefReady_MVP\tests\compare_releases.py. It loads historical source and disables provider use for the cases; it is a regression comparison, not a held-out accuracy benchmark.
+Project sources used for this handoff
+Published release code and the current local app.py, static/app.js and graph.js: actual extraction, comparison, pricing, state and UI controls.
+TEST_REPORT.md and TEST_CASE_RESULTS.md: dated 130-case published and 154-case local evidence. EVALUATION_UPGRADE.md and tests/compare_releases.py: local scope and selected-case method.
+ROUND3_PLAN.md: the three commitments. ARCHITECTURE.md and DEPLOYMENT.md: implementation/release notes; earlier “not deployed” passages are historical and superseded by recorded deployment checks.
+The original Round 1 proposal and the combined 22-page Round 1/Round 2 PDF: planning history and the build update. Proposed metrics and methods in the original plan are not treated as achieved results.
+outputs/final_phase_status_2026-12-14.json: fresh public version, health and synthetic Gemini check. Existing source ZIPs: BriefReady_Round2_MVP_Source.zip and BriefReady_Evaluation_Candidate_Source.zip.
+Team and AI assistance
+The recorded team is Vandith Shetty, Pravesh Jain, T. Murli and Gagan Agrawal. The original planned ownership was product coordination, backend/AI, frontend/UX, and QA/documentation respectively. Actual individual completed contributions still require team confirmation. Significant Codex assistance was used for implementation, UI, tests and documentation; runtime Gemini is separately disclosed as optional extraction assistance.
+After review, specify which of the proposed behaviours, acceptance criteria and open decisions should change. That response will define the final-phase implementation scope. This handoff does not submit a form, publish the candidate or select a new infrastructure service.
