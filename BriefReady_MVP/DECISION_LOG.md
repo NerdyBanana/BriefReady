@@ -1,5 +1,15 @@
 # Round 3 decision log
 
+## 2026-12-16 — Task 5 diagnosis and visible gaps
+
+The held-out clinic enquiry regression is an unresolved availability decision pruned by the booking-type gate, relative to AI-authored reference labels. Document the proposed retain-until-resolved fix, but do not apply it or tune on held-out cases. The evaluation report renderer preserves this Known limitation on rerun; no evaluation scores, cases, priors or product rules change.
+
+Keep the existing app/drift/chain/pricing sources intact. Add separate DOM presentation adapters for the three comparison tabs and a timing-only API notice; no guest schema or persisted UI fields are introduced. Net counts aggregate the existing original-to-latest diff, while event counts sum existing approved transition deltas, including reversals. Rejected and pending proposals stay outside approved totals. Text/icons and border patterns distinguish states independently of colour. Keep source/rule basis and unresolved/stale labels.
+
+Use ARIA tabs with roving focus and wrapping arrows/Home/End, focus rings, 44px targets and all-six-theme graph/text contrast checks under reduced motion. Wrap first health/workspace completion with a five-second polite delay notice, preserving original API semantics. Exact synthetic demo steps and per-improvement limits are in docs/DEMO_SCRIPT.md. Baseline: 231 passed; final verification is recorded in VISIBLE_GAPS_VALIDATION.md. No push, merge or deployment.
+
+Task 5 final full suite with `BRIEFREADY_E2E=1`: **242 passed, 0 failures, 0 errors, 0 skipped** (pytest 472.63s, JUnit 472.360s), including all **231 baseline cases and 11 new cases**. One existing Starlette/HTTPX deprecation warning remains. JUnit: `test-results/visible-final.xml`. Frozen source/case hashes and the first held-out raw result remain unchanged. Scripted Chromium checks cover exercised keyboard, touch, contrast, reduced-motion and delay states; they are not accessibility certification. The availability policy bug remains documented and unfixed by design.
+
 ## 2026-12-14 — stable identities and preserved sources
 
 Browser-local guest storage, expert-assumption priors with deterministic fallback, and an externally retained chain head are user decisions. No infrastructure or commercial engine change is needed.

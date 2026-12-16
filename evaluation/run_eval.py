@@ -108,6 +108,9 @@ def report(data):
       '- Product hashes are checked on every run. Correcting evaluation plumbing does not permit case relabelling or product tuning after held-out inspection. Raw traces are in results.json.','',
       '## Reproduce','',
       'From the repository root: `.\\.venv2\\Scripts\\python.exe evaluation\\run_eval.py` (Windows), or `python evaluation/run_eval.py` in an environment with the pinned app/development dependencies and installed Playwright Chromium. No installation or network is performed by the command. `--split development` avoids held-out execution; `--output-dir PATH` isolates generated reports.','']
+    known=HERE/'KNOWN_LIMITATION.md'
+    if known.exists():
+        lines[2:2]=[known.read_text(encoding='utf-8').replace('# Known limitation','## Known limitation',1),'']
     return '\n'.join(lines)
 
 

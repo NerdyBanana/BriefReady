@@ -1,3 +1,11 @@
+# Task 5 — visible drift and accessibility
+
+16 December 2026: **242 passed, 0 failures, 0 errors, 0 skipped** with `BRIEFREADY_E2E=1` (pytest 472.63s; JUnit 472.360s). All **231 baseline cases** remain present and passing, plus **11 new checks** for tabs, reversal/reload, pending/rejection isolation, five-second notice success/failure, and six palette/theme accessibility combinations. One existing Starlette/HTTPX deprecation warning remains. JUnit: `test-results/visible-final.xml`.
+
+See [validation and limits](VISIBLE_GAPS_VALIDATION.md), [three-minute demo](../docs/DEMO_SCRIPT.md) and [known availability limitation](../evaluation/KNOWN_LIMITATION.md). No ranking, priors, chain, pricing or core app sources changed; original held-out results and fingerprints remain unchanged. Local Chromium checks do not establish full accessibility conformance or a judge score. No push, merge or deployment.
+
+---
+
 # Task 4 — offline clarification evaluation
 
 Task 4 full suite: **231 passed, 0 failures, 0 errors, 0 skipped** (JUnit 341.104s). All 230 baseline cases remain present and passing, plus one subprocess evaluation/split-isolation test. Baseline before the task: 230 passed in 301.34s. One existing Starlette/HTTPX deprecation warning remains.

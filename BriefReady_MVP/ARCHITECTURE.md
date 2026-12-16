@@ -1,5 +1,11 @@
 # Implemented architecture
 
+## Task 5 presentation boundary (16 December 2026)
+
+`static/round3-views.js` wraps the existing render functions and projects the existing `ScopeDrift.evaluate()` result into three ARIA tabs: original-to-approved, approved-to-pending, and history. It totals structural deltas from existing approved transitions separately from the original-to-latest net diff. No workspace fields are added or saved; reload reconstructs counts from versions, and uncertain/stale results retain the engine's labels. Source/rule basis is preserved, with textual/icons and solid/dashed/double borders distinguishing approved, pending and hypothetical states.
+
+`static/service-notice.js` loads before app.js and delegates the first same-origin health fetch unchanged; round3-views.js delegates the first existing workspace API operation through the same five-second notice helper. It observes completion without changing timeouts, retries, request bodies or commercial handlers. A polite status notice clears on completion and does not move focus. It cannot run before page scripts arrive. `static/round3-views.css` supplies touch/focus/contrast/reduced-motion overrides, including readable non-selected graph nodes. Core app, chain, ranking and pricing sources are unchanged. See [validation](VISIBLE_GAPS_VALIDATION.md) and [demo](../docs/DEMO_SCRIPT.md).
+
 ## Round 3 identity foundation (14 December 2026)
 
 `static/round3.js` owns browser-only stable identity and exact source utilities. Requirement UUIDs (`rid`) persist across versions, edits and reviewed same-key links. Sources and recorded answers have their own IDs. Existing display IDs and domain keys retain their roles; unmatched custom wording is never automatically merged. Legacy exact-key identity migration does not authenticate earlier records. Source highlighting validates Python code-point spans and converts them safely for JavaScript UTF-16. `/api/compare` accepts optional bounded rid/source_id metadata; pricing is unchanged.
