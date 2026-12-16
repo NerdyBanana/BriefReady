@@ -1,5 +1,9 @@
 # Implemented architecture
 
+## Task 6 enquiry availability review (16 December 2026)
+
+Only the enquiry branch's availability pruning is overridden in Clarifier.sync: it retains the prompt until its own recorded answer has status review or an answer-linked planning review. Explicitly irrelevant answers use the existing Confirmed/excluded review; resolved answers use Confirmed. Recorded but unreviewed answers stay in the queue; history stays in the existing evidence/chain. Because the prior model has no enquiry/owned-slots scenario, this retained prompt uses the unchanged deterministic fallback, without inventing a probability or changing the priors. No chain, drift or commercial engine changes occur. The reused evaluation set informed this fix and is no longer a clean test; original labels/raw results are preserved alongside diagnostic after-fix data.
+
 ## Task 5 presentation boundary (16 December 2026)
 
 `static/round3-views.js` wraps the existing render functions and projects the existing `ScopeDrift.evaluate()` result into three ARIA tabs: original-to-approved, approved-to-pending, and history. It totals structural deltas from existing approved transitions separately from the original-to-latest net diff. No workspace fields are added or saved; reload reconstructs counts from versions, and uncertain/stale results retain the engine's labels. Source/rule basis is preserved, with textual/icons and solid/dashed/double borders distinguishing approved, pending and hypothetical states.

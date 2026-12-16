@@ -1,5 +1,11 @@
 # Labelled evaluation case format
 
+## Task 6 authorised policy revision
+
+The enquiry availability fix was informed by the named held-out regression, so the reused held-out set is **no longer a clean test**. `cases/`, `manifest.json`, `results.json` and `execution_record.json` remain immutable. `policy_revision.json` explicitly permits fingerprint changes only in clarification.js (this policy) and app.py (release metadata). Other product/reference hashes and all case hashes are still checked. No prior weights or ranking formulas changed.
+
+The same one-command runner now defaults to `after_fix/` and refreshes the comparison in this RESULTS.md; original raw results are never overwritten, even with an explicit root output directory. `--output-dir PATH` isolates reruns, including in tests. Both before/after split tables and per-project regressions are shown; more questions/errors are not presented as a win. `cases_regression/` contains three new AI-labelled projects, excluded from both original splits and aggregate metrics. Their UI tests cover unresolved, separately reviewed irrelevant, and separately reviewed resolved availability with retained history, plus a negative confirmation-without-answer check. These are policy regressions, not independent validation or relabelled held-out projects.
+
 ## Task 4 package
 
 Run one command from the repository root: `.\.venv2\Scripts\python.exe evaluation\run_eval.py` on this Windows checkout, or `python evaluation/run_eval.py` in an activated environment. It uses existing pinned development dependencies and installed Playwright Chromium, performs no installation or network requests, disables the provider and starts no server. `--split development --output-dir PATH` runs development only; default runs both splits and writes results.json / RESULTS.md here. The subprocess test uses a temporary output directory.

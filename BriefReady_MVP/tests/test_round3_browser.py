@@ -321,7 +321,10 @@ def test_project_separated_clarification_checklist_evaluation(page):
         irrelevant:asked.filter(k=>!c.critical.includes(k)), coverage:c.critical.filter(k=>asked.includes(k)).length+'/'+c.critical.length};
     })''',cases)
     assert len({r['id'] for r in results})==8
-    assert all(not r['missed'] and not r['irrelevant'] for r in results)
+    assert all(not r['missed'] for r in results)
+    # Task 6 deliberately retains unresolved enquiry availability. Keep the
+    # original labels unchanged and expose this extra prompt rather than hide it.
+    assert {r['id']:r['irrelevant'] for r in results if r['irrelevant']} == {'salon-enquiry':['availability']}
     assert all(not r['round2_missed'] for r in results)
     assert sum(len(r['adaptive']) for r in results) < sum(len(r['round2']) for r in results)
     assert sum(len(r['adaptive']) for r in results) < sum(len(r['checklist']) for r in results)

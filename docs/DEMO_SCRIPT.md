@@ -12,7 +12,7 @@ Preparation: from the repository root run `./start.ps1 -Port 8011` in PowerShell
 
 Win: a reviewed scenario narrows the next questions while evidence and commercial agreement remain separate.
 
-Limit: expert priors are assumptions; the synthetic held-out evaluation found an unresolved availability-pruning bug, documented in evaluation/RESULTS.md, and must not be used to tune the rules.
+Limit: expert priors are assumptions; the availability policy fix used knowledge of the synthetic held-out result, so those reruns are no longer a clean test. Fresh independent labels and broader validation are still needed; see evaluation/RESULTS.md.
 
 ## 0:45–1:25 — detect a changed record
 

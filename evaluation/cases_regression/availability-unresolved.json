@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "regression-enquiry-unresolved",
+  "project_id": "regression-music-studio-enquiries",
+  "split": "regression",
+  "message": "Build a booking system for a music rehearsal studio.",
+  "booking_answer": "enquiry",
+  "availability_answer": "Availability ownership remains undecided.",
+  "review": null,
+  "expected_in_queue": true,
+  "labels": {"by": "Codex (AI assistant)", "independent_human_review": false, "rationale": "An enquiry answer and an unreviewed availability answer do not resolve ownership."}
+}

@@ -1,5 +1,13 @@
 # Round 3 decision log
 
+## 2026-12-16 — Task 6 enquiry availability policy fix
+
+The user explicitly authorised the previously proposed fix. Enquiry alone cannot resolve availability ownership. In Clarifier.sync only, retain availability until a recorded answer is separately reviewed as Confirmed (including an explicit exclusion for irrelevance) or through the existing answer-linked planning review. A status change without recorded answer evidence does not suffice. Leave the model's conditional distributions, prior weights, ranking formula and all other branch gates unchanged. The retained off-model prompt uses the existing deterministic fallback rather than the enquiry model's assumed not-applicable probability. Preserve recorded history and all commercial invariants.
+
+Add three new regression projects outside both frozen splits, with a UI test each, plus a confirmation-without-answer negative test. The earlier eight-project test now explicitly expects the extra unresolved availability prompt on salon-enquiry instead of asserting it away; fixture labels are unchanged. Original 32 cases, manifest and first raw results remain immutable. Explicit sidecar source fingerprints authorise only this policy and later release metadata changes; the runner refuses other changes and cannot overwrite original results.
+
+Diagnostic held-out new-arm counts: **46 / 23 / 8 before → 48 / 22 / 9 after** (questions / missed decisions / labelled errors). Development: **57 / 12 / 0 → 58 / 12 / 1**. The named-slot miss is fixed, but salon/lawyer enquiry labels count the retained question as extra. The held-out set informed the fix and is no longer a clean test. No further tuning or relabelling follows this inspection. Focused policy checks: five passed, including all three new regression cases and the existing eight-project comparison. Baseline before Task 6 is the unchanged 011c4ad full run: 242 passed; the release will receive a new full run.
+
 ## 2026-12-16 — Task 5 diagnosis and visible gaps
 
 The held-out clinic enquiry regression is an unresolved availability decision pruned by the booking-type gate, relative to AI-authored reference labels. Document the proposed retain-until-resolved fix, but do not apply it or tune on held-out cases. The evaluation report renderer preserves this Known limitation on rerun; no evaluation scores, cases, priors or product rules change.

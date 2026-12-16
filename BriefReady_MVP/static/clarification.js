@@ -66,15 +66,20 @@ window.Clarifier = (() => {
       const ctx=context(state,model);
       for (const [key,spec] of Object.entries(model.questions)) {
         const rows=state.requirements.filter(r=>r.key===key), retained=rows.some(r=>r.quote||r.answer_evidence?.length||r.acceptance||r.origin);
-        if (!relevant(spec,ctx) && spec.when) {
+        // Enquiry does not resolve ownership. Keep this prompt (heuristic fallback)
+        // until an actual recorded answer has its own status/planning review.
+        const review=state.clarification.reviewed?.[key];
+        const retainAvailability=key==='availability' && ctx.conditions.booking_type==='enquiry' && !rows.some(r=>
+          r.answer_evidence?.length && (r.status==='Confirmed' || review?.choice!=='undecided' && review?.answer_id && review.answer_id===r.answer_evidence.at(-1).id));
+        if (!relevant(spec,ctx) && spec.when && !retainAvailability) {
           if(rows.some(r=>r.quote))continue; // Observed source is independent of a hypothetical branch.
           inactive.add(key);
           if ((questions.get(key)?.priority||0)<98) questions.delete(key);
           if(!retained) remove.add(key);
           continue;
         }
-        if (ctx.excluded.has(key)) continue;
-        if (relevant(spec,ctx) && !rows.some(r=>r.status==='Confirmed')) {
+        if (ctx.excluded.has(key) && !retainAvailability) continue;
+        if (retainAvailability || relevant(spec,ctx) && !rows.some(r=>r.status==='Confirmed')) {
           if (!rows.length) state.requirements.push({id:'REQ-'+key,key,title:state.analysis.knowledge?.labels?.[key]||key.replaceAll('_',' '),
             detail:'To be confirmed',quote:'',evidence:[],status:'Missing',excluded:false});
           if (!questions.has(key)) questions.set(key,{key,question:spec.text,priority:state.analysis.knowledge?.impact?.[key]||65,reason:'Conditional scenario decision'});

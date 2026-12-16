@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "regression-enquiry-irrelevant",
+  "project_id": "regression-pottery-studio-enquiries",
+  "split": "regression",
+  "message": "Build a booking system for pottery workshop enquiries.",
+  "booking_answer": "enquiry",
+  "availability_answer": "No offered slots: enquiries are unstructured. Availability management is explicitly irrelevant.",
+  "review": {"status": "Confirmed", "excluded": true},
+  "expected_in_queue": false,
+  "labels": {"by": "Codex (AI assistant)", "independent_human_review": false, "rationale": "A recorded answer separately reviewed as explicitly excluded makes the availability decision irrelevant."}
+}

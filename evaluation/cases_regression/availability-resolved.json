@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "regression-enquiry-resolved",
+  "project_id": "regression-tutoring-room-enquiries",
+  "split": "regression",
+  "message": "Build a booking system for tutoring room enquiries.",
+  "booking_answer": "enquiry",
+  "availability_answer": "The room owner maintains offered slots manually and confirms enquiries by telephone.",
+  "review": {"status": "Confirmed", "excluded": false},
+  "expected_in_queue": false,
+  "labels": {"by": "Codex (AI assistant)", "independent_human_review": false, "rationale": "A separately reviewed recorded answer resolves availability ownership; its evidence must remain after reload."}
+}

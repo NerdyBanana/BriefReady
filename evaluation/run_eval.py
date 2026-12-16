@@ -16,7 +16,18 @@ def digest(path):
 
 def load_cases():
     manifest=json.loads((HERE/'manifest.json').read_text(encoding='utf-8'))
+    revision_path=HERE/'policy_revision.json'
+    revision=json.loads(revision_path.read_text(encoding='utf-8')) if revision_path.exists() else None
+    if revision:
+        if revision.get('schema')!=1 or revision.get('baseline_manifest_sha256')!=digest(HERE/'manifest.json'):
+            raise ValueError('Policy revision baseline differs')
+        if not set(revision['overrides']) <= {'BriefReady_MVP/static/clarification.js','BriefReady_MVP/app.py'}:
+            raise ValueError('Unauthorised policy revision file')
+        record=json.loads((HERE/'execution_record.json').read_text(encoding='utf-8'))
+        if hashlib.sha256((HERE/'results.json').read_bytes()).hexdigest()!=record['first_result_sha256']:
+            raise ValueError('Original before-fix results changed')
     for name,expected in manifest['frozen_files'].items():
+        if revision:expected=revision['overrides'].get(name,expected)
         if digest(ROOT/name)!=expected:raise ValueError('Product freeze differs: '+name)
     dev,held=manifest['development'],manifest['held_out']
     if set(dev)&set(held):raise ValueError('Split overlap')
@@ -33,6 +44,7 @@ def load_cases():
             cases.append(case)
     if len({c['id'] for c in cases})!=len(cases) or len({c['project_id'] for c in cases})!=len(cases):raise ValueError('Project/ID leakage')
     if len(cases)<24:raise ValueError('At least 24 projects required')
+    if revision:manifest['_revision']=revision
     return manifest,cases
 
 
@@ -111,14 +123,49 @@ def report(data):
     known=HERE/'KNOWN_LIMITATION.md'
     if known.exists():
         lines[2:2]=[known.read_text(encoding='utf-8').replace('# Known limitation','## Known limitation',1),'']
+    if data.get('revision'):
+        # Keep the first raw measurement immutable; compare the same labels.
+        before=json.loads((HERE/'results.json').read_text(encoding='utf-8'))
+        intro=['## Before fix / after fix','',
+          '**The held-out set informed this fix, so it is no longer a clean test.** No original case or label was edited. Regression projects live outside both splits. After-fix results are diagnostic reruns, not independent validation.','',
+          '| Split | Arm | Before questions / missed / errors | After questions / missed / errors |',
+          '| --- | --- | --- | --- |']
+        for split,summary in data['summary'].items():
+            for arm in ['old','new']:
+                b=before['summary'][split][arm];a=summary[arm]
+                intro.append(f"| {split} | {arm} | {b['questions_asked']} / {b['missed']} / {b['errors']} | {a['questions_asked']} / {a['missed']} / {a['errors']} |")
+        intro+=['','Original before-fix raw data: results.json (unchanged SHA-256 recorded in execution_record.json). Current source fingerprints: policy_revision.json, an explicit override of only the enquiry policy and release metadata; manifest.json and all case hashes remain frozen.','',
+          'The following tables describe the **after-fix** run. Extra questions and errors relative to the original labels are reported without relabelling. The original product and first evaluation were frozen at 7697b8d; this authorised policy change supersedes that product freeze for the listed files only.','']
+        intro+=['### Tradeoffs against before fix','',
+          'The retained question fixes the named-slot miss, but also adds availability questions where the original labels did not require them. These extra labelled errors remain visible. Equal/worse categories later in this report compare with the old checklist, not with the before-fix planner.','',
+          '| Changed project | Before new Q / missed / errors | After new Q / missed / errors |',
+          '| --- | --- | --- |']
+        originals={c['id']:c for c in before['cases']}
+        for case in data['cases']:
+            b=originals[case['id']]['new'];a=case['new']
+            counts=lambda x:(x['questions_asked'],len(x['missed']),len(x['errors']))
+            if counts(b)!=counts(a):intro.append('| '+case['id']+' | '+' / '.join(map(str,counts(b)))+' | '+' / '.join(map(str,counts(a)))+' |')
+        intro.append('')
+        lines[2:2]=intro
+        lines=[line.replace('No product rules, priors, ranking or UI changed for this task. No held-out results were used to tune them.',
+                  'The enquiry availability policy was subsequently fixed with knowledge of held-out results; priors and ranking formulas remain unchanged.')
+               .replace('New held-out projects were authored after product freeze and never used to tune product logic.',
+                  'Originally, held-out projects were authored after product freeze; their results later informed this explicit policy fix.')
+               .replace('the unchanged production planner','the production planner with the documented enquiry-retention fix')
+               .replace('Correcting evaluation plumbing does not permit case relabelling or product tuning after held-out inspection.',
+                  'The explicitly authorised policy fix invalidates clean held-out status; further tuning needs fresh independent cases.') for line in lines]
     return '\n'.join(lines)
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--split',choices=['development','held_out','all'],default='all')
-    parser.add_argument('--output-dir',type=Path,default=HERE)
+    parser.add_argument('--output-dir',type=Path)
     args=parser.parse_args();manifest,cases=load_cases()
+    default_output=args.output_dir is None
+    args.output_dir=args.output_dir or (HERE/'after_fix' if manifest.get('_revision') else HERE)
+    if manifest.get('_revision') and args.output_dir.resolve()==HERE.resolve():
+        parser.error('Use a separate output directory; original before-fix results are immutable')
     cases=[c for c in cases if args.split=='all' or c['split']==args.split]
     os.environ['GEMINI_API_KEY']=''
     if 'PLAYWRIGHT_BROWSERS_PATH' not in os.environ:
@@ -151,9 +198,11 @@ def main():
     summaries={split:summarise([c for c in results if c['split']==split]) for split in ['development','held_out'] if any(c['split']==split for c in results)}
     data={'schema':1,'product_freeze_commit':manifest['product_freeze_commit'],'manifest_sha256':digest(HERE/'manifest.json'),
       'runner_sha256':digest(Path(__file__)),'harness_sha256':digest(HERE/'simulate.js'),'provider_calls':0,'network_requests':0,'summary':summaries,'cases':results}
+    if manifest.get('_revision'):data['revision']=manifest['_revision']
     args.output_dir.mkdir(parents=True,exist_ok=True)
     (args.output_dir/'results.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (args.output_dir/'RESULTS.md').write_text(report(data),encoding='utf-8')
+    if default_output and manifest.get('_revision'):(HERE/'RESULTS.md').write_text(report(data),encoding='utf-8')
     print(json.dumps(summaries,indent=2))
 
 
