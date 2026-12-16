@@ -2,15 +2,17 @@
 
 > **Review in 3 minutes**
 >
-> Live URL: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). **Observed hosted version: 0.4.0; the 0.5.0 release has not been verified live.** The Round 3 steps below require the local 0.5.0 build until Render serves it.
+> Live URL: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). **Hosted version 0.5.0 confirmed by the live checker: health, version and rules-only analysis all PASS.**
 >
 > 1. **History -> Verify chain**: use **Verify workspace** with an externally retained head.
 > 2. **History -> Drift tabs**: compare Original -> Latest approved, Latest approved -> Pending, and History.
 > 3. **Questions -> why this is next**: in BriefReady -> Decisions, expand the information-gain or priority explanation.
 >
-> Follow [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Local 0.5.0: run `./start.ps1 -Port 8011`, then open http://127.0.0.1:8011.
+> Follow [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Local fallback: run `.\start.ps1 -Port 8011`, then open http://127.0.0.1:8011.
 
-Local main/source version is **0.5.0**. The full preflight suite passed **258/258**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). The first non-force push of **2f31ae0** to origin/main succeeded. Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** The healthy older service did not meet the rollback condition; **rollback was not used**. Hosted 0.5.0 remains unverified; source publication is not runtime deployment.
+Live URL: https://briefready-mvp.onrender.com. The user confirmed hosted OpenAPI info.version **0.5.0** on **16 December 2026**. The fresh automated check at **2026-12-16T14:51:14.079067+00:00** also observed exact version **0.5.0**: health **PASS**; version 0.5.0 **PASS**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This is a rules-only HTTP smoke check, not Gemini inference, a hosted UI audit or independent human validation.
+
+Last complete local preflight: **258/258 passed**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). That is retained evidence from the preceding release task; the full suite was not rerun for this documentation-only update. Application and test files remain unchanged.
 
 - **Probabilistic clarification:** explains next questions using labelled expert assumptions, separate answer review and deterministic fallback; enquiry availability remains open until its own answer is reviewed.
 - **Temporal evidence integrity:** preserves stable identities and source/answer/review lineage, verifies the SHA-256 event/state chain, and previews/verifies JSON import before explicit replacement.
@@ -22,7 +24,7 @@ BriefReady helps freelance web developers turn client messages into reviewed bri
 
 The app uses HTML/CSS/JavaScript, FastAPI, Pydantic, NetworkX and optional server-side Gemini. No registration or database is needed for the guest demo.
 
-Public URL reference: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Source reference: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This rules-only probe is not successful Gemini inference or a hosted UI/accessibility audit. Older hosting records in DEPLOYMENT.md remain historical. Free hosting can take about a minute to wake; this is not a latency guarantee.
+Public URL: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Source: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Live URL: https://briefready-mvp.onrender.com. The user confirmed hosted OpenAPI info.version **0.5.0** on **16 December 2026**. The fresh automated check at **2026-12-16T14:51:14.079067+00:00** also observed exact version **0.5.0**: health **PASS**; version 0.5.0 **PASS**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This is a rules-only HTTP smoke check, not Gemini inference, a hosted UI audit or independent human validation. Older hosting evidence in DEPLOYMENT.md is historical. Free hosting can take about a minute to wake; this is not a latency guarantee.
 
 ## Start on this computer
 
@@ -98,7 +100,7 @@ See the historical [upgrade plan](BriefReady_MVP/PREDEPLOYMENT_PLAN.md) and [upg
 Open http://127.0.0.1:8010/?design=editorial#overview. Black/gold is the default. Footer Appearance offers petrol/copper, oxblood/parchment and a reduced-motion option. The header contains only the three modules and theme control; Request/Decisions/Brief are contextual workspace steps. Headings/body use locally served Newsreader and Instrument Sans. See [DESIGN_REVISION.md](BriefReady_MVP/DESIGN_REVISION.md) for details. Earlier purple-theme notes describe the previous design.
 
 
-Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is implemented local integrity work; the final watch observed hosted **0.4.0**, so live publication of these 0.5.0 features remains unverified.
+Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is implemented local integrity work; the fresh live check now observes **0.5.0**. Import behaviour is covered by the local tests; this HTTP smoke check did not exercise the hosted import UI.
 
 
 The [offline evaluation](evaluation/RESULTS.md) uses 32 AI-labelled synthetic projects with unchanged original 16/16 split membership and labels. The former held-out set informed **one later enquiry-availability policy fix**, so it is **no longer a clean test**. New-arm held-out **questions / missed decisions / labelled errors: 46 / 23 / 8 before -> 48 / 22 / 9 after**; development **57 / 12 / 0 -> 58 / 12 / 1**. One miss was corrected at the cost of extra questions and labelled errors. Original raw results remain preserved; three new regression projects are outside both splits. Priors and ranking formulas were not changed. Run `.\.venv2\Scripts\python.exe evaluation\run_eval.py` for a diagnostic rerun, not independent validation.

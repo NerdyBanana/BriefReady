@@ -2,13 +2,15 @@
 
 ## Final release observations
 
-Local main/source version is **0.5.0**. The full preflight suite passed **258/258**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). The first non-force push of **2f31ae0** to origin/main succeeded. Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** The healthy older service did not meet the rollback condition; **rollback was not used**. Hosted 0.5.0 remains unverified; source publication is not runtime deployment.
+Live URL: https://briefready-mvp.onrender.com. The user confirmed hosted OpenAPI info.version **0.5.0** on **16 December 2026**. The fresh automated check at **2026-12-16T14:51:14.079067+00:00** also observed exact version **0.5.0**: health **PASS**; version 0.5.0 **PASS**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This is a rules-only HTTP smoke check, not Gemini inference, a hosted UI audit or independent human validation.
 
-Live URL: https://briefready-mvp.onrender.com. No rollback was used because health passed and the service merely remained on an older version. The 0.5.0 Render deployment remains a blocker, not a proven success.
+Last complete local preflight: **258/258 passed**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). That is retained evidence from the preceding release task; the full suite was not rerun for this documentation-only update. Application and test files remain unchanged.
+
+Historical release watch: the earlier 15-minute watch observed a healthy 0.4.0 service and no rollback was used. The fresh 0.5.0 observation above supersedes that earlier pending/unverified hosted-version status; it does not rewrite the earlier observation. No rollback is needed or used in this documentation-only task.
 
 
 
-The original preparation was documented on 16 December 2026. The authorised final task subsequently pushed source and made the live checks recorded above; it did not merge, change Render settings or verify a 0.5.0 deployment. Procedures below remain reference instructions, not a second release-push attempt. Local `main` includes a clean fast-forward of `codex/round3-commitments`; no conflicts. Both `1e122b8` (evaluation baseline) and `1fdb6bf` (previous published commit per retained repository/handoff) are ancestors. The Render dashboard/deployed commit SHA was not inspected; the live API version was checked and is recorded above. Confirm the actual previous deployed SHA before any future rollback.
+The original preparation was documented on 16 December 2026. The earlier authorised release task pushed source and observed an older healthy service. This latest documentation-only task now verifies hosted version 0.5.0 and records its three passing HTTP checks; it does not change application code, merge or alter Render settings. Procedures below remain reference instructions, not a second release-push attempt. Local `main` includes a clean fast-forward of `codex/round3-commitments`; no conflicts. Both `1e122b8` (evaluation baseline) and `1fdb6bf` (previous published commit per retained repository/handoff) are ancestors. The Render dashboard/deployed commit SHA was not inspected; the live API version was checked and is recorded above. Confirm the actual previous deployed SHA before any future rollback.
 
 ## Local acceptance
 
@@ -52,7 +54,7 @@ Export the guest workspace and retain its checkpoint outside browser storage bef
 .\.venv2\Scripts\python.exe tools/final_phase_status.py https://briefready-mvp.onrender.com
 ```
 
-Given an HTTP(S) origin, the script prints one **PASS/FAIL** each for `/health`, `/openapi.json` version **0.5.0**, and a synthetic `/api/analyze` call with **use_ai=false**. It exits nonzero on any failure and does not print response bodies or credentials. Default timeout is 75 seconds per request; use `--timeout` if needed. This checks rules-only functionality, not Gemini inference, load or UI. Local service/simulated responses were exercised during preparation; the final task additionally ran the real rules-only live checks recorded above. The previous final-phase artifact was `outputs/final_phase_status_2026-12-14.json`; no reusable checker source was tracked, so this tracked CLI replaces its ad-hoc collection step without running AI.
+Given an HTTP(S) origin, the script prints one **PASS/FAIL** each for `/health`, `/openapi.json` version **0.5.0**, and a synthetic `/api/analyze` call with **use_ai=false**. It exits nonzero on any failure and does not print response bodies or credentials. Default timeout is 75 seconds per request; use `--timeout` if needed. This checks rules-only functionality, not Gemini inference, load or UI. Local service/simulated responses were exercised during preparation; the later tasks additionally ran real rules-only live checks, with the latest 0.5.0 results recorded above. The previous final-phase artifact was `outputs/final_phase_status_2026-12-14.json`; no reusable checker source was tracked, so this tracked CLI replaces its ad-hoc collection step without running AI.
 
 ## Owner's rollback to previous published code
 

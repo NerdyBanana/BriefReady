@@ -1,6 +1,8 @@
 # BriefReady 0.5.0 - Final handoff
 
-Final release observations recorded from the authorised preflight, push and live checks. Local main/source version is **0.5.0**. The full preflight suite passed **258/258**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). The first non-force push of **2f31ae0** to origin/main succeeded. Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** The healthy older service did not meet the rollback condition; **rollback was not used**. Hosted 0.5.0 remains unverified; source publication is not runtime deployment. No application or test source was changed by this release task; no force-push or merge was performed.
+Live URL: https://briefready-mvp.onrender.com. The user confirmed hosted OpenAPI info.version **0.5.0** on **16 December 2026**. The fresh automated check at **2026-12-16T14:51:14.079067+00:00** also observed exact version **0.5.0**: health **PASS**; version 0.5.0 **PASS**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This is a rules-only HTTP smoke check, not Gemini inference, a hosted UI audit or independent human validation.
+
+Last complete local preflight: **258/258 passed**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). That is retained evidence from the preceding release task; the full suite was not rerun for this documentation-only update. Application and test files remain unchanged. No push, deployment or merge is performed to change application code in this documentation-only task.
 
 ## Product and user journey
 
@@ -84,9 +86,11 @@ Items: **TO BE CONFIRMED**. Owners: **TO BE CONFIRMED**. Target dates: **TO BE C
 
 ## Release truth and operations
 
-Local main/source version is **0.5.0**. The full preflight suite passed **258/258**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). The first non-force push of **2f31ae0** to origin/main succeeded. Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** The healthy older service did not meet the rollback condition; **rollback was not used**. Hosted 0.5.0 remains unverified; source publication is not runtime deployment. The deployment watch ended without 0.5.0 appearing; no retry push or rollback was attempted for a healthy older version. The next push is the separately authorised documentation freeze, not a retry of the release push.
+Live URL: https://briefready-mvp.onrender.com. The user confirmed hosted OpenAPI info.version **0.5.0** on **16 December 2026**. The fresh automated check at **2026-12-16T14:51:14.079067+00:00** also observed exact version **0.5.0**: health **PASS**; version 0.5.0 **PASS**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This is a rules-only HTTP smoke check, not Gemini inference, a hosted UI audit or independent human validation.
 
-The existing Render native service uses BriefReady_MVP, pinned requirements, Uvicorn and /health. Docker and CI definitions still target the same files/pins; their live execution is not inferred. The release checklist records the successful source push, observed older hosted version, rules-only live checks and unused rollback procedure. Export guest data and keep the head outside the browser before release or downgrade. No new infrastructure, account or database is required.
+Historical release watch: the earlier 15-minute watch observed a healthy 0.4.0 service and no rollback was used. The fresh 0.5.0 observation above supersedes that earlier pending/unverified hosted-version status; it does not rewrite the earlier observation. The exact deployed Git commit and CI result were not inspected; no green CI result is claimed.
+
+The existing Render native service uses BriefReady_MVP, pinned requirements, Uvicorn and /health. Docker and CI definitions still target the same files/pins; their live execution is not inferred. The release checklist records the source pushes, current confirmed 0.5.0 HTTP checks, earlier watch as history, and unused rollback procedure. Export guest data and keep the head outside the browser before release or downgrade. No new infrastructure, account or database is required.
 
 ## Reading and proof index
 

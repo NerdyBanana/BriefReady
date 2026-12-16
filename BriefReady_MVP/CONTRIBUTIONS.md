@@ -14,7 +14,7 @@ Team member names: **TO BE CONFIRMED**. Actual contribution per member: **TO BE 
 
 ## Confirmations still required
 
-Label reviewer, cases actually reviewed, yes/no agreement per case, changes suggested and dates: **TO BE CONFIRMED**. Outside tester count, identity/role, confusion, likes, use intent and dates: **TO BE CONFIRMED**. CI not checked by this task. The final 15.0-minute watch observed hosted version **0.4.0** with health **PASS**; the 0.5.0 version check **FAIL** and rules-only synthetic analysis **PASS**. Source push **2f31ae0** succeeded; runtime 0.5.0 remains unverified. See the current release observations in README.md and TEST_REPORT.md.
+Label reviewer, cases actually reviewed, yes/no agreement per case, changes suggested and dates: **TO BE CONFIRMED**. Outside tester count, identity/role, confusion, likes, use intent and dates: **TO BE CONFIRMED**. CI not checked by this task. The latest live check observed exact hosted version **0.5.0**, with health, version 0.5.0 and rules-only synthetic analysis all **PASS**. The user also confirmed 0.5.0 on 16 December 2026. See README.md and TEST_REPORT.md for the timestamp and limits; earlier 0.4.0 observations are historical.
 
 ## Roadmap
 
