@@ -1,5 +1,7 @@
 # Round 3 commitments — implemented locally
 
+16 December 2026 update: the branch is merged into local **main** and version **0.5.0** is prepared, without push or deployment. [Release checklist](../docs/RELEASE_CHECKLIST.md) and [validation](RELEASE_VALIDATION.md) supersede the earlier local 0.4.1 delivery snapshot below. Enquiry availability now requires its own answer review; [evaluation](../evaluation/RESULTS.md) retains original labels/results and reports the informed before/after rerun without claiming clean holdout status.
+
 14 December 2026. Branch `codex/round3-commitments`, based on the tested 0.4.1 evaluation candidate. This is an unreleased local build; FastAPI version metadata remains 0.4.1. No public deployment, runtime dependency, account, database or hosting configuration was changed. The handoff's earlier open decisions are resolved by the user's implementation instructions.
 
 | Commitment | Delivered workflow | Contract / evidence |

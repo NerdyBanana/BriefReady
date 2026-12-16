@@ -14,6 +14,13 @@ def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
 
 
+def original_result_matches(raw,expected):
+    # Git checkouts convert JSON formatting newlines on Windows/Linux. String
+    # values use escaped newlines; no semantic JSON content is rewritten here.
+    lf=raw.replace(b'\r\n',b'\n')
+    return any(hashlib.sha256(data).hexdigest()==expected for data in (raw,lf,lf.replace(b'\n',b'\r\n')))
+
+
 def load_cases():
     manifest=json.loads((HERE/'manifest.json').read_text(encoding='utf-8'))
     revision_path=HERE/'policy_revision.json'
@@ -24,7 +31,7 @@ def load_cases():
         if not set(revision['overrides']) <= {'BriefReady_MVP/static/clarification.js','BriefReady_MVP/app.py'}:
             raise ValueError('Unauthorised policy revision file')
         record=json.loads((HERE/'execution_record.json').read_text(encoding='utf-8'))
-        if hashlib.sha256((HERE/'results.json').read_bytes()).hexdigest()!=record['first_result_sha256']:
+        if not original_result_matches((HERE/'results.json').read_bytes(),record['first_result_sha256']):
             raise ValueError('Original before-fix results changed')
     for name,expected in manifest['frozen_files'].items():
         if revision:expected=revision['overrides'].get(name,expected)

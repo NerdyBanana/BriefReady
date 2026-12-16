@@ -1,5 +1,6 @@
 """Execute the offline package, retaining manifest/source isolation checks."""
 import json
+import importlib.util
 import os
 from pathlib import Path
 import subprocess
@@ -8,6 +9,17 @@ import sys
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
+
+
+def test_original_results_hash_survives_git_newlines_but_rejects_changed_content():
+    spec=importlib.util.spec_from_file_location('release_eval',ROOT/'evaluation/run_eval.py')
+    runner=importlib.util.module_from_spec(spec);spec.loader.exec_module(runner)
+    raw=(ROOT/'evaluation/results.json').read_bytes()
+    expected=json.loads((ROOT/'evaluation/execution_record.json').read_text())['first_result_sha256']
+    lf=raw.replace(b'\r\n',b'\n')
+    assert runner.original_result_matches(lf,expected)
+    assert runner.original_result_matches(lf.replace(b'\n',b'\r\n'),expected)
+    assert not runner.original_result_matches(lf.replace(b'"schema": 1',b'"schema": 2',1),expected)
 
 
 @pytest.mark.e2e

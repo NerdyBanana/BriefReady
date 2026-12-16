@@ -1,5 +1,7 @@
 # Implemented architecture
 
+Local release metadata is **0.5.0** on main as of 16 December 2026. Runtime/development pins and hosting/container/CI configuration remain unchanged; see [release validation](RELEASE_VALIDATION.md) and [owner checklist](../docs/RELEASE_CHECKLIST.md). The 0.4.x references below are dated historical baselines, not a claim about the prepared version or live hosting.
+
 ## Task 6 enquiry availability review (16 December 2026)
 
 Only the enquiry branch's availability pruning is overridden in Clarifier.sync: it retains the prompt until its own recorded answer has status review or an answer-linked planning review. Explicitly irrelevant answers use the existing Confirmed/excluded review; resolved answers use Confirmed. Recorded but unreviewed answers stay in the queue; history stays in the existing evidence/chain. Because the prior model has no enquiry/owned-slots scenario, this retained prompt uses the unchanged deterministic fallback, without inventing a probability or changing the priors. No chain, drift or commercial engine changes occur. The reused evaluation set informed this fix and is no longer a clean test; original labels/raw results are preserved alongside diagnostic after-fix data.

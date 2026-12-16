@@ -1,5 +1,15 @@
 # Round 3 decision log
 
+## 2026-12-16 — prepare 0.5.0 locally on main
+
+Fast-forward local main to the Round 3 branch; no conflicts. Confirm 1e122b8 and previous published 1fdb6bf are ancestors. Bump only FastAPI version metadata to 0.5.0, with a short changelog and an explicit policy-revision fingerprint for app.py; preserve the original evaluation manifest/raw results. Render YAML, Dockerfile and CI paths still match files/pins and remain unchanged. Docker engine is unavailable locally, so only static/container-contract checks are claimed.
+
+Add a standard-library rules-only status CLI that accepts an origin, checks health/OpenAPI 0.5.0/synthetic analysis, reports PASS/FAIL without response bodies, and never requests AI. The earlier final-phase JSON had no tracked reusable script; this makes its collection step reproducible. Test failures and local service integration without production requests. Add a redacted worktree/all-reachable-history pattern scan and a deleted-history fixture. Keep private .env ignored. Document non-force main push and a history-preserving restore/commit/push rollback to 1fdb6bf for the owner; do not execute them. Full results are recorded in RELEASE_VALIDATION.md.
+
+Before acceptance, reproduce a Linux checkout mismatch between the Windows raw result checksum and Git's LF blob. Accept LF/CRLF JSON formatting conversion only; retain the original checksum/data and reject altered content in a dedicated test. Stop the incomplete full run and restart it after this evaluation-plumbing correction. No ranking, model, prior or scoring changes are involved.
+
+0.5.0 final full suite with `BRIEFREADY_E2E=1`: **258 passed, 0 failures, 0 errors, 0 skipped** (pytest 336.59s; JUnit 336.393s), including all **242 baseline cases and 16 new cases**. One existing Starlette/HTTPX deprecation warning remains. JUnit: `test-results/release-final.xml`. Pre-commit non-shallow worktree/all-reachable-history pattern scan: clean, .env ignored/untracked; repeat after the commit. Local status command passes; no production request, remote CI, Docker build/run, push or deploy. Both required ancestors remain confirmed and no merge conflicts occurred.
+
 ## 2026-12-16 — Task 6 enquiry availability policy fix
 
 The user explicitly authorised the previously proposed fix. Enquiry alone cannot resolve availability ownership. In Clarifier.sync only, retain availability until a recorded answer is separately reviewed as Confirmed (including an explicit exclusion for irrelevance) or through the existing answer-linked planning review. A status change without recorded answer evidence does not suffice. Leave the model's conditional distributions, prior weights, ranking formula and all other branch gates unchanged. The retained off-model prompt uses the existing deterministic fallback rather than the enquiry model's assumed not-applicable probability. Preserve recorded history and all commercial invariants.

@@ -1,6 +1,6 @@
 # BriefReady — guest MVP and Round 3 commitments
 
-Branch `codex/round3-commitments` implements the three Round 3 commitments on the tested local 0.4.1 candidate. Start `./start.ps1 -Port 8011` and open http://127.0.0.1:8011. Follow [the three-minute demo](docs/DEMO_SCRIPT.md), [implementation status](BriefReady_MVP/ROUND3_PLAN.md) and [visible-gap validation](BriefReady_MVP/VISIBLE_GAPS_VALIDATION.md). The longer [Round 3 demo](BriefReady_MVP/ROUND3_DEMO.md) retains additional examples. This work is local and has not changed public deployment. API version metadata remains 0.4.1 for this unreleased build.
+Local **main** now includes `codex/round3-commitments` and the **0.5.0** release preparation. Start `./start.ps1 -Port 8011` and open http://127.0.0.1:8011. Follow [the three-minute demo](docs/DEMO_SCRIPT.md), [release checklist](docs/RELEASE_CHECKLIST.md) and [release validation](BriefReady_MVP/RELEASE_VALIDATION.md). The longer [Round 3 demo](BriefReady_MVP/ROUND3_DEMO.md) retains additional examples. This release is prepared locally; nothing has been pushed or deployed. API/OpenAPI metadata is 0.5.0. The availability fix used the former held-out result, so [before/after evaluation](evaluation/RESULTS.md) is diagnostic, not a clean held-out test.
 
 BriefReady helps freelance web developers turn client messages into reviewed briefs, compare later requests with agreed scope, and propose itemised prices for additional work.
 

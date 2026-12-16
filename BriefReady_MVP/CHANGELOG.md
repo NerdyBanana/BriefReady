@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 16 December 2026 (prepared locally, unpublished)
+
+- Deliver expert-assumption clarification, verified temporal evidence/import and cumulative scope drift with accessible comparison tabs.
+- Retain enquiry availability until its own recorded answer is reviewed as resolved or irrelevant; preserve answer history, manual agreement and unchanged Decimal pricing.
+- Preserve original evaluation labels/results and publish honest before/after diagnostic counts; the reused held-out set informed this fix and is no longer clean.
+- Add isolated regression projects, a rules-only release smoke command, redacted worktree/history secret scan and release/rollback checklist. No new dependency, infrastructure, account or database. No push or deployment performed.
+
 ## Round 3 local build — 14 December 2026 (unreleased, API metadata 0.4.1)
 
 - Stable logical requirement/source/answer identities and Unicode code-point highlighting.

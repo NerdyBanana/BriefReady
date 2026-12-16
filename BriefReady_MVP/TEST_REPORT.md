@@ -1,3 +1,13 @@
+# Task 6 — 0.5.0 local release preparation
+
+16 December 2026: **258 passed, 0 failures, 0 errors, 0 skipped** with `BRIEFREADY_E2E=1` (pytest **336.59s**, JUnit **336.393s**, `test-results/release-final.xml`). All **242 baseline cases** remain present and passing, plus **16 new checks**. One existing Starlette/HTTPX deprecation warning remains. Focused policy and release checks also passed; the incomplete first full release run was stopped for the checksum newline fix and is not counted as acceptance.
+
+All three new enquiry-availability regression projects pass, along with a confirmation-without-answer negative case. The release CLI checks health, actual OpenAPI 0.5.0 and one grounded rules-only analysis, with success/failure and local-server coverage. Deployment contracts/pins match actual files, and the redacted repository/reachable-history scan is clean; .env is ignored/untracked. Git is not shallow. Docker engine is unavailable, so no container build/run or remote CI is claimed.
+
+Original held-out new-arm results are retained: **46 / 23 / 8 → 48 / 22 / 9** (questions / missed / labelled errors). The fix restores the availability decision but adds two questions and one labelled error; no original label or case changed. The held-out set informed the fix and is no longer clean. See [release validation](RELEASE_VALIDATION.md), [comparison](../evaluation/RESULTS.md) and [owner release/rollback checklist](../docs/RELEASE_CHECKLIST.md). Local main merge was clean and both 1e122b8 and 1fdb6bf are ancestors. No push, deploy or production check.
+
+---
+
 # Task 5 — visible drift and accessibility
 
 16 December 2026: **242 passed, 0 failures, 0 errors, 0 skipped** with `BRIEFREADY_E2E=1` (pytest 472.63s; JUnit 472.360s). All **231 baseline cases** remain present and passing, plus **11 new checks** for tabs, reversal/reload, pending/rejection isolation, five-second notice success/failure, and six palette/theme accessibility combinations. One existing Starlette/HTTPX deprecation warning remains. JUnit: `test-results/visible-final.xml`.
