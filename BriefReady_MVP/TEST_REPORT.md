@@ -1,3 +1,15 @@
+# Final release preflight and hosted observations
+
+Local main/source version is **0.5.0**. The full preflight suite passed **258/258**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). The first non-force push of **2f31ae0** to origin/main succeeded. Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** The healthy older service did not meet the rollback condition; **rollback was not used**. Hosted 0.5.0 remains unverified; source publication is not runtime deployment.
+
+Preflight JUnit: test-results/release-freeze-final.xml; JUnit elapsed **409.926s**. There were **258 passed, 0 failures, 0 errors, 0 skipped**. No application, ranking, chain, drift, pricing or test file changed. The original 258-case ledger remains the same set of tests; this is the fresh release-preflight result, not CI. No current hosted Gemini inference or full hosted UI verification was performed.
+
+Team contributions, roadmap, label review and outside testers remain **TO BE CONFIRMED**. No independent human validation is recorded yet. The supplied live URL is https://briefready-mvp.onrender.com. The failed 0.5.0 version check is a deployment blocker; the healthy older service did not trigger rollback. The documentation freeze commit is a separate authorised push, not a retry of the first source push.
+
+---
+
+**Historical records below:** earlier documentation passes did not publish or contact production; the final release observations above supersede those earlier status fields without rewriting their dated evidence.
+
 # Task 7 - documentation and release-truth verification
 
 16 December 2026: **258 passed, 0 failures, 0 errors, 0 skipped**, with BRIEFREADY_E2E=1. Pytest **364.20s**; JUnit **364.019s**, test-results/docs-truth-final.xml. All 258 test names/variants match the preceding release run. One existing Starlette/HTTPX deprecation warning remains. No application, ranking, prior, chain, drift, pricing, evaluation-case, deployment configuration or test file changed.

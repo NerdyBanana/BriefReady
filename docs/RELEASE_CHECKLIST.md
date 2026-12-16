@@ -1,8 +1,14 @@
 # BriefReady 0.5.0 — local release checklist
 
-Current Task 7 confirmations - CI result for 0.5.0: **TO BE CONFIRMED**. Live URL check: **TO BE CONFIRMED**. No user-supplied result or deployment confirmation was provided; local tests and historical checks do not fill these fields.
+## Final release observations
 
-Prepared on 16 December 2026. No push, remote merge, Render setting change, production request or deployment was performed. This file describes steps for the owner to run later. Local `main` includes a clean fast-forward of `codex/round3-commitments`; no conflicts. Both `1e122b8` (evaluation baseline) and `1fdb6bf` (previous published commit per retained repository/handoff) are ancestors. The current Render dashboard/live commit was not rechecked; confirm the actual previous deployed SHA before release.
+Local main/source version is **0.5.0**. The full preflight suite passed **258/258**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). The first non-force push of **2f31ae0** to origin/main succeeded. Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** The healthy older service did not meet the rollback condition; **rollback was not used**. Hosted 0.5.0 remains unverified; source publication is not runtime deployment.
+
+Live URL: https://briefready-mvp.onrender.com. No rollback was used because health passed and the service merely remained on an older version. The 0.5.0 Render deployment remains a blocker, not a proven success.
+
+
+
+The original preparation was documented on 16 December 2026. The authorised final task subsequently pushed source and made the live checks recorded above; it did not merge, change Render settings or verify a 0.5.0 deployment. Procedures below remain reference instructions, not a second release-push attempt. Local `main` includes a clean fast-forward of `codex/round3-commitments`; no conflicts. Both `1e122b8` (evaluation baseline) and `1fdb6bf` (previous published commit per retained repository/handoff) are ancestors. The Render dashboard/deployed commit SHA was not inspected; the live API version was checked and is recorded above. Confirm the actual previous deployed SHA before any future rollback.
 
 ## Local acceptance
 
@@ -46,7 +52,7 @@ Export the guest workspace and retain its checkpoint outside browser storage bef
 .\.venv2\Scripts\python.exe tools/final_phase_status.py https://briefready-mvp.onrender.com
 ```
 
-Given an HTTP(S) origin, the script prints one **PASS/FAIL** each for `/health`, `/openapi.json` version **0.5.0**, and a synthetic `/api/analyze` call with **use_ai=false**. It exits nonzero on any failure and does not print response bodies or credentials. Default timeout is 75 seconds per request; use `--timeout` if needed. This checks rules-only functionality, not Gemini inference, load or UI. Only local service and simulated responses were exercised during preparation. The previous final-phase artifact was `outputs/final_phase_status_2026-12-14.json`; no reusable checker source was tracked, so this tracked CLI replaces its ad-hoc collection step without running AI.
+Given an HTTP(S) origin, the script prints one **PASS/FAIL** each for `/health`, `/openapi.json` version **0.5.0**, and a synthetic `/api/analyze` call with **use_ai=false**. It exits nonzero on any failure and does not print response bodies or credentials. Default timeout is 75 seconds per request; use `--timeout` if needed. This checks rules-only functionality, not Gemini inference, load or UI. Local service/simulated responses were exercised during preparation; the final task additionally ran the real rules-only live checks recorded above. The previous final-phase artifact was `outputs/final_phase_status_2026-12-14.json`; no reusable checker source was tracked, so this tracked CLI replaces its ad-hoc collection step without running AI.
 
 ## Owner's rollback to previous published code
 

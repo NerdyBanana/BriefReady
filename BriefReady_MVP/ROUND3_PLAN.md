@@ -1,6 +1,6 @@
 # Round 3 commitments - implemented in 0.5.0
 
-16 December 2026 documentation update. Local main contains all three commitments; application metadata is 0.5.0. The latest complete local suite has 258 passing cases; the documentation-only rerun is recorded in TEST_REPORT.md. Current remote CI result and live URL check: **TO BE CONFIRMED**. This pass does not push, merge or deploy.
+16 December 2026 documentation update. Local main contains all three commitments; application metadata is 0.5.0. The latest complete local suite has 258 passing cases; the documentation-only rerun is recorded in TEST_REPORT.md. CI not checked by this task. The final 15.0-minute watch observed hosted version **0.4.0** with health **PASS**; the 0.5.0 version check **FAIL** and rules-only synthetic analysis **PASS**. Source push **2f31ae0** succeeded; runtime 0.5.0 remains unverified. See the current release observations in README.md and TEST_REPORT.md.
 
 | Commitment | Implemented workflow | Evidence and limits |
 | --- | --- | --- |

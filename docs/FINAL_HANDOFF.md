@@ -1,6 +1,6 @@
 # BriefReady 0.5.0 - Final handoff
 
-Documentation updated 16 December 2026. This describes the implemented local build, not a claim of hosted publication. The last complete local test run has **258 passing cases**, zero failures/errors/skips. The documentation-only rerun is recorded in TEST_REPORT.md. Local main includes the Round 3 implementation; no push, merge or deployment is performed by this documentation task.
+Final release observations recorded from the authorised preflight, push and live checks. Local main/source version is **0.5.0**. The full preflight suite passed **258/258**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). The first non-force push of **2f31ae0** to origin/main succeeded. Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** The healthy older service did not meet the rollback condition; **rollback was not used**. Hosted 0.5.0 remains unverified; source publication is not runtime deployment. No application or test source was changed by this release task; no force-push or merge was performed.
 
 ## Product and user journey
 
@@ -72,6 +72,8 @@ Team member names and actual contributions: **TO BE CONFIRMED**. No human implem
 - Codex: implementation, tests and documentation.
 - Gemini: optional extraction at runtime, subject to browser consent and provider availability; never the pricing or approval authority.
 
+No independent human validation is recorded yet. Automated tests and HTTP probes do not fill reviewer or outside-tester fields.
+
 Label review - reviewer name: **TO BE CONFIRMED**; cases actually reviewed: **TO BE CONFIRMED**; agreement yes/no per case: **TO BE CONFIRMED**; suggestions and dates: **TO BE CONFIRMED**. The eight IDs prelisted in LABEL_REVIEW.md are a review queue, not completed reviews.
 
 Outside testers - count: **TO BE CONFIRMED**; identities/roles: **TO BE CONFIRMED**; confusion, likes and use intent: **TO BE CONFIRMED**; dates: **TO BE CONFIRMED**. TESTER_NOTES.md contains the four tasks and no invented results or quotations.
@@ -82,9 +84,9 @@ Items: **TO BE CONFIRMED**. Owners: **TO BE CONFIRMED**. Target dates: **TO BE C
 
 ## Release truth and operations
 
-Prepared local application version: **0.5.0**. CI result for 0.5.0: **TO BE CONFIRMED**. Live URL check: **TO BE CONFIRMED**. Hosted version/publication state: **TO BE CONFIRMED**. No current green CI, hosted 0.5.0 or successful Gemini inference is inferred from local tests, source links or old deployment records. This task does not contact production, push, merge or deploy.
+Local main/source version is **0.5.0**. The full preflight suite passed **258/258**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). The first non-force push of **2f31ae0** to origin/main succeeded. Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** The healthy older service did not meet the rollback condition; **rollback was not used**. Hosted 0.5.0 remains unverified; source publication is not runtime deployment. The deployment watch ended without 0.5.0 appearing; no retry push or rollback was attempted for a healthy older version. The next push is the separately authorised documentation freeze, not a retry of the release push.
 
-The existing Render native service uses BriefReady_MVP, pinned requirements, Uvicorn and /health. Docker and CI definitions still target the same files/pins; their live execution is not inferred. The owner release checklist contains the push, conditional Render behaviour, rules-only live checker and rollback instructions. Export guest data and keep the head outside the browser before release or downgrade. No new infrastructure, account or database is required.
+The existing Render native service uses BriefReady_MVP, pinned requirements, Uvicorn and /health. Docker and CI definitions still target the same files/pins; their live execution is not inferred. The release checklist records the successful source push, observed older hosted version, rules-only live checks and unused rollback procedure. Export guest data and keep the head outside the browser before release or downgrade. No new infrastructure, account or database is required.
 
 ## Reading and proof index
 
@@ -94,7 +96,7 @@ The existing Render native service uses BriefReady_MVP, pinned requirements, Uvi
 - evaluation/RESULTS.md and after_fix/results.json: preserved before/after diagnostic evidence; run python evaluation/run_eval.py with existing development dependencies for a rerun.
 - CLARIFICATION_METHOD.md, INTEGRITY_FORMAT.md and SCOPE_DRIFT_METHOD.md: probability, byte-format, trust, counting and dependency limits.
 - [DEMO_SCRIPT.md](DEMO_SCRIPT.md): three-minute fictional-data demonstration with a limit per improvement.
-- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md): owner commands; current CI/live fields remain unconfirmed.
+- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md): recorded release observations and owner commands; CI was not checked by this task.
 - evaluation/LABEL_REVIEW.md and docs/TESTER_NOTES.md: review/testing records awaiting real facts.
 - [DOCS_TRUTH_PASS.md](DOCS_TRUTH_PASS.md): disposition of all 17 audited stale claim groups.
 - [Historical handoff source](history/HANDOFF_2026-12-14.txt): original source retained beneath a dated historical banner. It must not be used as current feature status.

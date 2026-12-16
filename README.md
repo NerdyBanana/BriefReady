@@ -1,6 +1,16 @@
 # BriefReady 0.5.0
 
-Local main contains the implemented Round 3 build with API/OpenAPI version **0.5.0**. Last complete local run: **258/258 passed**, zero failures/errors/skips; see [test report](BriefReady_MVP/TEST_REPORT.md) and [current case ledger](BriefReady_MVP/TEST_CASE_RESULTS.md). This documentation pass does not push, merge or deploy anything. Current remote CI and live release status are **TO BE CONFIRMED**; local tests do not establish either.
+> **Review in 3 minutes**
+>
+> Live URL: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). **Observed hosted version: 0.4.0; the 0.5.0 release has not been verified live.** The Round 3 steps below require the local 0.5.0 build until Render serves it.
+>
+> 1. **History -> Verify chain**: use **Verify workspace** with an externally retained head.
+> 2. **History -> Drift tabs**: compare Original -> Latest approved, Latest approved -> Pending, and History.
+> 3. **Questions -> why this is next**: in BriefReady -> Decisions, expand the information-gain or priority explanation.
+>
+> Follow [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Local 0.5.0: run `./start.ps1 -Port 8011`, then open http://127.0.0.1:8011.
+
+Local main/source version is **0.5.0**. The full preflight suite passed **258/258**, zero failures/errors/skips (pytest **410.10s**, one existing dependency warning). The first non-force push of **2f31ae0** to origin/main succeeded. Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** The healthy older service did not meet the rollback condition; **rollback was not used**. Hosted 0.5.0 remains unverified; source publication is not runtime deployment.
 
 - **Probabilistic clarification:** explains next questions using labelled expert assumptions, separate answer review and deterministic fallback; enquiry availability remains open until its own answer is reviewed.
 - **Temporal evidence integrity:** preserves stable identities and source/answer/review lineage, verifies the SHA-256 event/state chain, and previews/verifies JSON import before explicit replacement.
@@ -12,7 +22,7 @@ BriefReady helps freelance web developers turn client messages into reviewed bri
 
 The app uses HTML/CSS/JavaScript, FastAPI, Pydantic, NetworkX and optional server-side Gemini. No registration or database is needed for the guest demo.
 
-Public URL reference: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Source reference: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Live URL check: **TO BE CONFIRMED**. CI result for 0.5.0: **TO BE CONFIRMED**. No current hosted-version, successful Gemini inference or green CI claim is inferred from these links. Older hosting evidence is retained as historical in [DEPLOYMENT.md](BriefReady_MVP/DEPLOYMENT.md). Free hosting can take about a minute to wake; this is not a latency guarantee.
+Public URL reference: [briefready-mvp.onrender.com](https://briefready-mvp.onrender.com). Source reference: [NerdyBanana/BriefReady](https://github.com/NerdyBanana/BriefReady). Observed at **2026-12-16T14:29:45.922281+00:00** after the **15.0-minute** release watch: health **PASS**; hosted version **0.4.0**; version 0.5.0 **FAIL**; synthetic analyze with use_ai=false **PASS**. **CI not checked by this task.** This rules-only probe is not successful Gemini inference or a hosted UI/accessibility audit. Older hosting records in DEPLOYMENT.md remain historical. Free hosting can take about a minute to wake; this is not a latency guarantee.
 
 ## Start on this computer
 
@@ -88,7 +98,7 @@ See the historical [upgrade plan](BriefReady_MVP/PREDEPLOYMENT_PLAN.md) and [upg
 Open http://127.0.0.1:8010/?design=editorial#overview. Black/gold is the default. Footer Appearance offers petrol/copper, oxblood/parchment and a reduced-motion option. The header contains only the three modules and theme control; Request/Decisions/Brief are contextual workspace steps. Headings/body use locally served Newsreader and Instrument Sans. See [DESIGN_REVISION.md](BriefReady_MVP/DESIGN_REVISION.md) for details. Earlier purple-theme notes describe the previous design.
 
 
-Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is implemented local integrity work; current live publication remains **TO BE CONFIRMED**.
+Verified workspace import is now available in History with preview, backup, explicit replacement and read-only refusal for broken/unknown chains. See [the integrity contract](BriefReady_MVP/INTEGRITY_FORMAT.md) and [import validation](BriefReady_MVP/WORKSPACE_IMPORT_VALIDATION.md). This is implemented local integrity work; the final watch observed hosted **0.4.0**, so live publication of these 0.5.0 features remains unverified.
 
 
 The [offline evaluation](evaluation/RESULTS.md) uses 32 AI-labelled synthetic projects with unchanged original 16/16 split membership and labels. The former held-out set informed **one later enquiry-availability policy fix**, so it is **no longer a clean test**. New-arm held-out **questions / missed decisions / labelled errors: 46 / 23 / 8 before -> 48 / 22 / 9 after**; development **57 / 12 / 0 -> 58 / 12 / 1**. One miss was corrected at the cost of extra questions and labelled errors. Original raw results remain preserved; three new regression projects are outside both splits. Priors and ranking formulas were not changed. Run `.\.venv2\Scripts\python.exe evaluation\run_eval.py` for a diagnostic rerun, not independent validation.
@@ -103,6 +113,7 @@ Team member names and actual contributions: **TO BE CONFIRMED**. No completed hu
 
 Label reviewer, cases actually reviewed, agreement per case, suggestions and review dates: **TO BE CONFIRMED** in [LABEL_REVIEW.md](evaluation/LABEL_REVIEW.md).
 Outside tester count, identity/role, confusion, likes, use intent and dates: **TO BE CONFIRMED** in [TESTER_NOTES.md](docs/TESTER_NOTES.md).
+No independent human validation is recorded yet; automated regression and API checks are not outside testers or label review.
 See [contribution disclosure](BriefReady_MVP/CONTRIBUTIONS.md); earlier planned responsibilities remain historical, not verified contributions.
 
 ## Roadmap
